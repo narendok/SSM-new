@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HLPL / SSM One — Budgets & Expenses Portal Prototype (Plan A)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --sidebar: #0f172a;
+      --sidebar-text: #cbd5e1;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 248px;
+      background: var(--sidebar);
+      color: var(--sidebar-text);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 14px;
+    }
+    .brand-badge {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff; font-weight: 800; display: grid; place-items: center;
+      font-size: 13px;
+    }
+    .brand h1 { margin: 0; font-size: 14px; color: #fff; font-weight: 700; }
+    .brand p { margin: 0; font-size: 11px; color: #94a3b8; }
+    .nav-group { margin-bottom: 16px; }
+    .nav-title {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #64748b; padding: 0 10px 6px; font-weight: 700;
+    }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-radius: 8px; margin-bottom: 2px;
+      color: var(--sidebar-text); font-size: 12.5px; cursor: default;
+    }
+    .nav-item.active {
+      background: rgba(37, 99, 235, 0.22);
+      color: #fff; font-weight: 600;
+      border-left: 3px solid #38bdf8;
+    }
+    .nav-pill {
+      font-size: 10px; background: rgba(255,255,255,0.1); color: #94a3b8;
+      padding: 1px 6px; border-radius: 999px;
+    }
+    .sidebar-note {
+      margin-top: auto;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 8px; padding: 10px; font-size: 11px; color: #94a3b8;
+    }
+
+    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 22px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 20;
+    }
+    .topbar-left h2 { margin: 0; font-size: 17px; font-weight: 700; }
+    .topbar-left p { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+    .role-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 6px 10px; border-radius: 999px;
+    }
+    .role-bar label { font-size: 11px; font-weight: 700; color: #1e40af; }
+    select, input, textarea {
+      font-family: inherit; font-size: 12.5px;
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: 6px 10px; background: #fff; color: var(--text);
+    }
+    select:focus, input:focus, textarea:focus { outline: 2px solid #93c5fd; border-color: var(--primary); }
+
+    .content { padding: 18px 22px 48px; max-width: 1440px; width: 100%; margin: 0 auto; }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .segmented {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+    .segmented button {
+      border: 0; background: transparent; padding: 5px 10px; border-radius: 6px;
+      font-size: 12px; font-weight: 500; color: var(--muted); cursor: pointer;
+    }
+    .segmented button.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: var(--surface-muted); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-success:hover { background: #065f46; }
+    .btn-amber { background: var(--amber); color: #fff; border-color: var(--amber); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-sm { padding: 4px 9px; font-size: 11.5px; border-radius: 6px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .banner {
+      background: #f0f9ff; border: 1px solid #bae6fd; color: #0c4a6e;
+      border-radius: var(--radius); padding: 9px 13px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px;
+    }
+    .banner-warn { background: var(--amber-soft); border-color: #fde68a; color: #78350f; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
+    }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .kpi-val { font-size: 22px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; }
+    .info-dot {
+      width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border);
+      display: inline-grid; place-items: center; font-size: 11px; color: var(--muted);
+      cursor: help; position: relative; font-weight: 700;
+    }
+    .info-dot:hover::after {
+      content: attr(data-tip);
+      position: absolute; right: 0; top: 22px; width: 240px; z-index: 40;
+      background: #0f172a; color: #fff; padding: 8px 10px; border-radius: 8px;
+      font-size: 11px; font-weight: 400; line-height: 1.4; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .charts-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px; margin-bottom: 16px;
+    }
+    .chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .chart-header h3 { margin: 0; font-size: 13.5px; font-weight: 700; }
+    .legend { display: flex; gap: 12px; font-size: 11px; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .bar-chart { display: flex; flex-direction: column; gap: 9px; }
+    .bar-row { display: grid; grid-template-columns: 95px 1fr 115px; align-items: center; gap: 10px; font-size: 11.5px; }
+    .bar-track { display: flex; flex-direction: column; gap: 3px; background: #f8fafc; padding: 4px; border-radius: 6px; }
+    .bar { height: 8px; border-radius: 4px; transition: width 0.3s ease; min-width: 2px; }
+    .bar-req { background: #93c5fd; }
+    .bar-set { background: #059669; }
+
+    .tabs {
+      display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .tab {
+      background: transparent; border: 0; border-bottom: 2px solid transparent;
+      padding: 8px 14px; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12.5px; }
+    thead th {
+      background: var(--surface-muted); border-bottom: 1px solid var(--border);
+      padding: 10px 12px; font-size: 11.5px; color: var(--muted); font-weight: 700; white-space: nowrap;
+    }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover { background: #f8fafc; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .b-pending { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .b-proc { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .b-approved { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
+    .b-settled { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .b-returned { background: #fef3c7; color: #9a3412; border-color: #fdba74; }
+    .b-rejected { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
+    .b-cancelled { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .due-red { color: #be123c; font-weight: 700; }
+    .due-amber { color: #b45309; font-weight: 600; }
+    .due-green { color: #047857; }
+
+    /* Drawer / Modal */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      display: none; justify-content: flex-end; z-index: 50;
+    }
+    .overlay.open { display: flex; }
+    .overlay.center { justify-content: center; align-items: center; padding: 16px; }
+    .drawer {
+      width: min(1040px, 96vw); height: 100vh; background: var(--surface);
+      display: flex; flex-direction: column; box-shadow: -8px 0 32px rgba(0,0,0,0.2);
+    }
+    .modal-box {
+      width: min(680px, 96vw); max-height: 90vh; background: var(--surface);
+      border-radius: 12px; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+    }
+    .drawer-header {
+      padding: 14px 20px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: #fff;
+    }
+    .action-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .drawer-body {
+      flex: 1; overflow-y: auto; padding: 18px 20px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .drawer-body { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+
+    .stepper { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .step-node {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: #fff;
+    }
+    .step-node.done { border-color: #a7f3d0; background: #f0fdf4; }
+    .step-node.active { border-color: #93c5fd; background: #eff6ff; }
+    .step-node.returned { border-color: #fdba74; background: #fff7ed; }
+    .step-node.rejected { border-color: #fecdd3; background: #fff1f2; }
+    .step-dot {
+      width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 11px; font-weight: 800; flex-shrink: 0; background: #e2e8f0; color: #475569;
+    }
+    .step-node.done .step-dot { background: #059669; color: #fff; }
+    .step-node.active .step-dot { background: #2563eb; color: #fff; }
+    .step-node.returned .step-dot { background: #ea580c; color: #fff; }
+    .step-node.rejected .step-dot { background: #e11d48; color: #fff; }
+
+    .activity-card {
+      border: 1px solid var(--border); border-radius: 10px; background: var(--surface-muted);
+      display: flex; flex-direction: column; max-height: 610px;
+    }
+    .activity-top { padding: 12px; border-bottom: 1px solid var(--border); background: #fff; border-radius: 10px 10px 0 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .chip {
+      border: 1px solid var(--border); background: #fff; border-radius: 999px;
+      padding: 3px 9px; font-size: 11px; cursor: pointer; color: var(--muted); font-weight: 600;
+    }
+    .chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .activity-feed { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .act-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+      font-size: 12px;
+    }
+    .act-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .quote-box {
+      margin-top: 6px; padding: 6px 9px; border-left: 3px solid #94a3b8;
+      background: #f8fafc; font-size: 11.5px; color: #334155; border-radius: 0 6px 6px 0;
+    }
+    .diff-row {
+      margin-top: 5px; font-size: 11px; background: #fffbeb; border: 1px solid #fde68a;
+      padding: 4px 8px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+    .remark-box { padding: 10px 12px; border-top: 1px solid var(--border); background: #fff; display: flex; gap: 6px; border-radius: 0 0 10px 10px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11.5px; font-weight: 600; color: #334155; }
+    .full { grid-column: 1 / -1; }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff;
+      padding: 10px 14px; border-radius: 8px; font-size: 12.5px; z-index: 80;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25); display: none;
+    }
+    .toast.show { display: block; }
+    .voucher {
+      border: 2px solid #0f172a; padding: 20px; background: #fff; border-radius: 6px;
+    }
+    .voucher-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      border-bottom: 3px solid #1d4ed8; padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .words-box {
+      background: #eff6ff; border: 1px solid #bfdbfe; padding: 8px 12px;
+      border-radius: 6px; font-weight: 700; color: #1e3a8a; margin: 10px 0;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #voucherPrintable, #voucherPrintable * { visibility: visible; }
+      #voucherPrintable { position: fixed; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- EXISTING PORTAL SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">HL</div>
+      <div>
+        <h1>SSM One · HLPL</h1>
+        <p>Interactive Finance Model</p>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title">Engineering & Delivery</div>
+      <div class="nav-item"><span>Projects & Lifecycles</span><span class="nav-pill">TG-0..9</span></div>
+      <div class="nav-item"><span>Purchasing & Suppliers</span><span class="nav-pill">Separate</span></div>
+      <div class="nav-item"><span>Inventory & BOM</span><span class="nav-pill">Stores</span></div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-title">People & Organization</div>
+      <div class="nav-item"><span>Employee Directory</span></div>
+      <div class="nav-item active"><span>Budgets & Expenses</span><span class="nav-pill">Plan A</span></div>
+      <div class="nav-item"><span>My Profile & Policies</span></div>
+      <div class="nav-item"><span>Team Chat</span></div>
+    </div>
+
+    <div class="sidebar-note">
+      <strong>Prototype Scope:</strong><br/>
+      Zero changes to <code>ssm-new-web</code>. Switch roles at top-right to preview Employee, PUR Lead, Dept Lead, Finance & Admin views.
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h2>Budgets &amp; Expenses <span style="font-size:12px;font-weight:500;color:var(--muted)">· Plan A Audit &amp; Analytics Preview</span></h2>
+        <p id="scopeSubtitle"></p>
+      </div>
+      <div class="role-bar">
+        <label for="roleSelect">Simulate Role:</label>
+        <select id="roleSelect" onchange="changeRole(this.value)">
+          <option value="emp_ehw">Employee (EHW · Aarav)</option>
+          <option value="emp_pur">PUR Member (Neha)</option>
+          <option value="lead_ehw">Dept Lead (EHW · Rohan)</option>
+          <option value="lead_pur">PUR Lead (Vikram)</option>
+          <option value="lead_fin" selected>Finance Lead (FIN · Priya)</option>
+          <option value="admin">Executive Admin (MD)</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- Role & Architecture Clarity Banner -->
+      <div id="roleBanner" class="banner"></div>
+
+      <!-- Top Period, Currency & Action Toolbar -->
+      <div class="toolbar">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <div class="segmented" id="periodSwitch">
+            <button class="active" onclick="setPeriod('FY', this)">This FY (Apr–Mar)</button>
+            <button onclick="setPeriod('MONTH', this)">This Month</button>
+            <button onclick="setPeriod('LAST_MONTH', this)">Last Month</button>
+            <button onclick="setPeriod('ALL', this)">All Time</button>
+          </div>
+          <div class="segmented" id="currencySwitch"></div>
+          <span id="currencyNote" style="font-size:11.5px;color:var(--amber);font-weight:600;"></span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn" onclick="exportCsv()">⬇ Export CSV</button>
+          <button class="btn" id="btnAddAlloc" onclick="openAllocModal()">+ Add Allocation</button>
+          <button class="btn btn-primary" onclick="openNewModal()">+ New Expense Request</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <!-- Dual-Bar Charts (Hidden for individual employees, visible to Dept Leads / PUR Lead / FIN / Admin) -->
+      <section class="charts-grid" id="chartsGrid"></section>
+
+      <!-- Workspace Tabs -->
+      <div class="tabs">
+        <button class="tab active" onclick="setTab('requests', this)">Expense Requests (<span id="countReq">0</span>)</button>
+        <button class="tab" onclick="setTab('allocations', this)">Budget Allocations (<span id="countAlloc">0</span>)</button>
+        <button class="tab" onclick="setTab('exceptions', this)">Travel Exceptions (<span id="countExc">0</span>)</button>
+        <button class="tab" onclick="setTab('settings', this)">Categories &amp; Boundaries</button>
+      </div>
+
+      <div id="tabBody"></div>
+    </div>
+  </main>
+</div>
+
+<!-- REQUEST DETAIL DRAWER -->
+<div class="overlay" id="drawerOverlay" onclick="if(event.target===this) closeDrawer()">
+  <div class="drawer" id="drawerContent"></div>
+</div>
+
+<!-- NEW / EDIT REQUEST MODAL -->
+<div class="overlay center" id="formOverlay" onclick="if(event.target===this) closeFormModal()">
+  <div class="modal-box" id="formBox"></div>
+</div>
+
+<!-- REASON / SETTLEMENT / VOUCHER ACTION MODAL -->
+<div class="overlay center" id="actionOverlay" onclick="if(event.target===this) closeActionModal()">
+  <div class="modal-box" id="actionBox"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ROLES = {
+  emp_ehw: { id: "u-aarav", name: "Aarav Mehta", role: "member", dept: "EHW", label: "Employee (EHW)" },
+  emp_pur: { id: "u-neha", name: "Neha Kulkarni", role: "member", dept: "PUR", label: "PUR Member" },
+  lead_ehw: { id: "u-rohan", name: "Rohan Joshi", role: "department_lead", dept: "EHW", label: "EHW Dept Lead" },
+  lead_pur: { id: "u-vikram", name: "Vikram Rao", role: "department_lead", dept: "PUR", label: "PUR Lead" },
+  lead_fin: { id: "u-priya", name: "Priya Voss", role: "department_lead", dept: "FIN", label: "Finance Lead (FIN)" },
+  admin:    { id: "u-md", name: "Sanjay Kapoor (MD)", role: "admin", dept: "ADMIN", label: "Executive Admin" }
+};
+
+let currentRoleKey = "lead_fin";
+let currentPeriod = "FY";
+let currentCurrency = "INR";
+let currentTab = "requests";
+let searchTerm = "";
+let statusFilter = "ALL";
+let typeFilter = "ALL";
+let openExpenseId = null;
+let activityFilter = "ALL";
+let activitySort = "DESC";
+
+const CATEGORIES = [
+  "Travel & Transport",
+  "Electronic Components & Lab Supplies",
+  "Software & Subscriptions",
+  "Testing & Certification",
+  "Office & Operations",
+  "Statutory Payment"
+];
+
+let allocations = [
+  { id: "al-1", dept: "EHW", category: "Travel & Transport", period: "FY 2026-27", currency: "INR", allocated: 450000, committed: 32000, spent: 78500, financeLimit: 100000, status: "Approved" },
+  { id: "al-2", dept: "EHW", category: "Electronic Components & Lab Supplies", period: "FY 2026-27", currency: "INR", allocated: 800000, committed: 145000, spent: 210000, financeLimit: 100000, status: "Approved" },
+  { id: "al-3", dept: "FIN", category: "Statutory Payment", period: "FY 2026-27", currency: "INR", allocated: 1200000, committed: 0, spent: 340000, financeLimit: 150000, status: "Approved" },
+  { id: "al-4", dept: "QA",  category: "Testing & Certification", period: "FY 2026-27", currency: "INR", allocated: 600000, committed: 85000, spent: 165000, financeLimit: 100000, status: "Approved" },
+  { id: "al-5", dept: "SW",  category: "Software & Subscriptions", period: "FY 2026-27", currency: "USD", allocated: 12000, committed: 1800, spent: 3600, financeLimit: 2500, status: "Approved" }
+];
+
+let expenses = [
+  {
+    id: "exp-101", ref: "EXP-2026-0101", ownerId: "u-aarav", requesterName: "Aarav Mehta", dept: "EHW",
+    project: "PRJ-TCU-03 · Telematics Control Unit", requestType: "purchase", purchaseKind: "goods",
+    category: "Electronic Components & Lab Supplies", currency: "INR", amount: 145000, actualAmount: null,
+    purpose: "High-voltage CAN transceiver & EMC filter samples for EVT-2 board",
+    itemOrService: "ISO1042DWVR CAN Transceivers + Common Mode Chokes", quantity: 50,
+    supplierName: "SUP-014 · Mouser Electronics India (Approved ASL)", quotationRef: "QUO-MOU-2026-88",
+    requiredDate: "2026-12-06", raisedDate: "2026-11-18", status: "Pending_Admin",
+    firstApproved: true, financeLimit: 100000, postingRef: "", evidenceRef: "",
+    activity: [
+      { id: "a1", type: "raised", actor: "Aarav Mehta", role: "EHW Member", at: "2026-11-18 10:15", from: null, to: "Pending_Procurement", note: "Operational purchase request raised for EVT-2 samples." },
+      { id: "a2", type: "approved", actor: "Vikram Rao", role: "PUR Lead", at: "2026-11-19 11:40", from: "Pending_Procurement", to: "Pending_Finance", note: "Sourcing & ASL supplier verified against QUO-MOU-2026-88." },
+      { id: "a3", type: "approved", actor: "Priya Voss", role: "FIN Lead", at: "2026-11-20 16:05", from: "Pending_Finance", to: "Pending_Admin", note: "Allocation verified (EHW Components). Routed to Admin (> ₹1,00,000 limit)." }
+    ]
+  },
+  {
+    id: "exp-102", ref: "EXP-2026-0102", ownerId: "u-aarav", requesterName: "Aarav Mehta", dept: "EHW",
+    project: "PRJ-TCU-03 · Telematics Control Unit", requestType: "travel",
+    category: "Travel & Transport", currency: "INR", amount: 24500, actualAmount: null,
+    purpose: "Outstation EOL & ARAI pre-compliance visit — Pune",
+    destination: "ARAI Chakan · Pune (Metro)", travelStart: "2026-12-08", travelEnd: "2026-12-11",
+    travelCap: 22000, travelExceptionReason: "Hotel tariff peak week near Chakan MIDC",
+    requiredDate: "2026-12-06", raisedDate: "2026-12-01", status: "Pending_Policy_Exception",
+    firstApproved: false, financeLimit: 100000, postingRef: "", evidenceRef: "",
+    activity: [
+      { id: "b1", type: "raised", actor: "Aarav Mehta", role: "EHW Member", at: "2026-12-01 09:20", from: null, to: "Pending_Policy_Exception", note: "Travel advance ₹24,500 exceeds Metro ceiling ₹22,000. Exception flagged." }
+    ]
+  },
+  {
+    id: "exp-103", ref: "EXP-2026-0103", ownerId: "u-neha", requesterName: "Neha Kulkarni", dept: "PUR",
+    project: null, requestType: "reimbursement", subType: "Misc Expense",
+    category: "Office & Operations", currency: "INR", amount: 4850, actualAmount: null,
+    purpose: "Urgent courier & ESD packaging bags for vendor sample dispatch",
+    merchant: "BlueDart & Alpha Pack", expenseDate: "2026-11-28", receiptRef: "INV-BD-4412",
+    requiredDate: "2026-12-12", raisedDate: "2026-12-02", status: "Returned",
+    firstApproved: false, financeLimit: 100000, postingRef: "", evidenceRef: "",
+    activity: [
+      { id: "c1", type: "raised", actor: "Neha Kulkarni", role: "PUR Member", at: "2026-12-02 14:10", from: null, to: "Pending_Finance", note: "Misc reimbursement claim submitted with official-purpose certification." },
+      { id: "c2", type: "sent_back", actor: "Priya Voss", role: "FIN Lead", at: "2026-12-03 10:30", from: "Pending_Finance", to: "Returned", reason: "Please split GST invoice reference for Alpha Pack and attach BlueDart airway bill no." }
+    ]
+  },
+  {
+    id: "exp-104", ref: "EXP-2026-0104", ownerId: "u-rohan", requesterName: "Rohan Joshi", dept: "EHW",
+    project: "PRJ-BCU-02 · Battery Control Unit", requestType: "reimbursement", subType: "Outstation Tour Claim",
+    category: "Travel & Transport", currency: "INR", amount: 38500, actualAmount: 36800,
+    purpose: "Customer plant bring-up at Tata Motors Sanand",
+    merchant: "IndiGo / Ginger Sanand", expenseDate: "2026-10-14", receiptRef: "TOUR-SAN-104",
+    requiredDate: "2026-10-25", raisedDate: "2026-10-16", status: "Settled",
+    firstApproved: true, financeLimit: 100000, postingRef: "ZOHO-BILL-2026-419", evidenceRef: "NEFT-HDFC-992817",
+    activity: [
+      { id: "d1", type: "raised", actor: "Rohan Joshi", role: "EHW Lead", at: "2026-10-16 11:00", from: null, to: "Pending_Finance", note: "Outstation Tour Claim submitted." },
+      { id: "d2", type: "approved", actor: "Priya Voss", role: "FIN Lead", at: "2026-10-17 15:20", from: "Pending_Finance", to: "Approved", note: "Approved & reserved ₹38,500 against EHW Travel FY 2026-27." },
+      { id: "d3", type: "settled", actor: "Priya Voss", role: "FIN Lead", at: "2026-10-20 17:45", from: "Approved", to: "Settled", note: "Disbursed ₹36,800 via NEFT (Ref: ZOHO-BILL-2026-419 / NEFT-HDFC-992817)." }
+    ]
+  },
+  {
+    id: "exp-105", ref: "EXP-2026-0105", ownerId: "u-priya", requesterName: "Priya Voss", dept: "FIN",
+    project: null, requestType: "purchase", purchaseKind: "service",
+    category: "Statutory Payment", currency: "INR", amount: 185000, actualAmount: 185000,
+    purpose: "Q3 Statutory Audit & GST Reconciliation Retainer",
+    itemOrService: "Statutory Compliance & Tax Filing Fee", quantity: 1,
+    supplierName: "SUP-003 · Mehta & Associates CA", quotationRef: "ENG-CA-2026",
+    requiredDate: "2026-11-15", raisedDate: "2026-11-02", status: "Settled",
+    firstApproved: true, financeLimit: 150000, postingRef: "ZOHO-BILL-2026-440", evidenceRef: "RTGS-ICICI-77120",
+    activity: [
+      { id: "e1", type: "raised", actor: "Priya Voss", role: "FIN Lead", at: "2026-11-02 09:30", from: null, to: "Pending_Procurement", note: "Statutory retainer raised; self-approval blocked by DB rule." },
+      { id: "e2", type: "approved", actor: "Vikram Rao", role: "PUR Lead", at: "2026-11-03 12:15", from: "Pending_Procurement", to: "Pending_Admin", note: "Routed to Admin (Finance lead cannot approve own request)." },
+      { id: "e3", type: "approved", actor: "Sanjay Kapoor (MD)", role: "Executive Admin", at: "2026-11-04 10:05", from: "Pending_Admin", to: "Approved", note: "Approved by MD." },
+      { id: "e4", type: "settled", actor: "Sanjay Kapoor (MD)", role: "Executive Admin", at: "2026-11-05 16:30", from: "Approved", to: "Settled", note: "Settled ₹1,85,000 by MD (self-settlement by requester blocked)." }
+    ]
+  },
+  {
+    id: "exp-106", ref: "EXP-2026-0106", ownerId: "u-rohan", requesterName: "Rohan Joshi", dept: "EHW",
+    project: "PRJ-TCU-03 · Telematics Control Unit", requestType: "purchase", purchaseKind: "goods",
+    category: "Electronic Components & Lab Supplies", currency: "INR", amount: 52000, actualAmount: null,
+    purpose: "Duplicate oscilloscope probe order (already stocked in Lab)",
+    itemOrService: "100MHz Differential Probe", quantity: 2, supplierName: "Tektronix India",
+    requiredDate: "2026-11-30", raisedDate: "2026-11-10", status: "Rejected",
+    firstApproved: false, financeLimit: 100000, postingRef: "", evidenceRef: "",
+    activity: [
+      { id: "f1", type: "raised", actor: "Rohan Joshi", role: "EHW Lead", at: "2026-11-10 13:00", from: null, to: "Pending_Procurement", note: "Submitted probe request." },
+      { id: "f2", type: "rejected", actor: "Vikram Rao", role: "PUR Lead", at: "2026-11-11 11:20", from: "Pending_Procurement", to: "Rejected", reason: "2 probes already available in QA/EHW Stores inventory." }
+    ]
+  },
+  {
+    id: "exp-107", ref: "EXP-2026-0107", ownerId: "u-vikram", requesterName: "Vikram Rao", dept: "PUR",
+    project: null, requestType: "purchase", purchaseKind: "service",
+    category: "Software & Subscriptions", currency: "USD", amount: 1800, actualAmount: 1800,
+    purpose: "Annual Supplier Risk & Tariff Intelligence Seat",
+    itemOrService: "Altium / SiliconExpert Seat Renewal", quantity: 1, supplierName: "SiliconExpert",
+    requiredDate: "2026-12-20", raisedDate: "2026-11-22", status: "Settled",
+    firstApproved: true, financeLimit: 2500, postingRef: "ZOHO-USD-089", evidenceRef: "CARD-CORP-441",
+    activity: [
+      { id: "g1", type: "raised", actor: "Vikram Rao", role: "PUR Lead", at: "2026-11-22 15:00", from: null, to: "Pending_Finance", note: "USD software renewal." },
+      { id: "g2", type: "approved", actor: "Priya Voss", role: "FIN Lead", at: "2026-11-23 11:00", from: "Pending_Finance", to: "Approved", note: "Approved in USD allocation (never mixed with INR)." },
+      { id: "g3", type: "settled", actor: "Priya Voss", role: "FIN Lead", at: "2026-11-24 14:25", from: "Approved", to: "Settled", note: "Settled $1,800." }
+    ]
+  },
+  {
+    id: "exp-108", ref: "EXP-2026-0108", ownerId: "u-aarav", requesterName: "Aarav Mehta", dept: "EHW",
+    project: "PRJ-TCU-03 · Telematics Control Unit", requestType: "purchase", purchaseKind: "goods",
+    category: "Electronic Components & Lab Supplies", currency: "INR", amount: 32000, actualAmount: null,
+    purpose: "Pre-compliance RF coaxial attenuator kit",
+    itemOrService: "SMA RF Attenuator Set", quantity: 4, supplierName: "SUP-019 · RF-Tech India",
+    requiredDate: "2026-12-15", raisedDate: "2026-12-03", status: "Pending_Procurement",
+    firstApproved: false, financeLimit: 100000, postingRef: "", evidenceRef: "",
+    activity: [
+      { id: "h1", type: "raised", actor: "Aarav Mehta", role: "EHW Member", at: "2026-12-03 16:40", from: null, to: "Pending_Procurement", note: "Awaiting PUR sourcing verification." }
+    ]
+  }
+];
+
+function actor() { return ROLES[currentRoleKey]; }
+
+function isVisible(exp) {
+  const a = actor();
+  if (a.role === "admin" || a.dept === "FIN") return true;
+  if (exp.ownerId === a.id) return true;
+  if (a.role === "department_lead" && a.dept === "PUR") {
+    return exp.dept === "PUR" || exp.status === "Pending_Procurement";
+  }
+  if (a.role === "department_lead") return exp.dept === a.dept;
+  return false;
+}
+
+function inPeriod(dateStr) {
+  if (currentPeriod === "ALL") return true;
+  if (currentPeriod === "FY") return dateStr >= "2026-04-01" && dateStr <= "2027-03-31";
+  if (currentPeriod === "MONTH") return dateStr >= "2026-12-01" && dateStr <= "2026-12-31";
+  if (currentPeriod === "LAST_MONTH") return dateStr >= "2026-11-01" && dateStr <= "2026-11-30";
+  return true;
+}
+
+function fmtMoney(n, cur = currentCurrency) {
+  if (n === null || n === undefined) return "—";
+  if (cur === "INR") return "₹" + Number(n).toLocaleString("en-IN");
+  return "$" + Number(n).toLocaleString("en-US");
+}
+
+function numberToIndianWords(num) {
+  num = Math.round(Number(num) || 0);
+  if (num === 0) return "Zero";
+  const ones = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+  const tens = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+  const two = (n) => n < 20 ? ones[n] : tens[Math.floor(n/10)] + (n%10 ? " " + ones[n%10] : "");
+  const three = (n) => (n >= 100 ? ones[Math.floor(n/100)] + " Hundred" + (n%100 ? " " : "") : "") + two(n%100);
+  let out = [];
+  const cr = Math.floor(num / 10000000); num %= 10000000;
+  const lk = Math.floor(num / 100000); num %= 100000;
+  const th = Math.floor(num / 1000); num %= 1000;
+  if (cr) out.push(three(cr) + " Crore");
+  if (lk) out.push(two(lk) + " Lakh");
+  if (th) out.push(two(th) + " Thousand");
+  if (num) out.push(three(num));
+  return out.join(" ") + " Only";
+}
+
+function statusBadge(st) {
+  const map = {
+    Pending_Procurement: ["b-proc", "Pending Procurement"],
+    Pending_Finance: ["b-pending", "Pending Finance"],
+    Pending_Admin: ["b-pending", "Pending Admin"],
+    Pending_Policy_Exception: ["b-returned", "Policy Exception"],
+    Approved: ["b-approved", "Approved"],
+    Settled: ["b-settled", "Settled / Disbursed"],
+    Returned: ["b-returned", "Sent Back"],
+    Rejected: ["b-rejected", "Rejected"],
+    Cancelled: ["b-cancelled", "Cancelled"]
+  };
+  const [cls, lbl] = map[st] || ["b-cancelled", st];
+  return `<span class="badge ${cls}">${lbl}</span>`;
+}
+
+function dueLabel(dateStr, status) {
+  if (["Settled","Rejected","Cancelled"].includes(status)) return `<span style="color:var(--muted)">Closed</span>`;
+  const diff = Math.ceil((new Date(dateStr) - new Date("2026-12-04")) / 86400000);
+  if (diff <= 2) return `<span class="due-red">${diff < 0 ? "Overdue" : diff + "d left"}</span>`;
+  if (diff <= 5) return `<span class="due-amber">${diff}d left</span>`;
+  return `<span class="due-green">${diff}d left</span>`;
+}
+
+function canApprove(exp) {
+  const a = actor();
+  if (exp.ownerId === a.id) return false; // Hard self-approval block!
+  if (exp.status === "Pending_Procurement") return a.role === "admin" || (a.role === "department_lead" && a.dept === "PUR");
+  if (exp.status === "Pending_Finance") return a.role === "admin" || (a.role === "department_lead" && a.dept === "FIN");
+  if (exp.status === "Pending_Admin") return a.role === "admin";
+  if (exp.status === "Pending_Policy_Exception") return a.role === "admin" || (a.role === "department_lead" && a.dept === "FIN");
+  return false;
+}
+
+function canSettle(exp) {
+  const a = actor();
+  return exp.status === "Approved" && exp.ownerId !== a.id && (a.role === "admin" || (a.role === "department_lead" && a.dept === "FIN"));
+}
+
+function canEdit(exp) {
+  const a = actor();
+  return exp.ownerId === a.id && ((exp.status.startsWith("Pending_") && !exp.firstApproved) || exp.status === "Returned");
+}
+
+function canCancel(exp) {
+  const a = actor();
+  return exp.ownerId === a.id && !["Approved","Settled","Rejected","Cancelled"].includes(exp.status);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function changeRole(key) {
+  currentRoleKey = key;
+  if (openExpenseId) {
+    const exp = expenses.find(e => e.id === openExpenseId);
+    if (!exp || !isVisible(exp)) closeDrawer();
+  }
+  render();
+}
+
+function setPeriod(p, btn) {
+  currentPeriod = p;
+  document.querySelectorAll("#periodSwitch button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function setCurrency(c) { currentCurrency = c; render(); }
+
+function setTab(t, btn) {
+  currentTab = t;
+  document.querySelectorAll(".tabs .tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderTab();
+}
+
+function render() {
+  const a = actor();
+  document.getElementById("scopeSubtitle").textContent =
+    `Signed in as ${a.name} · ${a.label} · Timezone: Asia/Kolkata (IST)`;
+
+  const bannerMsg = {
+    emp_ehw: `<strong>Employee View (${a.dept}):</strong> You see only your own claims, can edit before first approval, cancel open claims, and inspect who acted in the Activity Log.`,
+    emp_pur: `<strong>PUR Member View:</strong> In <em>Budgets &amp; Expenses</em> you see only your own expense claims. Production BOM POs, Supplier Registration &amp; RFQs stay in the separate <strong>Purchasing &amp; Suppliers</strong> workspace.`,
+    lead_ehw: `<strong>Department Lead View (${a.dept}):</strong> You see ${a.dept} team claims and ${a.dept} FY spend charts.`,
+    lead_pur: `<strong>PUR Lead View:</strong> You see PUR team claims <strong>plus</strong> all org-wide operational Purchase requests at <em>Pending Procurement</em> for sourcing verification before Finance checks budget.`,
+    lead_fin: `<strong>Finance Lead (FIN) View:</strong> Full org visibility, FY analytics, Travel Policy exception review, budget allocation checks &amp; settlement posting (self-approval of your own request is blocked).`,
+    admin:    `<strong>Executive Admin View:</strong> Full org visibility, high-value approvals (&gt; Finance limit), and fallback approval when Finance raises a request.`
+  }[currentRoleKey];
+  document.getElementById("roleBanner").innerHTML = `<span>${bannerMsg}</span><span class="badge b-proc">Purchasing POs stay separate</span>`;
+
+  document.getElementById("btnAddAlloc").style.display = (a.role === "admin" || a.dept === "FIN") ? "inline-flex" : "none";
+
+  const visibleInPeriod = expenses.filter(e => isVisible(e) && inPeriod(e.raisedDate));
+  const currencies = [...new Set(visibleInPeriod.map(e => e.currency))];
+  if (!currencies.length) currencies.push("INR");
+  if (!currencies.includes(currentCurrency)) currentCurrency = currencies[0];
+
+  document.getElementById("currencySwitch").innerHTML = currencies.map(c =>
+    `<button class="${c === currentCurrency ? "active" : ""}" onclick="setCurrency('${c}')">${c}</button>`
+  ).join("");
+
+  const hiddenCount = visibleInPeriod.filter(e => e.currency !== currentCurrency).length;
+  document.getElementById("currencyNote").textContent = hiddenCount
+    ? `${hiddenCount} request(s) in other currencies hidden (currencies are never blended)`
+    : "";
+
+  const scoped = visibleInPeriod.filter(e => e.currency === currentCurrency);
+  const disbursed = scoped.filter(e => e.status === "Settled").reduce((s, e) => s + (e.actualAmount || e.amount), 0);
+  const requested = scoped.reduce((s, e) => s + e.amount, 0);
+  const rejected = scoped.filter(e => e.status === "Rejected").reduce((s, e) => s + e.amount, 0);
+
+  const visAlloc = allocations.filter(al => {
+    if (al.currency !== currentCurrency) return false;
+    if (a.role === "admin" || a.dept === "FIN") return true;
+    if (a.role === "department_lead") return al.dept === a.dept;
+    return false;
+  });
+  const totAlloc = visAlloc.reduce((s, x) => s + x.allocated, 0);
+  const totComm = visAlloc.reduce((s, x) => s + x.committed, 0);
+  const totSpent = visAlloc.reduce((s, x) => s + x.spent, 0);
+  const totAvail = totAlloc - totComm - totSpent;
+
+  let kpis = `
+    <article class="card">
+      <div class="kpi-top">
+        <span>Disbursed / Settled (${currentCurrency})</span>
+        <span class="info-dot" data-tip="Leads with verified Settled amount. Requested includes Pending, Approved, Settled, Rejected & Cancelled grouped by raised date.">i</span>
+      </div>
+      <div class="kpi-val" style="color:var(--success)">${fmtMoney(disbursed)}</div>
+      <div class="kpi-sub">
+        <span>Requested: <strong>${fmtMoney(requested)}</strong></span>
+        <span style="color:var(--danger)">Rejected: <strong>${fmtMoney(rejected)}</strong></span>
+      </div>
+    </article>
+    <article class="card">
+      <div class="kpi-top">
+        <span>Open / In-Flight Claims</span>
+        <span class="info-dot" data-tip="Requests awaiting PUR, Finance, Admin, Exception review, or Sent Back for correction.">i</span>
+      </div>
+      <div class="kpi-val">${scoped.filter(e => !["Settled","Rejected","Cancelled"].includes(e.status)).length}</div>
+      <div class="kpi-sub"><span>Actionable by you: <strong>${scoped.filter(e => canApprove(e) || canSettle(e) || canEdit(e)).length}</strong></span></div>
+    </article>
+  `;
+  if (a.role !== "member") {
+    kpis += `
+      <article class="card">
+        <div class="kpi-top">
+          <span>Approved Allocation (${currentCurrency})</span>
+          <span class="info-dot" data-tip="Approved FY budget allocations for your visible departments. Committed reserves are approved claims awaiting settlement.">i</span>
+        </div>
+        <div class="kpi-val">${fmtMoney(totAlloc)}</div>
+        <div class="kpi-sub"><span>Committed: <strong>${fmtMoney(totComm)}</strong></span><span>Posted: <strong>${fmtMoney(totSpent)}</strong></span></div>
+      </article>
+      <article class="card">
+        <div class="kpi-top">
+          <span>Available Budget Balance</span>
+          <span class="info-dot" data-tip="Allocated minus Committed Reserves minus Posted Actuals. DB blocks approval if claim exceeds available balance.">i</span>
+        </div>
+        <div class="kpi-val" style="color:${totAvail >= 0 ? "var(--primary)" : "var(--danger)"}">${fmtMoney(totAvail)}</div>
+        <div class="kpi-sub"><span>${visAlloc.length} active allocation row(s)</span></div>
+      </article>
+    `;
+  }
+  document.getElementById("kpiGrid").innerHTML = kpis;
+
+  // Charts for Lead / FIN / Admin
+  if (a.role === "member") {
+    document.getElementById("chartsGrid").innerHTML = "";
+  } else {
+    const months = ["2026-10", "2026-11", "2026-12"];
+    const monthLabels = { "2026-10": "Oct 2026", "2026-11": "Nov 2026", "2026-12": "Dec 2026" };
+    const mData = months.map(m => {
+      const rows = scoped.filter(e => e.raisedDate.startsWith(m));
+      return {
+        label: monthLabels[m],
+        req: rows.reduce((s, e) => s + e.amount, 0),
+        set: rows.filter(e => e.status === "Settled").reduce((s, e) => s + (e.actualAmount || e.amount), 0)
+      };
+    });
+    const maxM = Math.max(1, ...mData.map(d => Math.max(d.req, d.set)));
+
+    const depts = [...new Set(scoped.map(e => e.dept))];
+    const dData = depts.map(d => {
+      const rows = scoped.filter(e => e.dept === d);
+      return {
+        label: d,
+        req: rows.reduce((s, e) => s + e.amount, 0),
+        set: rows.filter(e => e.status === "Settled").reduce((s, e) => s + (e.actualAmount || e.amount), 0)
+      };
+    });
+    const maxD = Math.max(1, ...dData.map(d => Math.max(d.req, d.set)));
+
+    const renderBars = (list, maxVal) => list.length ? list.map(d => `
+      <div class="bar-row">
+        <strong>${d.label}</strong>
+        <div class="bar-track">
+          <div class="bar bar-req" style="width:${(d.req/maxVal)*100}%" title="Requested: ${fmtMoney(d.req)}"></div>
+          <div class="bar bar-set" style="width:${(d.set/maxVal)*100}%" title="Settled: ${fmtMoney(d.set)}"></div>
+        </div>
+        <span style="text-align:right;font-size:11px;">${fmtMoney(d.req)} / <strong style="color:var(--success)">${fmtMoney(d.set)}</strong></span>
+      </div>
+    `).join("") : `<p style="color:var(--muted);font-size:12px;">No spend in this currency &amp; period.</p>`;
+
+    document.getElementById("chartsGrid").innerHTML = `
+      <article class="card">
+        <div class="chart-header">
+          <h3>Spend Over Time (${currentCurrency}) <span class="info-dot" data-tip="Grouped by request raised date. Compares Requested vs. actually Settled.">i</span></h3>
+          <div class="legend">
+            <span><i class="swatch" style="background:#93c5fd"></i>Requested</span>
+            <span><i class="swatch" style="background:#059669"></i>Settled</span>
+          </div>
+        </div>
+        <div class="bar-chart">${renderBars(mData, maxM)}</div>
+      </article>
+      <article class="card">
+        <div class="chart-header">
+          <h3>Amount by Department (${currentCurrency}) <span class="info-dot" data-tip="Visible requests grouped by department. Useful to spot un-settled commitments.">i</span></h3>
+          <div class="legend">
+            <span><i class="swatch" style="background:#93c5fd"></i>Requested</span>
+            <span><i class="swatch" style="background:#059669"></i>Settled</span>
+          </div>
+        </div>
+        <div class="bar-chart">${renderBars(dData, maxD)}</div>
+      </article>
+    `;
+  }
+
+  document.getElementById("countReq").textContent = scoped.length;
+  document.getElementById("countAlloc").textContent = visAlloc.length;
+  document.getElementById("countExc").textContent = scoped.filter(e => e.status === "Pending_Policy_Exception").length;
+  renderTab();
+  if (openExpenseId) renderDrawer(openExpenseId);
+}
+
+function renderTab() {
+  const a = actor();
+  const visible = expenses.filter(e => isVisible(e) && inPeriod(e.raisedDate) && e.currency === currentCurrency);
+  const body = document.getElementById("tabBody");
+
+  if (currentTab === "requests") {
+    const filtered = visible.filter(e => {
+      if (statusFilter !== "ALL" && e.status !== statusFilter) return false;
+      if (typeFilter !== "ALL" && e.requestType !== typeFilter) return false;
+      if (searchTerm.trim()) {
+        const q = searchTerm.toLowerCase();
+        const hay = `${e.ref} ${e.requesterName} ${e.dept} ${e.category} ${e.purpose} ${e.project||""} ${e.supplierName||""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    body.innerHTML = `
+      <div class="filters">
+        <input style="min-width:260px;flex:1;max-width:360px;" placeholder="Search REF, requester, project, supplier..." value="${searchTerm}" oninput="searchTerm=this.value;renderTab()"/>
+        <select onchange="typeFilter=this.value;renderTab()">
+          <option value="ALL" ${typeFilter==="ALL"?"selected":""}>All Types</option>
+          <option value="travel" ${typeFilter==="travel"?"selected":""}>Travel</option>
+          <option value="reimbursement" ${typeFilter==="reimbursement"?"selected":""}>Reimbursement</option>
+          <option value="purchase" ${typeFilter==="purchase"?"selected":""}>Purchase (PR)</option>
+        </select>
+        <select onchange="statusFilter=this.value;renderTab()">
+          <option value="ALL" ${statusFilter==="ALL"?"selected":""}>All Statuses</option>
+          <option value="Pending_Procurement" ${statusFilter==="Pending_Procurement"?"selected":""}>Pending Procurement</option>
+          <option value="Pending_Policy_Exception" ${statusFilter==="Pending_Policy_Exception"?"selected":""}>Policy Exception</option>
+          <option value="Pending_Finance" ${statusFilter==="Pending_Finance"?"selected":""}>Pending Finance</option>
+          <option value="Pending_Admin" ${statusFilter==="Pending_Admin"?"selected":""}>Pending Admin</option>
+          <option value="Returned" ${statusFilter==="Returned"?"selected":""}>Sent Back</option>
+          <option value="Approved" ${statusFilter==="Approved"?"selected":""}>Approved</option>
+          <option value="Settled" ${statusFilter==="Settled"?"selected":""}>Settled</option>
+          <option value="Rejected" ${statusFilter==="Rejected"?"selected":""}>Rejected</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reference &amp; Requester</th>
+              <th>Type · Category · Dept</th>
+              <th>Details &amp; Context</th>
+              <th>Amount</th>
+              <th>Due</th>
+              <th>Status</th>
+              <th>Next Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map(e => `
+              <tr class="clickable" onclick="openDrawer('${e.id}')">
+                <td>
+                  <strong style="color:var(--primary);font-family:monospace;">${e.ref}</strong><br/>
+                  <span>${e.requesterName}</span>
+                  <div style="font-size:11px;color:var(--muted)">Raised ${e.raisedDate}</div>
+                </td>
+                <td>
+                  <span style="text-transform:capitalize;font-weight:600">${e.requestType}</span> · <strong>${e.dept}</strong><br/>
+                  <span style="color:var(--muted)">${e.category}</span>
+                </td>
+                <td>
+                  <div style="max-width:340px;">${e.purpose}</div>
+                  ${e.project ? `<div style="font-size:11px;color:var(--muted)">Project: ${e.project}</div>` : ""}
+                  ${e.supplierName ? `<div style="font-size:11px;color:var(--muted)">Supplier: ${e.supplierName}</div>` : ""}
+                  ${e.subType ? `<div style="font-size:11px;color:var(--muted)">HLPL Form: ${e.subType}</div>` : ""}
+                </td>
+                <td style="white-space:nowrap;">
+                  <strong>${fmtMoney(e.amount, e.currency)}</strong>
+                  ${e.actualAmount ? `<div style="font-size:11px;color:var(--success)">Settled: ${fmtMoney(e.actualAmount, e.currency)}</div>` : ""}
+                </td>
+                <td>${dueLabel(e.requiredDate, e.status)}</td>
+                <td>${statusBadge(e.status)}</td>
+                <td onclick="event.stopPropagation()">
+                  <button class="btn btn-sm" onclick="openDrawer('${e.id}')">Open &amp; Log (${e.activity.length})</button>
+                </td>
+              </tr>
+            `).join("") || `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--muted)">No matching permitted requests for ${a.label}.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (currentTab === "allocations") {
+    const visAlloc = allocations.filter(al => {
+      if (al.currency !== currentCurrency) return false;
+      if (a.role === "admin" || a.dept === "FIN") return true;
+      if (a.role === "department_lead") return al.dept === a.dept;
+      return false;
+    });
+    body.innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Department · Category</th><th>Period</th><th>Allocated</th><th>Committed</th><th>Spent</th><th>Available</th><th>FIN Limit</th></tr></thead>
+          <tbody>
+            ${visAlloc.map(al => {
+              const avail = al.allocated - al.committed - al.spent;
+              return `<tr>
+                <td><strong>${al.dept}</strong> · ${al.category}</td>
+                <td>${al.period}</td>
+                <td>${fmtMoney(al.allocated, al.currency)}</td>
+                <td>${fmtMoney(al.committed, al.currency)}</td>
+                <td>${fmtMoney(al.spent, al.currency)}</td>
+                <td style="font-weight:700;color:${avail>=0?"var(--success)":"var(--danger)"}">${fmtMoney(avail, al.currency)}</td>
+                <td>${fmtMoney(al.financeLimit, al.currency)}</td>
+              </tr>`;
+            }).join("") || `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--muted)">Allocations are visible to Department Leads, Finance, and Admin.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (currentTab === "exceptions") {
+    const exc = visible.filter(e => e.status === "Pending_Policy_Exception");
+    body.innerHTML = exc.length ? exc.map(e => `
+      <div class="card" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <strong>${e.ref} · ${e.requesterName} (${e.dept})</strong> — ${fmtMoney(e.amount, e.currency)} (Cap: ${fmtMoney(e.travelCap, e.currency)})<br/>
+          <span style="color:var(--muted)">${e.destination} · Reason: ${e.travelExceptionReason}</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm" onclick="openDrawer('${e.id}')">Inspect</button>
+          ${canApprove(e) ? `<button class="btn btn-sm btn-success" onclick="clearException('${e.id}')">Clear Exception</button>` : ""}
+        </div>
+      </div>
+    `).join("") : `<div class="card" style="color:var(--muted);text-align:center;">No pending travel-policy exceptions.</div>`;
+  } else {
+    body.innerHTML = `
+      <div class="charts-grid">
+        <article class="card">
+          <h3 style="margin-top:0">Configured Finance Categories</h3>
+          <p style="color:var(--muted);font-size:12px;">Managed by Finance in <code>ExpenseSettingsPanel</code> (includes new <strong>Statutory Payment</strong>).</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${CATEGORIES.map(c => `<span class="badge b-proc">${c}</span>`).join("")}
+          </div>
+        </article>
+        <article class="card">
+          <h3 style="margin-top:0">Purchasing vs. Finance Clean Separation</h3>
+          <ul style="margin:0;padding-left:18px;font-size:12px;color:#334155;">
+            <li><strong>Direct BOM / Production POs:</strong> Stay in the separate <em>Purchasing &amp; Suppliers</em> workspace (<code>SharedProcurementWorkspace</code>: ASL Supplier + Quotation → PO → Receiving).</li>
+            <li><strong>Operational Purchase Requests:</strong> Raised here by employees → reviewed by <strong>PUR Lead</strong> for sourcing → approved by <strong>FIN</strong> against budget.</li>
+            <li><strong>Zoho Books Handoff:</strong> SSM owns approvals + immutable Activity Log; settled vouchers carry <code>ZOHO-BILL-*</code> posting refs.</li>
+          </ul>
+        </article>
+      </div>
+    `;
+  }
+}
+
+function openDrawer(id) {
+  openExpenseId = id;
+  activityFilter = "ALL";
+  document.getElementById("drawerOverlay").classList.add("open");
+  renderDrawer(id);
+}
+function closeDrawer() {
+  openExpenseId = null;
+  document.getElementById("drawerOverlay").classList.remove("open");
+}
+
+function renderDrawer(id) {
+  const e = expenses.find(x => x.id === id);
+  if (!e) return;
+  const a = actor();
+  const isOwner = e.ownerId === a.id;
+
+  const filterMap = {
+    ALL: () => true,
+    approvals: x => x.type === "approved" || x.type === "exception",
+    sent_back: x => x.type === "sent_back" || x.type === "resubmitted",
+    edits: x => x.type === "edited",
+    payments: x => x.type === "settled",
+    cancelled: x => x.type === "cancelled" || x.type === "rejected"
+  };
+
+  let acts = e.activity.filter(filterMap[activityFilter] || filterMap.ALL);
+  if (activitySort === "DESC") acts = [...acts].reverse();
+
+  // Build visual approval chain stepper
+  const steps = [];
+  steps.push({ title: "1. Request Raised", sub: `${e.requesterName} · ${e.raisedDate}`, state: "done" });
+  if (e.travelCap) {
+    steps.push({
+      title: "Travel Policy Exception Check",
+      sub: e.status === "Pending_Policy_Exception" ? "Awaiting FIN / Admin clearance" : "Cleared",
+      state: e.status === "Pending_Policy_Exception" ? "active" : "done"
+    });
+  }
+  if (e.requestType === "purchase") {
+    const pDone = e.activity.some(x => x.from === "Pending_Procurement" && x.type === "approved");
+    steps.push({
+      title: "2. Procurement Sourcing Review (PUR Lead)",
+      sub: pDone ? "Sourcing & supplier verified" : e.status === "Pending_Procurement" ? "Awaiting Vikram Rao (PUR Lead)" : "Pending",
+      state: pDone ? "done" : e.status === "Pending_Procurement" ? "active" : ""
+    });
+  }
+  const fDone = e.activity.some(x => x.from === "Pending_Finance" && x.type === "approved");
+  steps.push({
+    title: `${e.requestType === "purchase" ? "3" : "2"}. Finance Budget Verification (FIN)`,
+    sub: fDone ? "Allocation verified & reserved" : e.status === "Pending_Finance" ? "Awaiting Finance Lead" : (e.status === "Returned" ? "Sent back for correction" : "Upcoming"),
+    state: fDone ? "done" : e.status === "Pending_Finance" ? "active" : e.status === "Returned" ? "returned" : e.status === "Rejected" ? "rejected" : ""
+  });
+  if (e.amount > e.financeLimit || (e.dept === "FIN" && e.ownerId === "u-priya")) {
+    const admDone = e.activity.some(x => x.from === "Pending_Admin" && x.type === "approved");
+    steps.push({
+      title: "Executive Admin Sign-off (High Value / FIN Self-Claim)",
+      sub: admDone ? "Approved by MD" : e.status === "Pending_Admin" ? "Awaiting MD approval" : "Upcoming",
+      state: admDone ? "done" : e.status === "Pending_Admin" ? "active" : ""
+    });
+  }
+  steps.push({
+    title: "Final Settlement / Disbursement (FIN)",
+    sub: e.status === "Settled" ? `Settled ${fmtMoney(e.actualAmount, e.currency)} · ${e.postingRef}` : e.status === "Approved" ? "Ready for settlement posting" : "Upcoming",
+    state: e.status === "Settled" ? "done" : e.status === "Approved" ? "active" : ""
+  });
+
+  const selfBlockHint = (isOwner && (a.role === "admin" || a.dept === "FIN" || a.dept === "PUR") && !["Settled","Rejected","Cancelled"].includes(e.status))
+    ? `<span class="badge b-rejected" title="Server rule SELF_APPROVAL_DENIED">Self-approval blocked</span>` : "";
+
+  document.getElementById("drawerContent").innerHTML = `
+    <div class="drawer-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:15px;font-family:monospace;">${e.ref}</strong>
+          ${statusBadge(e.status)}
+          ${dueLabel(e.requiredDate, e.status)}
+          ${selfBlockHint}
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+          ${e.requesterName} (${e.dept}) · <strong style="color:var(--text)">${fmtMoney(e.amount, e.currency)}</strong> · ${e.category}
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-sm" onclick="navigator.clipboard?.writeText(location.href.split('?')[0]+'?expenseId=${e.id}');showToast('Share link copied: ?expenseId=${e.id}')">Share Link</button>
+        <button class="btn btn-sm" onclick="openVoucher('${e.id}')">PDF Voucher</button>
+        ${canEdit(e) ? `<button class="btn btn-sm" onclick="openEditModal('${e.id}')">Edit</button>` : ""}
+        ${canCancel(e) ? `<button class="btn btn-sm" onclick="openReasonModal('${e.id}','cancel')">Cancel</button>` : ""}
+        ${canApprove(e) ? `
+          <button class="btn btn-sm btn-amber" onclick="openReasonModal('${e.id}','send_back')">Send Back</button>
+          <button class="btn btn-sm btn-danger" onclick="openReasonModal('${e.id}','reject')">Reject</button>
+          <button class="btn btn-sm btn-success" onclick="${e.status==="Pending_Policy_Exception" ? `clearException('${e.id}')` : `approveExpense('${e.id}')`}">${e.status==="Pending_Procurement"?"Verify & Forward":"Approve"}</button>
+        ` : ""}
+        ${canSettle(e) ? `<button class="btn btn-sm btn-primary" onclick="openSettleModal('${e.id}')">Post Settlement</button>` : ""}
+        <button class="btn btn-sm" onclick="closeDrawer()">✕</button>
+      </div>
+    </div>
+
+    <div class="drawer-body">
+      <div>
+        <div class="card" style="margin-bottom:14px;">
+          <h4 style="margin:0 0 8px">Request Details</h4>
+          <p style="margin:0 0 8px;"><strong>Purpose:</strong> ${e.purpose}</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;">
+            <div><span style="color:var(--muted)">Type:</span> <strong style="text-transform:capitalize">${e.requestType}</strong></div>
+            <div><span style="color:var(--muted)">Required Date:</span> <strong>${e.requiredDate}</strong></div>
+            ${e.project ? `<div class="full"><span style="color:var(--muted)">Project:</span> <strong>${e.project}</strong></div>` : ""}
+            ${e.supplierName ? `<div class="full"><span style="color:var(--muted)">Supplier:</span> <strong>${e.supplierName}</strong> ${e.quotationRef ? `(${e.quotationRef})` : ""}</div>` : ""}
+            ${e.destination ? `<div class="full"><span style="color:var(--muted)">Travel:</span> <strong>${e.destination}</strong> (${e.travelStart} to ${e.travelEnd})</div>` : ""}
+            ${e.merchant ? `<div class="full"><span style="color:var(--muted)">Merchant / Bill:</span> <strong>${e.merchant}</strong> (${e.receiptRef||"—"})</div>` : ""}
+            ${e.postingRef ? `<div class="full" style="color:var(--success)"><strong>Posting Ref:</strong> ${e.postingRef} · Evidence: ${e.evidenceRef}</div>` : ""}
+          </div>
+          ${e.firstApproved && isOwner ? `<p style="margin:8px 0 0;font-size:11px;color:var(--amber);">🔒 Edit locked after first approval unless a reviewer sends this back.</p>` : ""}
+        </div>
+
+        <div class="card">
+          <h4 style="margin:0 0 4px">Approval Timeline</h4>
+          <p style="margin:0 0 8px;font-size:11.5px;color:var(--muted)">Full path shown upfront — every participant sees where the request stands.</p>
+          <div class="stepper">
+            ${steps.map((s, idx) => `
+              <div class="step-node ${s.state}">
+                <div class="step-dot">${s.state==="done"?"✓":idx+1}</div>
+                <div>
+                  <div style="font-weight:700;font-size:12.5px;">${s.title}</div>
+                  <div style="font-size:11.5px;color:var(--muted);">${s.sub}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      <!-- IMMUTABLE ACTIVITY LOG PANEL -->
+      <div class="activity-card">
+        <div class="activity-top">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Activity Log <span style="font-weight:400;color:var(--muted)">(Immutable · DB-attributed)</span></strong>
+            <button class="btn btn-sm" onclick="activitySort=activitySort==='DESC'?'ASC':'DESC';renderDrawer('${e.id}')">${activitySort==="DESC"?"Newest first ↓":"Oldest first ↑"}</button>
+          </div>
+          <div class="chips">
+            ${[
+              ["ALL","All", e.activity.length],
+              ["approvals","Approvals", e.activity.filter(filterMap.approvals).length],
+              ["sent_back","Sent back", e.activity.filter(filterMap.sent_back).length],
+              ["edits","Edits", e.activity.filter(filterMap.edits).length],
+              ["payments","Payments", e.activity.filter(filterMap.payments).length],
+              ["cancelled","Reject/Cancel", e.activity.filter(filterMap.cancelled).length]
+            ].map(([k, lbl, cnt]) => `<button class="chip ${activityFilter===k?"active":""}" onclick="activityFilter='${k}';renderDrawer('${e.id}')">${lbl} (${cnt})</button>`).join("")}
+          </div>
+        </div>
+
+        <div class="activity-feed">
+          ${acts.map(x => `
+            <div class="act-item">
+              <div class="act-meta">
+                <span><strong style="color:var(--text)">${x.actor}</strong> · ${x.role}</span>
+                <span>${x.at}</span>
+              </div>
+              <div>
+                <span style="text-transform:uppercase;font-size:10px;font-weight:800;color:var(--primary)">${x.type.replace("_"," ")}</span>
+                ${x.from || x.to ? `<span style="font-size:11px;color:var(--muted)"> · ${x.from||"New"} → <strong>${x.to||""}</strong></span>` : ""}
+              </div>
+              ${x.note ? `<div style="margin-top:4px;">${x.note}</div>` : ""}
+              ${x.reason ? `<div class="quote-box">“${x.reason}”</div>` : ""}
+              ${(x.diffs||[]).map(d => `<div class="diff-row">${d}</div>`).join("")}
+            </div>
+          `).join("") || `<div style="text-align:center;color:var(--muted);padding:20px;">No entries in this filter.</div>`}
+        </div>
+
+        <div class="remark-box">
+          <input id="remarkInput" style="flex:1;" placeholder="Add an immutable remark (visible to participants)..." />
+          <button class="btn btn-sm btn-primary" onclick="addRemark('${e.id}')">Post</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function nowStamp() { return "2026-12-04 20:" + String(Math.floor(10 + Math.random()*49)); }
+
+function addRemark(id) {
+  const inp = document.getElementById("remarkInput");
+  const txt = (inp.value || "").trim();
+  if (!txt) return;
+  const e = expenses.find(x => x.id === id);
+  const a = actor();
+  e.activity.push({ id: "r-"+Date.now(), type: "remark", actor: a.name, role: a.label, at: nowStamp(), note: txt });
+  showToast("Remark logged.");
+  renderDrawer(id);
+}
+
+function clearException(id) {
+  const e = expenses.find(x => x.id === id);
+  const a = actor();
+  e.status = "Pending_Finance";
+  e.activity.push({ id: "ex-"+Date.now(), type: "exception", actor: a.name, role: a.label, at: nowStamp(), from: "Pending_Policy_Exception", to: "Pending_Finance", note: "Travel policy exception cleared; forwarded to Finance." });
+  showToast(`${e.ref} cleared to Pending Finance.`);
+  render();
+}
+
+function approveExpense(id) {
+  const e = expenses.find(x => x.id === id);
+  const a = actor();
+  const prev = e.status;
+  if (prev === "Pending_Procurement") {
+    e.status = (e.dept === "FIN" && e.ownerId === "u-priya") ? "Pending_Admin" : "Pending_Finance";
+    e.firstApproved = true;
+    e.activity.push({ id: "ap-"+Date.now(), type: "approved", actor: a.name, role: a.label, at: nowStamp(), from: prev, to: e.status, note: "Sourcing & supplier verified by PUR." });
+  } else if (prev === "Pending_Finance") {
+    if (e.amount > e.financeLimit && a.role !== "admin") {
+      e.status = "Pending_Admin";
+      e.firstApproved = true;
+      e.activity.push({ id: "ap-"+Date.now(), type: "approved", actor: a.name, role: a.label, at: nowStamp(), from: prev, to: e.status, note: `Allocation verified. Routed to Admin (> ${fmtMoney(e.financeLimit, e.currency)}).` });
+    } else {
+      const alloc = allocations.find(al => al.dept === e.dept && al.category === e.category && al.currency === e.currency);
+      if (alloc && (alloc.allocated - alloc.committed - alloc.spent) < e.amount) {
+        return showToast("Blocked: INSUFFICIENT_BUDGET in matching allocation!");
+      }
+      if (alloc) alloc.committed += e.amount;
+      e.status = "Approved";
+      e.firstApproved = true;
+      e.activity.push({ id: "ap-"+Date.now(), type: "approved", actor: a.name, role: a.label, at: nowStamp(), from: prev, to: "Approved", note: `Approved & committed ${fmtMoney(e.amount, e.currency)} to ${e.dept} allocation.` });
+    }
+  } else if (prev === "Pending_Admin") {
+    const alloc = allocations.find(al => al.dept === e.dept && al.category === e.category && al.currency === e.currency);
+    if (alloc) alloc.committed += e.amount;
+    e.status = "Approved";
+    e.firstApproved = true;
+    e.activity.push({ id: "ap-"+Date.now(), type: "approved", actor: a.name, role: a.label, at: nowStamp(), from: prev, to: "Approved", note: `Executive Admin approved & committed ${fmtMoney(e.amount, e.currency)}.` });
+  }
+  showToast(`${e.ref} → ${e.status.replaceAll("_"," ")}`);
+  render();
+}
+
+function openReasonModal(id, kind) {
+  const title = kind === "send_back" ? "Send Back for Correction" : kind === "reject" ? "Reject Request (Terminal)" : "Cancel Request (Terminal)";
+  document.getElementById("actionBox").innerHTML = `
+    <div class="drawer-header"><strong>${title}</strong><button class="btn btn-sm" onclick="closeActionModal()">✕</button></div>
+    <div style="padding:16px;display:flex;flex-direction:column;gap:10px;">
+      <label style="font-weight:600;">Mandatory Reason (recorded permanently in Activity Log):</label>
+      <textarea id="reasonTxt" rows="3" placeholder="Enter exact reason..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn" onclick="closeActionModal()">Close</button>
+        <button class="btn btn-primary" onclick="submitReason('${id}','${kind}')">Confirm</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("actionOverlay").classList.add("open");
+}
+
+function submitReason(id, kind) {
+  const r = (document.getElementById("reasonTxt").value || "").trim();
+  if (r.length < 3) return showToast("Please enter at least 3 characters.");
+  const e = expenses.find(x => x.id === id);
+  const a = actor();
+  const prev = e.status;
+  if (kind === "send_back") {
+    e.status = "Returned"; e.firstApproved = false;
+    e.activity.push({ id: "sb-"+Date.now(), type: "sent_back", actor: a.name, role: a.label, at: nowStamp(), from: prev, to: "Returned", reason: r });
+  } else if (kind === "reject") {
+    e.status = "Rejected";
+    e.activity.push({ id: "rj-"+Date.now(), type: "rejected", actor: a.name, role: a.label, at: nowStamp(), from: prev, to: "Rejected", reason: r });
+  } else {
+    e.status = "Cancelled";
+    e.activity.push({ id: "cn-"+Date.now(), type: "cancelled", actor: a.name, role: a.label, at: nowStamp(), from: prev, to: "Cancelled", reason: r });
+  }
+  closeActionModal();
+  showToast(`${e.ref} updated to ${e.status}.`);
+  render();
+}
+
+function openSettleModal(id) {
+  const e = expenses.find(x => x.id === id);
+  document.getElementById("actionBox").innerHTML = `
+    <div class="drawer-header"><strong>Post Verified Settlement · ${e.ref}</strong><button class="btn btn-sm" onclick="closeActionModal()">✕</button></div>
+    <div style="padding:16px;" class="form-grid">
+      <div class="field"><label>Verified Actual Amount (${e.currency})</label><input id="setAmt" type="number" value="${e.amount}"/></div>
+      <div class="field"><label>Posting Ref (Zoho Bill / Journal)</label><input id="setRef" value="ZOHO-BILL-2026-455"/></div>
+      <div class="field full"><label>Bank / Receipt Evidence Ref</label><input id="setEv" value="NEFT-HDFC-884120"/></div>
+      <div class="full" style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+        <button class="btn" onclick="closeActionModal()">Cancel</button>
+        <button class="btn btn-success" onclick="submitSettle('${e.id}')">Post Settlement</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("actionOverlay").classList.add("open");
+}
+
+function submitSettle(id) {
+  const e = expenses.find(x => x.id === id);
+  const amt = Number(document.getElementById("setAmt").value);
+  const pref = document.getElementById("setRef").value.trim();
+  const ev = document.getElementById("setEv").value.trim();
+  if (!amt || pref.length < 3 || ev.length < 3) return showToast("All settlement refs are required.");
+  const alloc = allocations.find(al => al.dept === e.dept && al.category === e.category && al.currency === e.currency);
+  if (alloc) { alloc.committed = Math.max(0, alloc.committed - e.amount); alloc.spent += amt; }
+  e.actualAmount = amt; e.postingRef = pref; e.evidenceRef = ev; e.status = "Settled";
+  const a = actor();
+  e.activity.push({ id: "st-"+Date.now(), type: "settled", actor: a.name, role: a.label, at: nowStamp(), from: "Approved", to: "Settled", note: `Disbursed ${fmtMoney(amt, e.currency)} · Posting: ${pref} · Evidence: ${ev}` });
+  closeActionModal();
+  showToast(`${e.ref} settled & budget posted.`);
+  render();
+}
+
+function openEditModal(id) {
+  const e = expenses.find(x => x.id === id);
+  document.getElementById("formBox").innerHTML = `
+    <div class="drawer-header"><strong>Edit &amp; Resubmit · ${e.ref}</strong><button class="btn btn-sm" onclick="closeFormModal()">✕</button></div>
+    <div style="padding:16px;" class="form-grid">
+      <div class="field full"><label>Purpose</label><input id="edPurpose" value="${e.purpose}"/></div>
+      <div class="field"><label>Category</label><select id="edCat">${CATEGORIES.map(c=>`<option ${c===e.category?"selected":""}>${c}</option>`).join("")}</select></div>
+      <div class="field"><label>Amount (${e.currency})</label><input id="edAmt" type="number" value="${e.amount}"/></div>
+      <div class="field"><label>Required Date</label><input id="edDate" type="date" value="${e.requiredDate}"/></div>
+      <div class="full" style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+        <button class="btn" onclick="closeFormModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitEdit('${e.id}')">Save &amp; Resubmit</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("formOverlay").classList.add("open");
+}
+
+function submitEdit(id) {
+  const e = expenses.find(x => x.id === id);
+  const np = document.getElementById("edPurpose").value.trim();
+  const nc = document.getElementById("edCat").value;
+  const na = Number(document.getElementById("edAmt").value);
+  const nd = document.getElementById("edDate").value;
+  const diffs = [];
+  if (np !== e.purpose) diffs.push(`purpose: "${e.purpose}" → "${np}"`);
+  if (nc !== e.category) diffs.push(`category: "${e.category}" → "${nc}"`);
+  if (na !== e.amount) diffs.push(`amount: ${e.amount} → ${na}`);
+  if (nd !== e.requiredDate) diffs.push(`requiredDate: ${e.requiredDate} → ${nd}`);
+  if (!diffs.length) return showToast("No fields changed.");
+  const prev = e.status;
+  e.purpose = np; e.category = nc; e.amount = na; e.requiredDate = nd;
+  e.status = e.requestType === "purchase" ? "Pending_Procurement" : "Pending_Finance";
+  const a = actor();
+  e.activity.push({ id: "ed-"+Date.now(), type: "edited", actor: a.name, role: a.label, at: nowStamp(), from: prev, to: e.status, note: "Edited & resubmitted with field-level audit diff.", diffs });
+  closeFormModal();
+  showToast(`${e.ref} updated & resubmitted.`);
+  render();
+}
+
+function openNewModal() {
+  const a = actor();
+  document.getElementById("formBox").innerHTML = `
+    <div class="drawer-header"><strong>New Expense Request</strong><button class="btn btn-sm" onclick="closeFormModal()">✕</button></div>
+    <div style="padding:16px;overflow-y:auto;" class="form-grid">
+      <div class="field"><label>Request Type</label>
+        <select id="nwType" onchange="toggleNewType(this.value)">
+          <option value="reimbursement">Reimbursement (HLPL Claim)</option>
+          <option value="travel">Travel / Advance</option>
+          <option value="purchase">Purchase (Operational PR / Service)</option>
+        </select>
+      </div>
+      <div class="field"><label>Finance Category</label><select id="nwCat">${CATEGORIES.map(c=>`<option>${c}</option>`).join("")}</select></div>
+      <div class="field"><label>Department</label><input id="nwDept" value="${a.dept === "ADMIN" ? "EHW" : a.dept}" ${a.role==="admin"?"":"readonly"}/></div>
+      <div class="field"><label>Project (Optional)</label>
+        <select id="nwProj">
+          <option value="">Department-wide (No project)</option>
+          <option value="PRJ-TCU-03 · Telematics Control Unit">PRJ-TCU-03 · Telematics Control Unit (TG-4)</option>
+          <option value="PRJ-BCU-02 · Battery Control Unit">PRJ-BCU-02 · Battery Control Unit (TG-6)</option>
+        </select>
+      </div>
+      <div id="nwExtra" class="full form-grid">
+        <div class="field"><label>HLPL Claim Format</label><select id="nwSub"><option>Misc Expense</option><option>Outstation Tour Claim</option><option>Local Conveyance</option><option>Phone Bill</option></select></div>
+        <div class="field"><label>Merchant / Payee</label><input id="nwMerch" placeholder="Vendor or Payee name"/></div>
+      </div>
+      <div class="field"><label>Amount</label><input id="nwAmt" type="number" value="12500"/></div>
+      <div class="field"><label>Currency</label><select id="nwCur"><option>INR</option><option>USD</option></select></div>
+      <div class="field full"><label>Purpose / Justification</label><input id="nwPurp" placeholder="Clear business purpose..."/></div>
+      <div class="full" style="display:flex;align-items:center;gap:6px;font-size:12px;">
+        <input type="checkbox" id="nwCert" checked/> <label for="nwCert">I certify this expense is strictly for official purpose.</label>
+      </div>
+      <div class="full" style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+        <button class="btn" onclick="closeFormModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitNew()">Submit Request</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("formOverlay").classList.add("open");
+}
+
+function toggleNewType(t) {
+  const el = document.getElementById("nwExtra");
+  if (t === "travel") {
+    el.innerHTML = `
+      <div class="field"><label>Approved Location</label><input id="nwLoc" value="ARAI Chakan · Pune (Metro)"/></div>
+      <div class="field"><label>Travel Dates</label><input id="nwDates" value="2026-12-10 to 2026-12-12"/></div>
+    `;
+  } else if (t === "purchase") {
+    el.innerHTML = `
+      <div class="field"><label>Item / Service Needed</label><input id="nwItem" placeholder="Component, tool, or subscription"/></div>
+      <div class="field"><label>Preferred Supplier (ASL)</label><input id="nwSup" placeholder="Supplier name or sourcing lead"/></div>
+    `;
+  } else {
+    el.innerHTML = `
+      <div class="field"><label>HLPL Claim Format</label><select id="nwSub"><option>Misc Expense</option><option>Outstation Tour Claim</option><option>Local Conveyance</option><option>Phone Bill</option></select></div>
+      <div class="field"><label>Merchant / Payee</label><input id="nwMerch" placeholder="Vendor or Payee name"/></div>
+    `;
+  }
+}
+
+function submitNew() {
+  const a = actor();
+  const type = document.getElementById("nwType").value;
+  const cat = document.getElementById("nwCat").value;
+  const dept = document.getElementById("nwDept").value.trim() || "EHW";
+  const proj = document.getElementById("nwProj").value || null;
+  const amt = Number(document.getElementById("nwAmt").value);
+  const cur = document.getElementById("nwCur").value;
+  const purp = document.getElementById("nwPurp").value.trim() || "Operational request";
+  if (!amt || amt <= 0) return showToast("Enter a valid amount.");
+  const id = "exp-" + (expenses.length + 101);
+  const ref = "EXP-2026-0" + (expenses.length + 101);
+  let next = type === "purchase" ? "Pending_Procurement" : "Pending_Finance";
+  if (type !== "purchase" && a.dept === "FIN") next = "Pending_Admin";
+  expenses.unshift({
+    id, ref, ownerId: a.id, requesterName: a.name, dept, project: proj,
+    requestType: type, category: cat, currency: cur, amount: amt, actualAmount: null,
+    purpose: purp, subType: document.getElementById("nwSub")?.value,
+    merchant: document.getElementById("nwMerch")?.value,
+    supplierName: document.getElementById("nwSup")?.value,
+    destination: document.getElementById("nwLoc")?.value,
+    requiredDate: "2026-12-14", raisedDate: "2026-12-04", status: next,
+    firstApproved: false, financeLimit: 100000, postingRef: "", evidenceRef: "",
+    activity: [{ id: "n-"+Date.now(), type: "raised", actor: a.name, role: a.label, at: nowStamp(), from: null, to: next, note: "Request submitted via portal." }]
+  });
+  closeFormModal();
+  showToast(`Created ${ref} → ${next.replaceAll("_"," ")}`);
+  render();
+}
+
+function openAllocModal() {
+  document.getElementById("actionBox").innerHTML = `
+    <div class="drawer-header"><strong>Add Department Budget Allocation</strong><button class="btn btn-sm" onclick="closeActionModal()">✕</button></div>
+    <div style="padding:16px;" class="form-grid">
+      <div class="field"><label>Department</label><select id="alDept"><option>EHW</option><option>SW</option><option>PUR</option><option>FIN</option><option>QA</option></select></div>
+      <div class="field"><label>Category</label><select id="alCat">${CATEGORIES.map(c=>`<option>${c}</option>`).join("")}</select></div>
+      <div class="field"><label>Approved Amount</label><input id="alAmt" type="number" value="250000"/></div>
+      <div class="field"><label>Currency</label><select id="alCur"><option>INR</option><option>USD</option></select></div>
+      <div class="full" style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+        <button class="btn" onclick="closeActionModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitAlloc()">Save Allocation</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("actionOverlay").classList.add("open");
+}
+
+function submitAlloc() {
+  allocations.push({
+    id: "al-"+Date.now(),
+    dept: document.getElementById("alDept").value,
+    category: document.getElementById("alCat").value,
+    period: "FY 2026-27",
+    currency: document.getElementById("alCur").value,
+    allocated: Number(document.getElementById("alAmt").value),
+    committed: 0, spent: 0, financeLimit: 100000, status: "Approved"
+  });
+  closeActionModal();
+  showToast("Budget allocation added.");
+  render();
+}
+
+function openVoucher(id) {
+  const e = expenses.find(x => x.id === id);
+  document.getElementById("actionBox").innerHTML = `
+    <div class="drawer-header"><strong>PDF Voucher Printout Preview · ${e.ref}</strong><div style="display:flex;gap:6px;"><button class="btn btn-sm btn-primary" onclick="window.print()">Print / Save PDF</button><button class="btn btn-sm" onclick="closeActionModal()">✕</button></div></div>
+    <div style="padding:16px;overflow-y:auto;" id="voucherPrintable">
+      <div class="voucher">
+        <div class="voucher-head">
+          <div>
+            <h3 style="margin:0;color:#1d4ed8;">HEXENSE LABS PRIVATE LIMITED (SSM ONE)</h3>
+            <p style="margin:2px 0 0;font-size:11px;color:#475569;">Official Expense Approval &amp; Disbursement Voucher</p>
+          </div>
+          <div style="text-align:right;">
+            <strong style="font-family:monospace;font-size:14px;">${e.ref}</strong><br/>
+            <span style="font-size:11px;">Date: ${e.raisedDate}</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:10px;">
+          <div><strong>Requester:</strong> ${e.requesterName} (${e.dept})</div>
+          <div><strong>Status:</strong> ${e.status.replaceAll("_"," ")}</div>
+          <div><strong>Category:</strong> ${e.category}</div>
+          <div><strong>Type:</strong> ${e.requestType.toUpperCase()}</div>
+          ${e.project ? `<div style="grid-column:1/-1"><strong>Project:</strong> ${e.project}</div>` : ""}
+          <div style="grid-column:1/-1"><strong>Purpose:</strong> ${e.purpose}</div>
+        </div>
+        <div class="words-box">
+          Amount Claimed: ${fmtMoney(e.amount, e.currency)}<br/>
+          <span style="font-size:11.5px;font-weight:500;">In Words (${e.currency}): ${numberToIndianWords(e.amount)}</span>
+        </div>
+        <table style="width:100%;border:1px solid #cbd5e1;font-size:11.5px;margin-top:10px;">
+          <thead><tr style="background:#f1f5f9;"><th>Date / Time (IST)</th><th>Actor</th><th>Action</th><th>Remarks / Reason</th></tr></thead>
+          <tbody>
+            ${e.activity.map(x => `<tr><td>${x.at}</td><td>${x.actor} (${x.role})</td><td>${x.type.toUpperCase()}</td><td>${x.reason || x.note || "—"}</td></tr>`).join("")}
+          </tbody>
+        </table>
+        <p style="margin:12px 0 0;font-size:10.5px;color:#64748b;">
+          Certification: I hereby certify that the above expenses were incurred strictly for official company purposes. Generated from immutable SSM audit trail.
+        </p>
+      </div>
+    </div>
+  `;
+  document.getElementById("actionOverlay").classList.add("open");
+}
+
+function exportCsv() {
+  const rows = expenses.filter(e => isVisible(e) && inPeriod(e.raisedDate) && e.currency === currentCurrency);
+  const header = ["Reference","Requester","Department","Type","Category","Currency","Requested","Settled","Status","RaisedDate","PostingRef"];
+  const lines = [header.join(","), ...rows.map(e => [e.ref, `"${e.requesterName}"`, e.dept, e.requestType, `"${e.category}"`, e.currency, e.amount, e.actualAmount||"", e.status, e.raisedDate, e.postingRef||""].join(","))];
+  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = `SSM_Expenses_${currentPeriod}_${currentCurrency}.csv`; a.click();
+  URL.revokeObjectURL(url);
+  showToast(`Exported ${rows.length} visible ${currentCurrency} row(s).`);
+}
+
+function closeFormModal() { document.getElementById("formOverlay").classList.remove("open"); }
+function closeActionModal() { document.getElementById("actionOverlay").classList.remove("open"); }
+
+render();
+</script>
+</body>
+</html>

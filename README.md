@@ -1,0 +1,91 @@
+﻿# SSM-Planning — Master Documentation & Portal Rebuild Index
+
+This directory is the single source of truth for designing, rebuilding, and governing the **Smart Company Management System (SCMS / SSM One)** and **HLPL / SSM One HR Automation** from scratch. All specifications are organized by function, with live Google Docs links, exported `.docx`/`.xlsx` files, test/sample data, and historical archives cleanly separated.
+
+---
+
+## Folder Structure
+
+### [`01_Master_Architecture_and_Governance/`](./01_Master_Architecture_and_Governance/)
+Core system architecture, RBAC, department boundaries, and product lifecycle roadmaps:
+- `SSM_ONE_MASTER_PLAN.md` — Master blueprint for the entire SCMS portal.
+- `SCMS_Master_Role_Architecture_and_Governance.md` — 11 SOP Departments, `L0`–`L3` hierarchy, 34+ RBAC codes, `FAC`/`EMF`/`MMF`/`EOL` role definitions, and workstation interlocks.
+- `Electronics Multi-Track Lifecycle and APQP Roadmap.md` — Multi-track engineering & APQP lifecycle.
+- `SCMS Two-Tier Live Metro Map & EOL Serialization Implementation Plan.md` — Two-tier Metro Map & 8-stage EOL serialization plan.
+- `TCU-03_Deliverables_Handoff.md` — TCU-03 Hardware bring-up & production test deliverables handoff (`Gate 0–6`, workbook tabs, NCR/retest rules, reconciled with `SOP_HLPL_QMSP_HW_001`).
+- `Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md` — Detailed Board Bring-Up Procedure, Tentative HSI Hardware Criticality Checklist (`T-01`–`T-11` before test code), EOL Jig Specs & Automated Flow, and Final Validation Plan Checklist.
+- `Department_Graphical_Automation_Workflows.md` — Consolidated department-wise graphical Mermaid workflows & 214-file Audit Compliance Map (`PUR`, `SAL`, `FIN`, `QA/EMF/EOL`, `SIT`).
+- `Customer_Baseline_Auto_Drafting_All_Departments.md` — 5-step deterministic auto-drafting pipeline and full document matrix across all remaining departments (`SAL`, `SW`, `FW`, `MECH`, `PUR`, `FIN`, `QA`, `HR`, `SIT`, `ADMIN`).
+- `Android_and_App_Plans_Shortcut.md` (+ `.lnk` shortcuts) — Direct links to `SSM-new-app/docs/planning/SSM_ONE_ANDROID_BUILD_PLAN.md` and `Mobile Backend Contract.json`.
+
+### [`02_Backend_and_API_Contracts/`](./02_Backend_and_API_Contracts/)
+Database, RPC, mobile API contracts, and controlled document rules:
+- `Backend Contracts.md` — Backend API & database contracts.
+- `Mobile Backend Contract.json` — Mobile app JSON API contract.
+- `SSM One Document Catalogue - Auto-Drafting Audit and Native Upload Rules.md` & `.json` — Auto-drafting audit & native upload rules.
+- `Audit_Folder_Record_Formats_and_SOP_Catalogue.md` — Complete catalogue of official HLPL SOPs, matrices, KPI sheets, and record-making formats from `H:\My Drive\Workspace_SSM\SSM Audit Docs new`.
+- `HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx` — 17-tab Excel matrix fixing the exact Content Type (`Auto-Draft`, `Human Entry`, `Native Upload`, `Station Telemetry`, `Blank Until Approved`), 699-parameter mappings, and boundaries for each deliverable (`PRS`, `HSI`, `Test Workbook`, `FW Pkg`, `Jig Pkg`, `DVP&R`, `EOL Unit`, `NCR`, `BOM`, `CRS`, `Key Part Selection`, `Installation & User Guide`, `13_Fin_Budget_PnL`, `14_Fin_3Way_Match_AP`, and `15_Sales_Quote_Costing`).
+
+### [`03_HR_and_People_Operations/`](./03_HR_and_People_Operations/)
+End-to-end HR automation, onboarding, job profiles, and interview question bank:
+- `HR_Automation_Flow_and_Job_Profiles.md` — Recruitment (`/careers`, `/admin/jobs`, `/admin/applications`), Offer Letters (`/admin/offer-letters`), Certificates & QR Verification (`/admin/certificates`, `/verify/:certificateNo`), Multi-Provider SMTP (`/admin/emails`), Audit Trail (`/admin/activity`), Asset & ESD/PPE Matrix (`HLPL-AST-REG-01`), Standardized JDs/KPIs (`FAC`/`EMF`/`MMF`/`EOL`), and `HR_HIRE_08` 1-Click Onboarding.
+- `Job Profiles _ Requirement Level 1.md` — Level 1 engineering/software job profiles (`JP-01`–`JP-07`).
+- `HLPL_SSM_Question_Bank_Level1.xlsx` — 280-question Excel bank (35 per role + `Roles & Responsibilities` + `=RAND()` Shuffle Key).
+- `HLPL_SSM_Question_Bank_Reference.md` — Markdown index of the Question Bank.
+
+### [`04_Customer_Intake_and_Drafting/`](./04_Customer_Intake_and_Drafting/)
+Sales intake, guided requirement wizard, customer master sync, and document drafting templates:
+- `Auto_guided_requirement_SSM.html` — 7-step guided requirement wizard.
+- `SCMS_Portal_Intake_Handoff.md` & `SCMS_Customer_Data_Drafting_Pack.md` — Intake handoff & drafting specs.
+- `Device_Installation_and_User_Guide_Index.md` — Complete 8-section auto-draft outline for the On-Premise / Device Installation & User Guide manual (`DEL-12`).
+- `SCMS_Expanded_Customer_Intake_Question_Bank.xlsx` — Customer intake question bank.
+- `CUSTOMER_MASTER_DATA_EXTENDED_SYNC.json` & `SCMS_Customer_Data_Drafting_Templates.json`
+- `Templates/Autodrafted Template (Header Footer Reference).docx`
+
+### [`05_Testing_and_Sample_Data/`](./05_Testing_and_Sample_Data/)
+Strictly isolated demo/sample data and test plans (kept separate from production specs):
+- `Sample Data and Test Plan.md` — Canonical `DEMO_ONLY` fixture rules & test plan.
+- `SCMS_Full_Lifecycle_Demo_Seed_Pack.json` — Non-redundant seed JSON covering Master Intake (Customers, Suppliers, Parts), Sales Enquiries/Opportunities, Multi-Track Lifecycle Projects (`TG-0`–`TG-9` aligned with `New Hexa Format`), and HR Automation samples.
+- `SCMS_Running_Company_Demo_Walkthrough.md` — Walkthrough of the running-company demo dataset.
+
+### [`06_Google_Docs_Links/`](./06_Google_Docs_Links/)
+Live Google Drive shortcuts (`.gdoc` / `.gsheet`) kept separate from local exported copies:
+- `SCMS & Multi-Track Lifecycle Requirements.gdoc`
+- `SCMS Departmental Special Features, Non-Project Workflows, Asset & Budget Master Specification.gdoc`
+- `SCMS Expanded Role Architecture, Asset Attire Matrices & Job Descriptions Specification.gdoc`
+- `SCMS Portal — Multi-Role Smart Upload & Intelligent Document Ingestion Specification.gdoc`
+- `SCMS Role-Based & Stage-Wise Auto-Drafting Master Specification.gdoc`
+- `New Hexa HR Format.gsheet`
+
+### [`07_Exported_Docs_and_References/`](./07_Exported_Docs_and_References/)
+Exported `.docx` and `.xlsx` reference documents and audit checklists:
+- `Automotive Product Lifecycle & IATF 16949 QMS Master Framework.docx`
+- `Smart Company Management System & Automated Lifecycle Documentation.docx`
+- `Smart Company document management system audit checklist .xlsx`
+- `New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx`
+- Exported `.docx` copies of the 4 core SCMS specifications.
+
+### [`08_Post_Plan_and_Gap_Analysis/`](./08_Post_Plan_and_Gap_Analysis/)
+Post-plan gap analysis comparing portal specs against `SSM Audit Docs new`:
+- `Financial_Project_Analysis_and_Audit_Gap_Plan.md` — Gaps & phased plan for **Financial Analysis / Budget Planning** (Advance Pay aging, 3-Way Match AP, Project P&L), **Project Analysis** (Schedule slippage, Risk RPN/5W, Quality FPY/PPM), and **Auto-Drafting** coverage.
+- `Finance_Expense_Portal_Master_Plan.md` & `Finance_Expense_Portal_Prototype.html` — Screen-by-screen Finance & Expense upgrade blueprint (Activity Log, Request Detail Drawer, `This FY` analytics, PDF Voucher, cross-department gates) + standalone interactive HTML prototype.
+
+### [`99_Archive/`](./99_Archive/)
+Historical logs, superseded implementation plans, and workspace restore scripts preserved for auditability:
+- `Implementation Plan (Legacy - Superseded by SSM_ONE_MASTER_PLAN).md`
+- `SSM_ONE_PLANNING_ARCHIVE_2026-10-28.md`
+- `Historical Evidence.md`
+- `Restore-SSMWorkspace.ps1`
+- `Portal_Asset_favicon.ico`
+
+---
+
+## Fresh Portal Rebuild Readiness
+
+Yes — this folder now contains everything needed to build the entire SCMS + HR portal from scratch without pre-assuming missing pieces:
+- **UI, Roles & Governance:** `01_Master_Architecture_and_Governance/`
+- **Database, RPCs & Document Rules:** `02_Backend_and_API_Contracts/`
+- **HR Automation, JDs, Onboarding & Question Bank:** `03_HR_and_People_Operations/`
+- **Sales Intake & Guided 7-Step Wizard:** `04_Customer_Intake_and_Drafting/`
+- **Running-Company Demo & Seed Data:** `05_Testing_and_Sample_Data/`
+- **894-Row Stage & RACI Matrix (`New Hexa Format`):** `07_Exported_Docs_and_References/`

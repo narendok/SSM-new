@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HLPL / SSM One — Two-Tier Live Metro Map, Graphical Workflows & Portal Prototype</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121931;
+      --surface-2: #182240;
+      --border: #27345a;
+      --text: #e6ecf8;
+      --muted: #93a3c7;
+      --primary: #3b82f6;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --crimson: #ef4444;
+      --cyan: #06b6d4;
+      --purple: #a855f7;
+      --gray: #64748b;
+    }
+    body.light {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3fa;
+      --border: #d5dfef;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(59,130,246,0.18); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35);
+    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all .15s;
+    }
+    .tab-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .tab-btn:hover:not(.active) { color: var(--text); border-color: var(--primary); }
+    main { max-width: 1440px; margin: 0 auto; padding: 18px 20px 60px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 16px;
+    }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .pill-btn.active { background: rgba(16,185,129,0.18); border-color: var(--emerald); color: var(--emerald); }
+    .pill-btn.cyan.active { background: rgba(6,182,212,0.18); border-color: var(--cyan); color: var(--cyan); }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: var(--muted); }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+
+    /* Metro Map Layout */
+    .metro-zones {
+      display: grid; grid-template-columns: 1fr; gap: 14px;
+    }
+    .zone-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    }
+    .zone-title {
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .node-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    .node-card {
+      position: relative; min-width: 150px; flex: 1 1 160px; max-width: 220px;
+      background: var(--surface); border: 2px solid var(--border); border-radius: 10px;
+      padding: 10px; cursor: pointer; transition: transform .12s, border-color .15s;
+    }
+    .node-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .node-card.emerald { border-color: var(--emerald); box-shadow: 0 0 0 1px rgba(16,185,129,0.2); }
+    .node-card.amber { border-color: var(--amber); }
+    .node-card.crimson { border-color: var(--crimson); }
+    .node-card.bypassed { border-style: dashed; border-color: var(--cyan); opacity: 0.72; }
+    .node-card.completed { border-color: var(--emerald); background: rgba(16,185,129,0.08); }
+    .node-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; }
+    .node-title { font-size: 12px; font-weight: 700; margin: 3px 0; }
+    .node-dept { font-size: 11px; color: var(--muted); }
+    .status-chip {
+      display: inline-block; margin-top: 6px; font-size: 10px; font-weight: 700;
+      padding: 2px 6px; border-radius: 4px;
+    }
+    .s-done { background: rgba(16,185,129,0.18); color: #34d399; }
+    .s-active { background: rgba(59,130,246,0.2); color: #60a5fa; }
+    .s-amber { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    .s-crimson { background: rgba(239,68,68,0.2); color: #f87171; }
+    .s-bypass { background: rgba(6,182,212,0.18); color: #22d3ee; }
+    .s-locked { background: rgba(100,116,139,0.2); color: #94a3b8; }
+
+    .parallel-split {
+      display: grid; grid-template-columns: 1fr 40px 1.2fr; gap: 10px; align-items: center;
+    }
+    @media (max-width: 900px) { .parallel-split { grid-template-columns: 1fr; } }
+    .arrow-col { text-align: center; font-size: 20px; color: var(--cyan); font-weight: 800; }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; justify-content: flex-end; z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(460px, 95vw); background: var(--surface); border-left: 1px solid var(--border);
+      height: 100%; overflow-y: auto; padding: 20px;
+    }
+    .drawer h3 { font-size: 16px; margin-bottom: 6px; }
+    .kv { display: grid; grid-template-columns: 120px 1fr; gap: 6px; font-size: 12px; margin: 10px 0; }
+    .kv dt { color: var(--muted); }
+
+    /* Gantt */
+    .gantt-wrap { overflow-x: auto; }
+    .gantt-grid { min-width: 820px; }
+    .gantt-row {
+      display: grid; grid-template-columns: 240px 1fr 90px; gap: 10px; align-items: center;
+      padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 12px;
+    }
+    .gantt-track { position: relative; height: 24px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+    .gantt-bar {
+      position: absolute; top: 3px; bottom: 3px; border-radius: 4px; font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; padding: 0 6px; color: #fff; white-space: nowrap;
+    }
+    .gantt-slip {
+      position: absolute; top: 3px; bottom: 3px; border-radius: 0 4px 4px 0;
+      background: repeating-linear-gradient(45deg, rgba(239,68,68,0.75), rgba(239,68,68,0.75) 5px, rgba(239,68,68,0.35) 5px, rgba(239,68,68,0.35) 10px);
+    }
+
+    /* Department Workflow & Tables */
+    .dept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .dept-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 10px;
+      cursor: pointer; font-size: 12px;
+    }
+    .dept-card.active { border-color: var(--primary); background: rgba(59,130,246,0.12); }
+    .flow-steps {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px;
+    }
+    .flow-step {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 12px; font-size: 12px; min-width: 135px;
+    }
+    .flow-arrow { color: var(--primary); font-weight: 800; }
+
+    /* 7-Step Wizard & KPIs */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .kpi .val { font-size: 20px; font-weight: 800; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .close-btn {
+      float: right; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div>
+        <div style="font-weight:800;font-size:15px;">HLPL / SSM One — Portal Rebuild Prototype</div>
+        <div style="font-size:11px;color:var(--muted);">Two-Tier Metro Map • 14 Locked Tracks • 7-Step Guided Intake (699/700 Params) • EOL • HR • 3-Way Match</div>
+      </div>
+      <span class="badge">INTERACTIVE PROTOTYPE</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <nav class="nav-tabs" id="main-tabs">
+        <button class="tab-btn active" data-tab="metro">1. Two-Tier Metro Map</button>
+        <button class="tab-btn" data-tab="gantt">2. Project Cycle Gantt & P&L</button>
+        <button class="tab-btn" data-tab="depts">3. 14-Track Dept Workflows</button>
+        <button class="tab-btn" data-tab="intake">4. Guided Intake (700) & Auto-Draft</button>
+        <button class="tab-btn" data-tab="eol">5. EOL 8-Stage & Client RMA</button>
+        <button class="tab-btn" data-tab="hr">6. HR Full Automation</button>
+      </nav>
+      <button class="pill-btn" onclick="document.body.classList.toggle('light')">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: TWO-TIER METRO MAP -->
+    <section id="tab-metro" class="panel active">
+      <div class="card">
+        <div class="toolbar">
+          <div class="btn-group" id="track-switch">
+            <button class="pill-btn active" onclick="setMetroMode('npd', this)">Track A: Full NPD (TG-0 to TG-9)</button>
+            <button class="pill-btn cyan" onclick="setMetroMode('repeat', this)">Track B: Repeat-Order Fast-Track</button>
+            <button class="pill-btn" onclick="setMetroMode('eol', this)">Focus: EMF + MECH &rarr; EOL</button>
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:var(--emerald)"></i>Completed / Active</span>
+            <span><i class="dot" style="background:var(--amber)"></i>SLA Warning / Review</span>
+            <span><i class="dot" style="background:var(--crimson)"></i>Gate Blocked</span>
+            <span><i class="dot" style="background:var(--cyan)"></i>Bypassed (Repeat Order)</span>
+            <span><i class="dot" style="background:var(--gray)"></i>Locked</span>
+          </div>
+        </div>
+
+        <div class="metro-zones">
+          <!-- ZONE 1 -->
+          <div class="zone-box">
+            <div class="zone-title">
+              <span>Zone 1 — Tier 1: Sales Intake, Guided 700-Param Baseline & R&D Engineering (TG-0 to TG-7)</span>
+              <span id="zone1-note" style="color:var(--emerald);">Full Sequential Gates Active</span>
+            </div>
+            <div class="node-row" id="zone1-nodes"></div>
+          </div>
+
+          <!-- ZONE 2 -->
+          <div class="zone-box">
+            <div class="zone-title">
+              <span>Zone 2 — Tier 2: 3-Way Shop-Floor Convergence (EMF Separate + MECH/MMF &rarr; EOL Separate) &rarr; QA</span>
+              <span>Parallel Sub-Assemblies Merge at EOL-01</span>
+            </div>
+            <div class="parallel-split">
+              <div style="display:grid;gap:10px;">
+                <div style="border:1px dashed var(--border);border-radius:8px;padding:8px;">
+                  <div style="font-size:11px;font-weight:700;color:#60a5fa;margin-bottom:6px;">Track 6: EMF (SMT / Outsourced PCBA via PUR)</div>
+                  <div class="node-row" id="emf-nodes"></div>
+                </div>
+                <div style="border:1px dashed var(--border);border-radius:8px;padding:8px;">
+                  <div style="font-size:11px;font-weight:700;color:#c084fc;margin-bottom:6px;">Track 5: MECH + MMF (Enclosure, Gasket & Wire Harness)</div>
+                  <div class="node-row" id="mmf-nodes"></div>
+                </div>
+              </div>
+              <div class="arrow-col">&rArr;</div>
+              <div style="border:1px solid var(--emerald);border-radius:8px;padding:8px;background:rgba(16,185,129,0.04);">
+                <div style="font-size:11px;font-weight:700;color:var(--emerald);margin-bottom:6px;">Track 7: EOL (Line Assembly, Flashing, 6-Tuple Serialization & Laser QR) &rarr; Track 8: QA (QA+TST)</div>
+                <div class="node-row" id="eol-nodes"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ZONE 3 -->
+          <div class="zone-box">
+            <div class="zone-title">
+              <span>Zone 3 — Tier 2/3: PUR/DSP Shipping & POD (TG-8C) &rarr; SIT/SAL/CLIENT Warranty & 7-Step RMA (TG-9)</span>
+              <span>ALERT_DSP_01 + Automated Warranty Activation</span>
+            </div>
+            <div class="node-row" id="zone3-nodes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROJECT CYCLE GANTT & P&L -->
+    <section id="tab-gantt" class="panel">
+      <div class="kpi-grid">
+        <div class="kpi"><div style="font-size:11px;color:var(--muted);">Project Cycle (Planned vs Actual)</div><div class="val">94d / 101d <span style="font-size:12px;color:var(--amber);">+7d slip</span></div></div>
+        <div class="kpi"><div style="font-size:11px;color:var(--muted);">Project P&L (Quote vs Actual Spend)</div><div class="val" style="color:var(--emerald);">28.4% Margin</div></div>
+        <div class="kpi"><div style="font-size:11px;color:var(--muted);">Quality FPY / Rejection PPM</div><div class="val">98.6% / 420 PPM</div></div>
+        <div class="kpi"><div style="font-size:11px;color:var(--muted);">Open High Risk (RPN &ge; 100)</div><div class="val" style="color:var(--crimson);">2 Mitigations Due</div></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h3 style="font-size:15px;">Project Lifecycle Gantt Chart (Web & Android Parity)</h3>
+            <p style="font-size:12px;color:var(--muted);">Shows Tier 1 sequential gates, parallel EMF + MECH &rarr; EOL swimlanes, Planned vs. Actual slippage, and Track B bypass.</p>
+          </div>
+          <div class="btn-group">
+            <button class="pill-btn active" onclick="renderGantt('npd', this)">Full NPD Gantt</button>
+            <button class="pill-btn cyan" onclick="renderGantt('repeat', this)">Repeat-Order Fast-Track Gantt</button>
+          </div>
+        </div>
+        <div class="gantt-wrap">
+          <div class="gantt-grid" id="gantt-container"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:14px;margin-bottom:8px;">Financial & Risk Closure (Post-Plan Gap Analysis)</h3>
+        <table>
+          <thead><tr><th>Control</th><th>Source</th><th>Live Gate / Calculation</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><strong>3-Way Match AP</strong></td><td><code>PO &harr; GRN (IQC PASS) &harr; Vendor Invoice</code></td><td>Blocks <code>FIN</code> payout if qty/price variance &gt; 0%</td><td><span class="status-chip s-done">Enforced</span></td></tr>
+            <tr><td><strong>Advance Pay Aging</strong></td><td><code>Expenses Claim & Advance Pay</code></td><td>Blocks 2nd advance if open advance &gt; 15/30 days</td><td><span class="status-chip s-amber">1 Warning (18d)</span></td></tr>
+            <tr><td><strong>Project P&L Rollup</strong></td><td><code>Quote (DEL-15) vs Feasibility vs PO + Expenses</code></td><td>Live Gross Margin % &amp; NRE/Tooling variance</td><td><span class="status-chip s-active">28.4% On Target</span></td></tr>
+            <tr><td><strong>Risk Register & FMEA</strong></td><td><code>S &times; O &times; D = RPN + 5W Root Cause</code></td><td>Blocks <code>TG-5</code> if RPN &ge; 100 lacks mitigation</td><td><span class="status-chip s-crimson">2 Open RPN &ge; 100</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: 14-TRACK DEPARTMENT WORKFLOWS -->
+    <section id="tab-depts" class="panel">
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:4px;">Locked 14-Track Department Architecture & Graphical Workflows</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Click any department track below to inspect its locked scope, L1–L3 roles, and step-by-step operational automation workflow.</p>
+        <div class="dept-grid" id="dept-cards"></div>
+      </div>
+      <div class="card" id="dept-detail-card"></div>
+    </section>
+
+    <!-- TAB 4: 7-STEP GUIDED INTAKE & AUTO-DRAFTING -->
+    <section id="tab-intake" class="panel">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h3 style="font-size:15px;">Auto-Guided Requirement Wizard (699/700 Params) &rarr; 5-Content-Type Auto-Drafting</h3>
+            <p style="font-size:12px;color:var(--muted);">Triggered automatically on <strong>Sales Opportunity Start</strong> OR <strong>Smart Upload (when SOR detected)</strong> on both Web & Android.</p>
+          </div>
+          <div class="btn-group">
+            <button class="pill-btn active" onclick="setIntakeTrigger('sales', this)">Trigger 1: Sales Opportunity</button>
+            <button class="pill-btn" onclick="setIntakeTrigger('sor', this)">Trigger 2: Smart SOR Upload</button>
+          </div>
+        </div>
+        <div id="intake-trigger-banner" style="font-size:12px;padding:10px;border-radius:8px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.35);margin-bottom:12px;"></div>
+        <div class="flow-steps" id="wizard-steps"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:14px;margin-bottom:8px;">Deterministic 5-Content-Type Auto-Drafting Guardrails (All Departments)</h3>
+        <table>
+          <thead><tr><th>Content Type</th><th>Rule</th><th>Example Deliverables</th></tr></thead>
+          <tbody>
+            <tr><td><span class="status-chip s-done">Auto-Draft</span></td><td>Populated deterministically from locked 699/700-param <code>CRS</code>, <code>BOM</code>, <code>RACI</code> &amp; Company Header/Footer</td><td><code>SAL-01/02/04</code>, <code>PRS</code>, <code>PRD/SRS</code>, <code>ESW SDP/SADD</code>, <code>MECH-01</code>, <code>PR/PO</code>, <code>APQP</code></td></tr>
+            <tr><td><span class="status-chip s-amber">Human Entry</span></td><td>Engineering judgment, RPN scores, 5W root cause, commercial margin — left blank for human entry</td><td><code>DFMEA/PFMEA RPN</code>, <code>5W</code>, <code>Quote Margin %</code> (hidden from <code>CLIENT</code>)</td></tr>
+            <tr><td><span class="status-chip s-active">Native Upload</span></td><td>External legal, vendor, or statutory files — never mocked or auto-generated</td><td>Vendor Tax Invoice, NABL Cal Certs, Signed Client PO, AIS-140/ARAI TAC</td></tr>
+            <tr><td><span class="status-chip s-bypass">Station Telemetry</span></td><td>Injected only from live <code>EOL-01..08</code>, <code>IPQC</code>, <code>DSO/PPK2</code> hardware logs</td><td><code>EOL Serialization Log</code>, <code>IP67 Leak Pa/s</code>, <code>ISO 15415 QR Grade</code></td></tr>
+            <tr><td><span class="status-chip s-crimson">Blank Until Approved</span></td><td>Release number, approver name, timestamp &amp; <code>RELEASED</code> watermark locked until signed</td><td>All Controlled Docs carry <code>DRAFT / UNISSUED</code> until final sign-off</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: EOL 8-STAGE & CLIENT RMA -->
+    <section id="tab-eol" class="panel">
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:6px;">EOL 8-Stage Assembly, Serialization & Packaging Pipeline (Track 7: EOL)</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;"><code>EMF</code> delivers <code>PCBA_READY_FOR_EOL</code> and <code>MECH/MMF</code> delivers <code>MMF_KIT_READY_FOR_EOL</code>. Both converge at <code>EOL-01</code> with <code>ALERT_HR_01</code> operator certification check.</p>
+        <div class="flow-steps" id="eol-8-steps"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:14px;margin-bottom:8px;">Canonical 6-Tuple Serialization &rarr; Dispatch (`ALERT_DSP_01`) &rarr; Client Warranty & 7-Step RMA</h3>
+        <table>
+          <thead><tr><th>Unit Serial</th><th>6-Tuple Hardware Identity</th><th>Laser QR (EOL-07)</th><th>Dispatch &amp; POD</th><th>Warranty &amp; RMA (`SIT`)</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>HLPL-VCU-2612-000142</code></td>
+              <td>PCB: <code>PCB-88412</code> &bull; Harness: <code>HAR-2612-09</code> &bull; IMEI: <code>864290051122334</code> &bull; ICCID: <code>8991...441</code> &bull; BLE: <code>A4:C1:38:9E:12:04</code></td>
+              <td><span class="status-chip s-done">Grade A (ISO 15415)</span></td>
+              <td><code>DSP-PKL-0419</code> &bull; POD Signed</td>
+              <td><code>HLPL-VCU-SAL-WAR-01</code> (Active 24m) &bull; Ready for 1-Scan RMA Birth Cert</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 6: HR FULL AUTOMATION -->
+    <section id="tab-hr" class="panel">
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:6px;">HR Full Automation Flow (Track 11: HR + OPS/FAC/EHS)</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Covers public hiring through 1-click onboarding, role-scoped ESD/PPE kit allocation (<code>HLPL-AST-REG-01</code>), and shop-floor certification interlocks.</p>
+        <div class="flow-steps">
+          <div class="flow-step"><strong>1. /careers &amp; /admin/jobs</strong><br/><span style="color:var(--muted);">Live vacancies + signed PDF/DOCX resume upload</span></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step"><strong>2. /admin/applications</strong><br/><span style="color:var(--muted);">280-Q Bank screening + SMTP interview invite</span></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step"><strong>3. /admin/offer-letters</strong><br/><span style="color:var(--muted);">Auto <code>SSM-OFF-XXX</code> PDF + AES-256-GCM SMTP</span></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step"><strong>4. HR_HIRE_08 Onboarding</strong><br/><span style="color:var(--muted);">1-Click <code>HLPL-AST-REG-01</code> ESD/PPE + SIT laptop</span></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step"><strong>5. /verify/:certNo</strong><br/><span style="color:var(--muted);">5-template Certs + public QR authenticity</span></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step"><strong>6. ALERT_HR_01 Gate</strong><br/><span style="color:var(--muted);">Blocks EOL/EMF jig login if cert expired</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NODE INSPECTION DRAWER -->
+  <div class="drawer-backdrop" id="drawer-bg" onclick="if(event.target===this) closeDrawer()">
+    <div class="drawer">
+      <button class="close-btn" onclick="closeDrawer()">Close</button>
+      <div id="drawer-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const METRO_DATA = {
+      zone1: [
+        { id: "TG0-SAL", title: "TG-0: Sales Intake & 700-Param Wizard", dept: "SAL + CLIENT + PM", status: "completed", badge: "Completed", interlock: "ALERT_SAL_01 (mNDA) • 7-Step Guided Intake", outputs: "Project Charter, CRS (699 Params), Quote Input" },
+        { id: "TG1-ARCH", title: "TG-1: Architecture & KPA", dept: "EHW + FW + SW + MECH", status: "completed", badge: "Completed", interlock: "ALERT_HWW_01 (AEC-Q) • ALERT_PUR_01 (ASL)", outputs: "PRS-00, SAR-01, KPA-003, ESW-SDP" },
+        { id: "TG2-DES", title: "TG-2: Detailed Design & HSI Lock", dept: "EHW + FW + SW + MECH", status: "completed", badge: "Completed", interlock: "ALERT_HW_02 (ERC/DRC=0) • ALERT_SW_03 (HSI Pin Map)", outputs: "HSI-01, DFMEA-01, BOM-00, SADD-01" },
+        { id: "TG3-CAD", title: "TG-3: PCB Layout, CAD & Code", dept: "EHW + MECH + FW + SW", status: "emerald", badge: "Active", interlock: "ALERT_MECH_01 (Zero Clash) • ALERT_SW_02 (>=80% Unit)", outputs: "Gerber FD-008, 3D STEP, CRC" },
+        { id: "TG4-PRT", title: "TG-4: Proto Build & Bring-Up", dept: "PUR + EMF + EHW + FW + QA", status: "amber", badge: "SLA Warn (1d)", interlock: "ALERT_ESW_01 (Indep. Reviewer) • ALERT_QA_01 (Cal)", outputs: "Smoke Test HLPL-ESW-ST-01" },
+        { id: "TG5-DVT", title: "TG-5: DVT, Field Trial & Homologation", dept: "QA (QA+TST) + SIT + CLIENT", status: "gray", badge: "Locked", interlock: "ALERT_QA_02 (Valid NABL Cal)", outputs: "QA-DVR-01, AIS-140 / CE / FCC Certs" },
+        { id: "TG6-PVT", title: "TG-6: Tooling, PVT & Client Sign-Off", dept: "MECH + EMF + QA + CLIENT", status: "gray", badge: "Locked", interlock: "Requires Client Sample Sign-Off + FAI Pass", outputs: "MMFG-FAI-01, Control Plan, PFMEA" },
+        { id: "TG7-FRZ", title: "TG-7: Release Freeze & Mfg Transfer", dept: "EHW + FW + SW + MECH + DOC_CTRL", status: "gray", badge: "Locked", interlock: "Locks BOM-01 + HSM Golden FW (CUSTOMER_CONFIRMED)", outputs: "PFD-01, WI-01, Unlocks Tier 2 & Track B" }
+      ],
+      emf: [
+        { id: "EMF-N1", title: "SMT Setup, Paste Thaw & 3D SPI", dept: "EMF (Separate)", status: "emerald", badge: "Active", interlock: "ALERT_MFG_01 (ESD) • ALERT_MFG_02 (Paste Timer)", outputs: "IPQC Startup Log" },
+        { id: "EMF-N2", title: "Reflow, THT, 3D AOI & Coating", dept: "EMF (or Outsourced via PUR)", status: "emerald", badge: "PCBA_READY_FOR_EOL", interlock: "BGA Void <=15% • FIFO Reel Scan", outputs: "PCBA_READY_FOR_EOL Lot" }
+      ],
+      mmf: [
+        { id: "MMF-N1", title: "Molded Enclosure, Gasket & Harness", dept: "MECH + MMF (Combined)", status: "emerald", badge: "MMF_KIT_READY_FOR_EOL", interlock: "100% Pin-to-Pin Continuity & Pull-Force", outputs: "MMF_KIT_READY_FOR_EOL Kit" }
+      ],
+      eol: [
+        { id: "EOL-N1", title: "EOL-01..04: Box-Build, Test FW & 6-Tuple", dept: "EOL (Separate)", status: "emerald", badge: "Active", interlock: "ALERT_HR_01 (Operator Cert) • ALERT_TST_02 (Golden Sample)", outputs: "PCB+Harness+IMEI+ICCID+BLE+FW SHA256" },
+        { id: "EOL-N2", title: "EOL-05..07: Jig, IP67 Leak & Laser QR", dept: "EOL (Separate)", status: "crimson", badge: "Blocked: QR Grade C", interlock: "ALERT_EOL_LASER_VERIFY (ISO 15415 >= Grade B)", outputs: "EOL-SER-01 Ledger" },
+        { id: "EOL-N3", title: "EOL-08 & QA FQC/PDI", dept: "EOL + QA (QA+TST)", status: "gray", badge: "Waiting EOL-07", interlock: "Scale Weight +/-1.5g • QA PDI Sign-Off", outputs: "Mono/Master Carton + TST-PDI-01" }
+      ],
+      zone3: [
+        { id: "DSP-SHP", title: "TG-8C: Commercial Release & Dispatch", dept: "PUR (DSP) + FIN + SAL", status: "gray", badge: "Locked", interlock: "ALERT_DSP_01 (100% EOL + 6-Tuple + FIN-INV-01)", outputs: "DSP-PKL-XXXX, IMEI Manifest, e-Way Bill" },
+        { id: "DSP-POD", title: "Client Delivery & POD Capture", dept: "PUR (DSP) + CLIENT", status: "gray", badge: "Locked", interlock: "Carrier AWB + Client POD Upload", outputs: "Auto-Activates Warranty Start Date" },
+        { id: "TG9-WAR", title: "TG-9: Serialized Warranty & Client Portal", dept: "SAL + CLIENT", status: "gray", badge: "Locked", interlock: "Mapped to Shipped IMEI/Serials", outputs: "HLPL-[PROJ]-SAL-WAR-01, Manual DEL-12" },
+        { id: "TG9-RMA", title: "7-Step Field RMA & 8D CAPA", dept: "SIT (IT+Service) + QA + EHW", status: "gray", badge: "Standby", interlock: "Mandatory EOL Re-Cert Before Return Ship", outputs: "SIT-RMA-XXXX Birth Cert, 8D CAPA, LLR-01" }
+      ]
+    };
+
+    const DEPTS = [
+      { code: "0. ADMIN", name: "Senior Mgmt & Doc Control", roles: "L0_CHIEF_ADMIN, PM, DOC_CTRL", steps: ["4M Change Control", "Risk RPN Review", "KPI Governance", "Gate Override", "Audit Readiness"] },
+      { code: "1. SAL", name: "Sales & Business Dev", roles: "SAL_LEAD, SAL_EXEC_SR, SAL_COORD", steps: ["Enquiry / Opportunity", "7-Step Guided Wizard (700)", "CRS Baseline Lock", "Contract Review", "Quote (DEL-15)", "Order Monitor -> TG-0"] },
+      { code: "2. EHW", name: "Embedded Hardware + R&D", roles: "EHW_LEAD, EHW_ENG_SR, EHW_TECH_ASSOC, RND", steps: ["HW_01..04 PRS & Arch", "HW_05..12 KPA & Proto", "HW_13..23 DFMEA/SCH/Layout", "HW_24..29 Gerber/HSI", "HW_30..37 DVR & ECO"] },
+      { code: "3. FW", name: "Embedded Firmware", roles: "FW_LEAD, FW_ENG_SR, FW_ENG_ASSOC", steps: ["02_ESW_SDP", "HSI Pin-Mux Co-Sign", "MISRA-C Drivers & CAN", "Unit/HIL Test", "HSM Golden .bin/.hex"] },
+      { code: "4. SW", name: "Cloud, Web, Mobile & AI", roles: "SW_LEAD, SW_BE, SW_FE, SW_APP, AI_DATA", steps: ["PRD & SRS", "API & DB ERD", "SW FMEA", "React/Android Parity", "Telemetry & OTA Release"] },
+      { code: "5. MECH", name: "Mechanical Design + MMF", roles: "MECH_LEAD, MECH_DES, MMF_LEAD, MMF_ENG_SR", steps: ["3D CAD & Thermal FEA", "Mold Trials T0-T2", "CMM FAI", "Harness Crimp & Continuity", "MMF_KIT_READY_FOR_EOL"] },
+      { code: "6. EMF", name: "Electronics Mfg (Separate)", roles: "EMF_LEAD, EMF_SMT_ENG, EMF_THT_ENG, EMF_AOI_TECH", steps: ["Line Clearance & ESD", "Paste Thaw & 3D SPI", "SMT PnP & Reflow", "THT & 3D AOI/X-Ray", "PCBA_READY_FOR_EOL (or PUR EMS)"] },
+      { code: "7. EOL", name: "End-of-Line Assembly (Separate)", roles: "EOL_LEAD, EOL_ENG_SR, EOL_JIG_TECH, EOL_LASER_OP, EOL_PKG_OP", steps: ["EOL-01..02 Visual & Rail", "EOL-03..04 FW & 6-Tuple", "EOL-05..06 Jig & IP67", "EOL-07 Laser QR (ISO 15415)", "EOL-08 Carton & Scale"] },
+      { code: "8. QA", name: "Quality Assurance + TST", roles: "QA_LEAD, TST_LEAD, QA_IQC_INSP, QA_IPQC_INSP, TST_VAL_ENG", steps: ["IQC (AQL=0)", "IPQC 2-Hr Patrol", "NABL Cal & MSA/SPC", "DVP&R & Homologation", "FQC / PDI / SCAR / 8D"] },
+      { code: "9. PUR", name: "Purchase, Stores (STR) & Dispatch (DSP)", roles: "PUR_LEAD, PUR_BUYER, STR_LEAD, DSP_LEAD", steps: ["PR from BOM", "3-Quote RFQ & PO", "GRN & 15-Day Buffer", "Barcode FIFO Kitting", "ALERT_DSP_01 & POD"] },
+      { code: "10. FIN", name: "Finance & Accounts", roles: "FIN_LEAD, FIN_EXEC", steps: ["Dept Budget & Burn Alerts", "Advance Pay Aging (15/30d)", "3-Way Match AP (PO+GRN+Inv)", "GST Tax Invoice", "Project P&L Rollup"] },
+      { code: "11. HR", name: "HR + Operations / Facility / E-Waste", roles: "HR_LEAD, HR_EXEC, FAC_LEAD, FAC_EHS_EWM_OFF", steps: ["/careers & 280-Q Bank", "Offer Letter & QR Cert", "HR_HIRE_08 (HLPL-AST-REG-01)", "ALERT_HR_01 Cert Gate", "FAC Utilities & E-Waste"] },
+      { code: "12. SIT", name: "Service (RMA) + IT / SRE", roles: "SIT_LEAD, SIT_RMA_ENG, SIT_IT_SRE", steps: ["Client/Internal Ticket", "QR/IMEI Birth Cert Lookup", "L1 Triage <=4h", "Bench Repair & EOL Re-Test", "8D CAPA & IT Zero-Trust"] },
+      { code: "Ext. CLIENT", name: "Client / OEM Portal", roles: "CLIENT (Strict RLS Isolation)", steps: ["Guided Requirement Review", "TG-5/6 Sample Sign-Off", "Live AWB/POD Tracking", "Active Warranty Certs", "1-Click RMA Ticket"] }
+    ];
+
+    function chipClass(st) {
+      return { completed: "s-done", emerald: "s-active", amber: "s-amber", crimson: "s-crimson", bypassed: "s-bypass", gray: "s-locked" }[st] || "s-locked";
+    }
+
+    function renderNode(n, mode) {
+      let status = n.status, badge = n.badge;
+      if (mode === "repeat" && n.id.startsWith("TG") && !n.id.startsWith("TG7") && !n.id.startsWith("TG9")) {
+        status = "bypassed"; badge = "BYPASSED_FROZEN_BASELINE";
+      }
+      if (mode === "repeat" && (n.id.startsWith("EMF") || n.id.startsWith("MMF") || n.id === "EOL-N1")) {
+        status = "emerald"; badge = "Fast-Track Active";
+      }
+      return `<div class="node-card ${status}" onclick='openDrawer(${JSON.stringify(n).replace(/'/g,"&#39;")}, "${badge}")'>
+        <div class="node-id">${n.id}</div>
+        <div class="node-title">${n.title}</div>
+        <div class="node-dept">${n.dept}</div>
+        <span class="status-chip ${chipClass(status)}">${badge}</span>
+      </div>`;
+    }
+
+    function setMetroMode(mode, btn) {
+      document.querySelectorAll("#track-switch .pill-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("zone1-note").textContent = mode === "repeat" ? "Track B: TG-0..TG-6 Bypassed via TG-7 Frozen Baseline" : "Full Sequential Gates Active";
+      document.getElementById("zone1-nodes").innerHTML = METRO_DATA.zone1.map(n => renderNode(n, mode)).join("");
+      document.getElementById("emf-nodes").innerHTML = METRO_DATA.emf.map(n => renderNode(n, mode)).join("");
+      document.getElementById("mmf-nodes").innerHTML = METRO_DATA.mmf.map(n => renderNode(n, mode)).join("");
+      document.getElementById("eol-nodes").innerHTML = METRO_DATA.eol.map(n => renderNode(n, mode)).join("");
+      document.getElementById("zone3-nodes").innerHTML = METRO_DATA.zone3.map(n => renderNode(n, mode)).join("");
+    }
+
+    function openDrawer(node, badge) {
+      document.getElementById("drawer-content").innerHTML = `
+        <span class="badge">${node.id}</span>
+        <h3 style="margin-top:8px;">${node.title}</h3>
+        <dl class="kv">
+          <dt>Departments</dt><dd><strong>${node.dept}</strong></dd>
+          <dt>Live State</dt><dd><span class="status-chip ${chipClass(node.status)}">${badge}</span></dd>
+          <dt>Gate Interlocks</dt><dd>${node.interlock}</dd>
+          <dt>Auto-Drafted Outputs</dt><dd>${node.outputs}</dd>
+        </dl>
+        <div style="margin-top:14px;padding:10px;border-radius:8px;background:var(--surface-2);font-size:12px;">
+          <strong>RBAC &amp; Sync Note:</strong> Updates propagate in &lt;1s via Supabase Realtime (<code>MetroSyncManager.kt</code> &amp; Web TanStack Query). External <code>CLIENT</code> only sees sanitized milestones.
+        </div>`;
+      document.getElementById("drawer-bg").classList.add("open");
+    }
+    function closeDrawer() { document.getElementById("drawer-bg").classList.remove("open"); }
+
+    function renderGantt(mode, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const rows = [
+        { label: "TG-0..TG-2: Intake, PRS & HSI", start: 0, dur: 16, slip: 0, color: "var(--emerald)", note: mode==="repeat"?"Bypassed":"16d Done" },
+        { label: "TG-3..TG-4: CAD, PCB & Proto", start: 16, dur: 22, slip: 4, color: "var(--primary)", note: mode==="repeat"?"Bypassed":"22d (+4d slip)" },
+        { label: "TG-5..TG-7: DVT, PVT & Freeze", start: 38, dur: 26, slip: 3, color: "var(--amber)", note: mode==="repeat"?"Bypassed":"26d (+3d)" },
+        { label: "EMF (Parallel): SMT + PCBA", start: mode==="repeat"?5:64, dur: 12, slip: 0, color: "#3b82f6", note: "12d Parallel" },
+        { label: "MECH/MMF (Parallel): Enclosure/Harness", start: mode==="repeat"?5:64, dur: 12, slip: 0, color: "var(--purple)", note: "12d Parallel" },
+        { label: "EOL (EOL-01..08): Assembly & Laser QR", start: mode==="repeat"?17:76, dur: 8, slip: 0, color: "var(--emerald)", note: "8d Line" },
+        { label: "TG-8C..TG-9: QA PDI, Ship & Warranty", start: mode==="repeat"?25:84, dur: 10, slip: 0, color: "var(--cyan)", note: "10d Close" }
+      ];
+      const total = mode==="repeat" ? 40 : 104;
+      document.getElementById("gantt-container").innerHTML = rows.map(r => {
+        const isBypass = mode==="repeat" && r.note==="Bypassed";
+        const barBg = isBypass ? "repeating-linear-gradient(45deg, rgba(6,182,212,0.25), rgba(6,182,212,0.25) 6px, transparent 6px, transparent 12px)" : r.color;
+        return `<div class="gantt-row">
+          <div><strong>${r.label}</strong></div>
+          <div class="gantt-track">
+            <div class="gantt-bar" style="left:${r.start/total*100}%;width:${r.dur/total*100}%;background:${barBg};${isBypass?'border:1px dashed var(--cyan);color:var(--cyan);':''}">${r.note}</div>
+            ${(!isBypass && r.slip>0) ? `<div class="gantt-slip" style="left:${(r.start+r.dur)/total*100}%;width:${r.slip/total*100}%;"></div>` : ""}
+          </div>
+          <div style="text-align:right;color:var(--muted);">${r.note}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderDepts() {
+      const container = document.getElementById("dept-cards");
+      container.innerHTML = DEPTS.map((d, i) => `
+        <div class="dept-card ${i===0?'active':''}" onclick="selectDept(${i}, this)">
+          <div style="font-weight:800;">${d.code}</div>
+          <div style="color:var(--muted);font-size:11px;">${d.name}</div>
+        </div>`).join("");
+      selectDept(0);
+    }
+    function selectDept(idx, el) {
+      if (el) {
+        document.querySelectorAll(".dept-card").forEach(c => c.classList.remove("active"));
+        el.classList.add("active");
+      }
+      const d = DEPTS[idx];
+      document.getElementById("dept-detail-card").innerHTML = `
+        <h3 style="font-size:15px;">${d.code} — ${d.name}</h3>
+        <p style="font-size:12px;color:var(--muted);margin-top:4px;"><strong>RBAC Roles:</strong> <code>${d.roles}</code></p>
+        <div class="flow-steps">
+          ${d.steps.map((s, i) => `<div class="flow-step"><strong>Step ${i+1}</strong><br/>${s}</div>${i<d.steps.length-1?'<span class="flow-arrow">&rarr;</span>':''}`).join("")}
+        </div>`;
+    }
+
+    function setIntakeTrigger(type, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      document.getElementById("intake-trigger-banner").innerHTML = type === "sales"
+        ? "<strong>Sales Opportunity Trigger:</strong> Clicking <em>New Sales Opportunity</em> in Web (<code>sales-intake.functions.ts</code>) or Android (<code>SharedBusinessScreen.kt</code>) launches the 7-Step Wizard directly on <code>schema_version = 'v2-700'</code>."
+        : "<strong>Smart SOR Upload Trigger:</strong> Uploading an SOR in Web (<code>SmartSorImporterModal.tsx</code>) or Android (<code>SmartUploadModalBottomSheet.kt</code>) extracts text/specs and pre-fills Steps 1–7 for confirmation before locking <code>CRS (DEL-10)</code>.";
+    }
+
+    const WIZARD_STEPS = [
+      "1. Vehicle, Countries (India/BD/EU/US/AU/UAE) & Battery",
+      "2. Hardware I/O (DI, DO, AI, HSD/LSD)",
+      "3. Bus Protocols (CAN/BLE/LTE) & Live Pinout",
+      "4. Mechanical & IP67 Mounting",
+      "5. Production Volume & Timeline",
+      "6. SW Driver & Sixsense 10-PCB Reuse Engine",
+      "7. Environmental DVP Plan & 700-Param Export"
+    ];
+    document.getElementById("wizard-steps").innerHTML = WIZARD_STEPS.map((s, i) =>
+      `<div class="flow-step">${s}</div>${i<WIZARD_STEPS.length-1?'<span class="flow-arrow">&rarr;</span>':''}`
+    ).join("");
+
+    const EOL_STEPS = [
+      "EOL-01: PCBA + Harness Scan",
+      "EOL-02: Rail Power & Sleep mA",
+      "EOL-03: Diag FW Self-Test",
+      "EOL-04: HSM FW + 6-Tuple Bind",
+      "EOL-05: Bed-of-Nails & Golden Sample",
+      "EOL-06: Torque & IP67 Leak Test",
+      "EOL-07: Laser QR + ISO 15415 Scan",
+      "EOL-08: Carton + Scale (±1.5g)"
+    ];
+    document.getElementById("eol-8-steps").innerHTML = EOL_STEPS.map((s, i) =>
+      `<div class="flow-step">${s}</div>${i<EOL_STEPS.length-1?'<span class="flow-arrow">&rarr;</span>':''}`
+    ).join("");
+
+    document.querySelectorAll("#main-tabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#main-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    setMetroMode("npd");
+    renderGantt("npd");
+    renderDepts();
+    setIntakeTrigger("sales");
+  </script>
+</body>
+</html>

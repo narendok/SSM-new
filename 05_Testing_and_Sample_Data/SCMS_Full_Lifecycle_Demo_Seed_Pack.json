@@ -1,0 +1,162 @@
+﻿{
+  "packKey": "SCMS-RUNNING-COMPANY-DEMO-PACK-2026-12-02-v1",
+  "environmentPolicy": "DEMO_ONLY — Synthetic fixtures for UI/walkthrough/seed only. Never deploy to production.",
+  "sourceAlignment": [
+    "07_Exported_Docs_and_References/New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx",
+    "05_Testing_and_Sample_Data/Sample Data and Test Plan.md",
+    "03_HR_and_People_Operations/HR_Automation_Flow_and_Job_Profiles.md"
+  ],
+  "masterIntake": {
+    "customers": [
+      {
+        "fixtureKey": "DEMO-CUS-01",
+        "code": "DEMO-CUS-001",
+        "name": "DEMO_ONLY · Northstar Mobility Systems Pvt Ltd",
+        "status": "Active",
+        "spocName": "Rohan Kulkarni (Demo)",
+        "spocEmail": "rohan.kulkarni@example.invalid",
+        "city": "Pune"
+      },
+      {
+        "fixtureKey": "DEMO-CUS-02",
+        "code": "DEMO-CUS-002",
+        "name": "DEMO_ONLY · GreenGrid EV Fleet Corp",
+        "status": "Prospect",
+        "spocName": "Ananya Verma (Demo)",
+        "spocEmail": "ananya.verma@example.invalid",
+        "city": "Bengaluru"
+      }
+    ],
+    "suppliers": [
+      {
+        "fixtureKey": "DEMO-SUP-01",
+        "code": "DEMO-SUP-001",
+        "name": "DEMO_ONLY · Apex EMS & PCBA Assembly",
+        "category": "PCBA / SMT",
+        "status": "Approved_ASL"
+      },
+      {
+        "fixtureKey": "DEMO-SUP-02",
+        "code": "DEMO-SUP-002",
+        "name": "DEMO_ONLY · Precision Mold & Harness Works",
+        "category": "Enclosure / Harness",
+        "status": "Approved_ASL"
+      }
+    ],
+    "parts": [
+      { "partCode": "DEMO-PART-MCU-01", "name": "STM32G0B1CET6 (32-bit ARM Cortex-M0+)", "uom": "PCS", "openingStock": 250 },
+      { "partCode": "DEMO-PART-MODEM-01", "name": "Quectel EC200U-CN LTE Cat-1 Module", "uom": "PCS", "openingStock": 120 },
+      { "partCode": "DEMO-PART-ENC-01", "name": "IP67 ABS-PC Enclosure Kit + Silicone Gasket", "uom": "SET", "openingStock": 180 }
+    ]
+  },
+  "salesIntake": {
+    "enquiries": [
+      {
+        "fixtureKey": "DEMO-ENQ-01",
+        "reference": "DEMO-ENQ-2026-001",
+        "customerRef": "DEMO-CUS-002",
+        "title": "DEMO_ONLY · 4G/GNSS AIS-140 Orchard Tractor Telematics",
+        "status": "Open",
+        "source": "Guided 7-Step Wizard + SOR",
+        "draftInputs": {
+          "system_voltage": "12V / 24V DC Automotive",
+          "operating_range": "8V to 32V DC (ISO 7637-2)",
+          "cellular": "4G LTE Cat-1 with 2G fallback",
+          "gnss": "GPS + NavIC (IRNSS)",
+          "can": "Dual CAN (J1939 + UDS)",
+          "ip": "IP67"
+        }
+      }
+    ],
+    "opportunities": [
+      {
+        "fixtureKey": "DEMO-OPP-01",
+        "reference": "DEMO-OPP-2026-001",
+        "customerRef": "DEMO-CUS-001",
+        "title": "DEMO_ONLY · EV Fleet Gateway Pilot (500 Units)",
+        "intendedTrack": "hardware_firmware_software",
+        "feasibilityDepartments": ["EHW", "FW", "SW", "MECH", "PUR", "QA", "EMF", "MMF"],
+        "status": "Feasibility_In_Review"
+      }
+    ]
+  },
+  "lifecycleProjects": [
+    {
+      "fixtureKey": "LC2-P01",
+      "reference": "DEMO-PROJ-HW-001",
+      "title": "DEMO_ONLY · Internal Harness Continuity & EOL Jig",
+      "track": "hardware_only",
+      "currentPhase": "TG_4",
+      "phaseSummary": "TG-0 Intake -> TG-4 Hardware Bring-Up & Outsourced PCBA",
+      "leadDept": "EHW"
+    },
+    {
+      "fixtureKey": "LC2-P03",
+      "reference": "DEMO-PROJ-HWFW-002",
+      "title": "DEMO_ONLY · Client Fleet Tracker PoC",
+      "track": "hardware_firmware",
+      "currentPhase": "TG_5",
+      "phaseSummary": "TG-0 Intake -> TG-5 FW/HW Integration & DVP&R",
+      "leadDept": "FW"
+    },
+    {
+      "fixtureKey": "LC2-P04",
+      "reference": "DEMO-PROJ-TURNKEY-003",
+      "title": "DEMO_ONLY · EV Vehicle Gateway Turnkey Pilot",
+      "track": "hardware_firmware_software",
+      "currentPhase": "TG_7",
+      "phaseSummary": "TG-0 -> TG-7 EOL Serialization (EOL-01..08) & Pilot Dispatch",
+      "leadDept": "EMF"
+    },
+    {
+      "fixtureKey": "LC2-P07",
+      "reference": "DEMO-PROJ-SW-004",
+      "title": "DEMO_ONLY · Internal Service & RMA Portal",
+      "track": "software_only",
+      "currentPhase": "TG_6",
+      "phaseSummary": "TG-0 -> TG-6 Staging Verification & Release Candidate",
+      "leadDept": "SW"
+    },
+    {
+      "fixtureKey": "LC2-P08",
+      "reference": "DEMO-PROJ-RM-005",
+      "title": "DEMO_ONLY · Catalog Gateway Deployment",
+      "track": "ready_made",
+      "currentPhase": "TG_8",
+      "phaseSummary": "TG-0 -> TG-8 Installation & Customer Acceptance",
+      "leadDept": "SAL"
+    }
+  ],
+  "hrAutomationSamples": {
+    "vacancies": [
+      {
+        "title": "DEMO_ONLY · Embedded Firmware Engineer (STM32 / MISRA-C)",
+        "track": "job",
+        "department": "FW",
+        "location": "Kanpur",
+        "isActive": true,
+        "questionBankRef": "JP-01"
+      },
+      {
+        "title": "DEMO_ONLY · Hardware Design Intern (Altium 4-Layer PCB)",
+        "track": "internship",
+        "department": "EHW",
+        "location": "Kanpur",
+        "isActive": true,
+        "questionBankRef": "JP-02"
+      }
+    ],
+    "candidates": [
+      {
+        "fullName": "DEMO_ONLY · Aarav Mishra",
+        "email": "aarav.mishra@example.invalid",
+        "track": "internship",
+        "domainOfInterest": "Embedded Systems",
+        "status": "Shortlisted",
+        "sampleOfferNo": "HLPL-OFF-DEMO-001",
+        "sampleCertificateNo": "HLPL-INT-DEMO-001",
+        "sampleDurationLabel": "One-Month"
+      }
+    ]
+  }
+}

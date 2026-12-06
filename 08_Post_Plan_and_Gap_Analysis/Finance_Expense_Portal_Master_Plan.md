@@ -1,0 +1,195 @@
+# SSM Finance & Expense Portal — Master Implementation Blueprint
+
+> **Location:** `SSM-Planning/08_Post_Plan_and_Gap_Analysis/`
+> **Interactive Visual Model:** [`Finance_Expense_Portal_Prototype.html`](./Finance_Expense_Portal_Prototype.html) (open directly in any browser to preview all role views, forms, FY dashboards, Activity Log, and PDF voucher printout without modifying production code)
+> **Goal:** Upgrade the **Budgets & Expenses** module (`SharedBudgetPresentation.tsx` + `SharedBusinessWorkspace.tsx`) with audit-grade traceability, Amatya-inspired dashboards/controls, and clean Zoho Books accounting handoff—while preserving SSM's existing layout, project/supplier links, travel caps, and Android RPC compatibility.
+>
+> **Portability Note:** All new DB tables, RPC actions, and UI components (`ExpenseDetailDrawer`, `ExpenseAnalyticsPanel`, `ExpenseVoucherPdf`) are self-contained so they drop cleanly into the current sidebar (`Budgets & Expenses`) **or** can be mounted into a standalone fresh Finance portal with zero schema rework.
+
+---
+
+## 1. Exact Placement in the Existing Portal Layout
+
+No new top-level sidebar clutter is needed. Everything upgrades inside **People & Organization → Budgets & Expenses** (`view === "budgets"` in `RoleAwareSidebar.tsx`):
+
+```text
+Budgets & Expenses (view === "budgets")
+├── Top Header & Action Bar
+│   ├── Period Switcher: [ This FY (Apr–Mar) | This Month | Last Month | All Time ]
+│   ├── Currency Switch: [ INR | USD ]  (auto-shown when >1 currency exists in period + hidden-count note)
+│   └── Actions: [+ New Request]  [Export CSV]  [+ Add Allocation (FIN/Admin)]
+│
+├── Section 1: KPI Summary Row (Responsive 1-row grid, with (i) formula tooltips)
+│   ├── Card 1: Disbursed / Settled  (sub-lines: Requested total · Rejected total)
+│   ├── Card 2: Approved Allocation  (FIN / Dept Leads / Admin)
+│   ├── Card 3: Committed Reserves   (Approved, awaiting settlement)
+│   └── Card 4: Available Balance    (Allocated - Committed - Settled)
+│
+├── Section 2: Collapsible Analytics Panel (recharts — FIN, Admin, Dept Leads)
+│   ├── Chart A: Spend Over Time (Dual bars: Requested vs. Settled, grouped by raised date)
+│   └── Chart B: Spend by Department / Request Type (Dual bars: Requested vs. Settled)
+│
+├── Section 3: Main Workspace Tabs [ Expense Requests | Budget Allocations | Travel Exceptions ]
+│   ├── Filter Bar: Search (Ref / Requester / Purpose / Project / Supplier) · Status · Type · Dept
+│   └── Requests Table (clicking any row opens the Request Detail Drawer)
+│
+├── Slide-over / Modal: ExpenseDetailDrawer (?expenseId=... deep-linkable)
+│   ├── Row 1 Header: EXP-xxxxxxxx · Status Badge · Due Countdown · Action Buttons
+│   ├── Left Column: Request Details + Project/Supplier/Travel Policy Breakdown + Approval Chain Stepper
+│   └── Right Column: Immutable Activity Log (filter chips + Newest/Oldest + Remarks box)
+│
+└── Bottom Collapsible Settings (FIN / Admin / Dept Leads)
+    └── ExpenseSettingsPanel (Categories incl. Statutory Payment · Services · Locations · Travel Policy)
+```
+
+---
+
+## 2. Screen-by-Screen & Option-by-Option Specification
+
+### A. New Expense Request Modal (`request_expense` in `SharedBusinessWorkspace.tsx`)
+Preserves existing 3 request types and adds clarity & editability:
+
+1. **Common Header Fields:**
+   * **Department** (auto-locked for Members/Leads; selectable for Admin).
+   * **Project (optional)** (searchable active projects; displays current stage `TG-0`–`TG-9`).
+   * **Request Type (`requestType`):** `Travel` | `Reimbursement` | `Purchase`
+   * **Finance Category (`category`):** Loaded from `get_expense_catalogue` (includes **`Statutory Payment`**, plus project-stage auto-suggestion).
+   * **Currency (`currency`):** 3-letter ISO (`INR`, `USD`, etc.) — **never blended across currencies**.
+   * **Required Date (`requiredDate`):** Defaults to today + 10 days (drives due-date badge: `<2d` Red, `<5d` Amber, else Green).
+   * **Purpose / Justification (`purpose`):** Min 3 chars (mandatory).
+   * **Evidence / Attachment Reference (`receiptReference` / `quotationReference` / file upload).**
+
+2. **Type-Specific Options:**
+   * **Travel (`travel`):**
+     * Approved Location (`locationId` + city tier `metro`/`other`, or "Request unlisted location").
+     * `travelStartDate` / `travelEndDate`.
+     * Policy-checked itemized estimates (`travelTransportEstimate`, `travelHotelRate` × nights, `travelMealRate` × days, `travelLocalRate` × days).
+     * Live preview: Trip Estimate vs. Advance Ceiling + automatic Policy Exception trigger (`travelPolicyExceptionReason` required if cap exceeded).
+     * *Single Open Advance Guard:* Server blocks a second open travel advance until the prior one is settled/closed.
+   * **Reimbursement (`reimbursement`):**
+     * Aligns with HLPL's official claim templates (`Expenses Claim and advance pay request format template.xlsx`): sub-type selector (`Misc Expense` | `Outstation Tour Claim` | `Local Conveyance` | `Phone Bill`), `merchant`, `expenseDate`, `receiptReference`, and **Employee Official-Purpose Certification** checkbox.
+     * *(Plan B option)* Itemised line-item rows (Date, Particular/Route, Party/KM, Bill No./Enclosed Yes-No, Amount — server-summed total).
+   * **Purchase (`purchase` — operational PR / service spend):**
+     * `purchaseKind`: `Goods / Materials` (`itemOrService`, `quantity`) or `Service` (`serviceCatalogueId`, `serviceAction`: New/Renew/Add Seats, `billingCycle`, `serviceSeats`, `serviceOwnerId`, `existingServiceReference`).
+     * `supplierId` (optional approved Supplier link) or `supplierName` sourcing suggestion, plus `quotationReference`.
+     * *Boundary:* Direct BOM procurement, Supplier qualification (`F-PUR-*`), RFQs, and PO issuance stay inside the **separate Purchasing / Product Delivery** module (`SharedProcurementWorkspace.tsx`). Finance only interacts when an operational purchase request needs budget approval or when a finalized vendor invoice / PO payment needs disbursement.
+
+---
+
+### B. KPI Cards, Period Filter & Charts (`SharedBudgetPresentation.tsx`)
+
+| Element | Options / Formula | Visibility |
+| :--- | :--- | :--- |
+| **Period Filter** | `This FY` (1 Apr – 31 Mar IST; Jan–Mar maps to prior April's FY), `This Month`, `Last Month`, `All Time` | Everyone |
+| **Currency Switch** | `INR \| USD \| ...` toggle (only shown if >1 currency exists in selected period) + note `"X requests in other currencies hidden"` | Everyone |
+| **`(i)` Info Tooltips** | Explains exact calculation on every card/chart (e.g., *"Requested includes Pending, Approved, Settled, Rejected & Cancelled; grouped by raised date"*) | Everyone |
+| **Disbursed Card** | Leads with **Settled/Disbursed (`actualAmount`)**; shows **Requested** & **Rejected** amounts underneath | Everyone (scoped) |
+| **Allocation Cards** | `Approved Allocation`, `Committed Reserves`, `Posted Actuals`, `Available Balance` (from `budgetSummaries`) | Dept Leads / `FIN` / Admin |
+| **Charts (`recharts`)** | **Spend over time** (Requested vs. Settled dual bars) & **Amount by department** (Requested vs. Settled dual bars) | Dept Leads / `FIN` / Admin |
+
+---
+
+### C. Request Detail Drawer & Activity Log (`ExpenseDetailDrawer.tsx`)
+
+1. **Single-Row Action Bar (Role & State Gated):**
+   * `Copy Share Link` (`?expenseId=<uuid>` — anyone authorized can open)
+   * `Download PDF Voucher` (`jspdf` printout with **Amount in Words** in Indian numbering, approval chain, and metadata)
+   * `Edit` *(Requester only; allowed ONLY in `Pending_*` before first approval or in `Returned`; locks permanently once any approver signs)*
+   * `Cancel` *(Requester only; allowed while not terminal; reason required)*
+   * `Send Back` *(Current reviewer only; moves to `Returned`; reason required)*
+   * `Approve / Forward` *(Current reviewer only; blocks self-approval)*
+   * `Reject` *(Current reviewer only; terminal; reason required)*
+   * `Post Settlement` (`FIN` / Admin only when `Approved`)
+
+2. **Visual Approval Chain Stepper:**
+   * Shows every stage from creation (completed green, active amber, upcoming grey, returned/rejected red) with named reviewer once acted.
+
+3. **Immutable Activity Log (Right Panel):**
+   * **Filter Chips with Counts:** `All (N)` | `Approvals` | `Sent back` | `Edits` | `Payments` | `Cancelled` + `Newest first / Oldest first` toggle.
+   * **Logged Events (DB-written only):**
+     * `Raised` (type, amount, currency, initial route)
+     * `Edited` (**exact old → new diff** per changed field: amount, category, requiredDate, purpose, etc.)
+     * `Exception Cleared / Rejected` (travel cap review)
+     * `Procurement Reviewed` (`PUR` forward)
+     * `Dept / Finance / Admin Approved` (with linked `allocationId` & commitment note)
+     * `Sent Back` (actor + step + mandatory quote reason)
+     * `Resubmitted`
+     * `Rejected` / `Cancelled` (mandatory quote reason)
+     * `Settled / Disbursed` (`actualAmount`, `postingRef`, `evidenceRef`, `paymentMode`)
+     * `Remark` (free-text participant comment at any time)
+
+---
+
+## 3. Cross-Department Flow, Cross-Checking & Approval Gates
+
+```mermaid
+flowchart TD
+    R["1. Requester Submits<br/>(Travel / Reimbursement / Purchase)"] --> T{"Travel Cap<br/>Exceeded?"}
+    T -- "Yes" --> EX["Pending_Policy_Exception<br/>(FIN / Admin clears exception)"]
+    EX -- "Cleared" --> RT
+    EX -- "Rejected" --> REJ["Rejected (Terminal)"]
+    T -- "No" --> RT{"Request Type &<br/>Optional Dept Gate"}
+
+    RT -- "Purchase (Goods/Service)" --> PUR["Pending_Procurement (PUR)<br/>Checks: item/qty, supplier master, quote"]
+    RT -- "Travel / Reimbursement" --> DL["Optional: Pending_Dept_Review<br/>(Dept Lead checks business need)"]
+    PUR -- "Forward" --> FIN
+    DL -- "Forward" --> FIN
+
+    FIN["Pending_Finance (FIN)<br/>Cross-checks: Exact Active Allocation<br/>(Dept + Project + Category + Currency + Dates)<br/>& Available >= Amount"] --> LIM{"Amount > financeLimit<br/>& Actor != Admin?"}
+
+    LIM -- "Yes" --> ADM["Pending_Admin (Executive Admin)<br/>Final high-value sign-off"]
+    LIM -- "No" --> APP["Approved<br/>(Atomic: committedAmount += amount)"]
+    ADM -- "Approve" --> APP
+
+    PUR & DL & FIN & ADM -. "Send Back (Reason)" .-> RET["Returned<br/>(Requester Edits & Resubmits)"]
+    RET --> R
+    PUR & DL & FIN & ADM -. "Reject (Reason)" .-> REJ
+    R -. "Requester Cancel (Reason)" .-> CAN["Cancelled (Terminal)"]
+
+    APP --> SET["Settled (FIN / Admin: post_expense)<br/>Checks: postingRef + evidenceRef + budget<br/>Atomic: committed -= amount, spent += actual"]
+    SET -. "Accounting Sync (Zoho Books)" .-> ZOHO["Create Bill / Journal Ref<br/>(Keeps SSM as audit source)"]
+```
+
+### Role Visibility Difference (`PUR` vs. Other Departments)
+* **Employee (`member` of any dept, including `PUR` member):** Sees only their own expense requests in `Budgets & Expenses` (`p.owner_id = mid`). Inside Purchasing (`SharedProcurementWorkspace`), `PUR` members with `records:create` create RFQs/POs; non-`PUR` employees cannot create POs and instead raise operational `Purchase` requests here.
+* **Department Lead (e.g., `EHW`, `SAL`, `QA`):** Sees their own department's requests (`p.department_id = member_dept`).
+* **`PUR` Lead:** Sees `PUR` department requests **plus** all org-wide operational `Purchase` requests currently at `Pending_Procurement` (to validate sourcing/suppliers before `FIN` approves budget).
+* **`FIN` Lead & `Admin`:** See all org-wide requests, allocations, and financial dashboards.
+
+### Key Cross-Checks Enforced at Database Layer (`mutate_business_workspace`)
+1. **No Self-Approval / Self-Settlement:** `i.owner_id = mid` is always rejected (`SELF_APPROVAL_DENIED`), including for `FIN` Lead and `Admin`.
+2. **Thin Boundary with Purchasing (`PUR`):**
+   * Operational `purchase`-type expense requests pass through `PUR` Lead sourcing review before `FIN` budget reservation.
+   * Direct BOM / production POs are created by Purchasing inside `SharedProcurementWorkspace` (`Supplier` + `Supplier quotation` → `Purchase order` → `Receiving`); Finance only steps in if a high-value PO requires budget/Admin sign-off or at final payment/invoice posting (`PO ↔ GRN ↔ Invoice` reference check).
+3. **Exact Allocation & No Overdraft Cross-Check:** `FIN` must select an **exact matching `Approved` allocation** (`department_id`, `project_id`, `category`, `currency`, and `current_date BETWEEN startDate AND endDate`). Approval fails (`INSUFFICIENT_BUDGET`) if `amount > (allocated - spent - committed)`. Rejection/Cancellation of an `Approved` item releases `committedAmount`.
+4. **Edit Lock Cross-Check:** Once any approval step (`PUR`, `Dept`, `FIN`, `Admin`) has been recorded, `edit_expense` is blocked at the DB layer unless a reviewer explicitly `Send Back` (`Returned`) the request.
+5. **Double-Counting Prevention:** `post_expense` atomically subtracts `amount` from `committedAmount` and adds `actualAmount` to `spentAmount`.
+
+---
+
+## 4. Database & Code Changes Required
+
+### New Migration (`ssm-new-web/supabase/migrations/..._expense_audit_and_lifecycle.sql`)
+1. **New Table `public.business_item_activity`:**
+   * Columns: `id uuid PK`, `organization_id uuid`, `item_id uuid FK -> business_items(id)`, `actor_id uuid`, `actor_name text`, `actor_role text`, `actor_dept text`, `event_type text` (`raised|edited|approved|sent_back|resubmitted|rejected|cancelled|settled|remark|exception`), `from_status text`, `to_status text`, `reason text`, `changes jsonb` (field diffs), `metadata jsonb` (`postingRef`, `actualAmount`, etc.), `created_at timestamptz DEFAULT now()`.
+   * **Security:** `REVOKE ALL` from `anon, authenticated`; only `mutate_business_workspace` inserts; `get_business_workspace` returns rows filtered by `private.business_visible`.
+2. **RPC Extensions (`mutate_business_workspace`):**
+   * Add actions: `edit_expense`, `send_back_expense`, `cancel_expense`, `add_expense_remark`.
+   * Update `request_expense`, `approve_expense`, `reject_expense`, `approve_travel_exception`, `reject_travel_exception`, `post_expense` to insert a `business_item_activity` record atomically in the same transaction.
+3. **RPC Extension (`get_business_workspace`):**
+   * Return `activity` map/array alongside existing `items` (non-breaking for Android `SharedBusinessScreen.kt`).
+
+### Web Files (`ssm-new-web/src/`)
+* `src/lib/business-workspace.functions.ts` — Add new Zod action literals & `activity` schema.
+* *New:* `src/lib/expense-analytics.ts` — FY (`1 Apr–31 Mar IST`) calculation, currency separation, chart series builders, Indian Amount-in-Words formatter.
+* *New:* `src/lib/expense-pdf.ts` — `jspdf` clean Approval & Payment Voucher generator.
+* *New:* `src/components/ExpenseDetailDrawer.tsx` — Header/action bar, approval stepper, immutable Activity Log panel with filter chips.
+* `src/components/SharedBudgetPresentation.tsx` — Period/FY filter, `INR | USD` switch, Disbursed-first KPI card, `recharts` dual-bar charts, `(i)` tooltips, row click to open drawer, CSV export.
+* `src/components/SharedBusinessWorkspace.tsx` — Wire `Edit`, `Send Back`, `Cancel`, and `Remark` dialogs.
+
+---
+
+## 5. Phased Rollout
+
+* **Phase 1 (Plan A — Core):** Activity Log table + new lifecycle actions (`send_back`, `edit`, `cancel`, `remark`) + `ExpenseDetailDrawer` + `This FY` & `recharts` charts + PDF Voucher & CSV export + `Statutory Payment` category.
+* **Phase 2 (Plan B — Advanced / Scale):** Split `Processing → Disbursed` + partial/instalment re-requests, itemised reimbursement line-items, SQL-aggregated dashboard RPC (for 10k–20k+ rows), Excel `.xlsx` with clickable links, Zoho Books bill sync webhook, and Android `SharedBusinessScreen.kt` parity.

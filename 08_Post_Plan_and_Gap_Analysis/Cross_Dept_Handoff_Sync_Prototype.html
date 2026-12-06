@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HLPL / SSM One — Cross-Dept Handoff Docs Sync &amp; Donor-Receiver Prototype</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --sidebar: #0f172a;
+      --sidebar-muted: #94a3b8;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: 12.5px; }
+    .app-shell { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 264px;
+      flex-shrink: 0;
+      background: var(--sidebar);
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .brand-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.14);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 700; color: #fff; }
+    .brand p { margin: 2px 0 0; font-size: 11px; color: var(--sidebar-muted); }
+
+    .nav-section { padding: 12px 10px 4px; }
+    .nav-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      font-weight: 700;
+      padding: 0 8px 6px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+    .nav-btn.active {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #fff;
+      font-weight: 600;
+    }
+    .nav-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #93c5fd;
+    }
+    .nav-badge.warn { background: rgba(217, 119, 6, 0.25); color: #fcd34d; }
+    .nav-badge.danger { background: rgba(225, 29, 72, 0.25); color: #fda4af; }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-top: 1px solid #1e293b;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .sheet-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      margin-right: 5px;
+    }
+
+    /* Main */
+    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .select, .input {
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 6px 10px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.12s;
+    }
+    .btn:hover { background: var(--surface-2); border-color: #94a3b8; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover { background: #065f46; }
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+    .btn-sm { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
+
+    .content { padding: 18px 22px 48px; max-width: 1440px; width: 100%; margin: 0 auto; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+    }
+    .card + .card { margin-top: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 1024px) {
+      .app-shell { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .pill-ok { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+    .pill-tbd { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .pill-miss { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .pill-na { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
+    .pill-info { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .pill-sync { background: var(--purple-soft); border-color: #ddd6fe; color: var(--purple); }
+
+    /* Pipeline diagram */
+    .pipeline-strip {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+    .pipe-node {
+      flex: 1;
+      min-width: 165px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pipe-node:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .pipe-node.selected { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15); background: #fff; }
+    .pipe-arrow {
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-weight: 700; font-size: 16px; padding: 0 2px;
+    }
+    .progress-bar {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.25s; }
+    .progress-fill.good { background: var(--success); }
+    .progress-fill.warn { background: #d97706; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      background: var(--surface-2);
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 700;
+      color: #334155;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    /* Donor slot cards */
+    .slot-row {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .slot-row.state-missing { border-left: 4px solid #e11d48; }
+    .slot-row.state-tbd { border-left: 4px solid #d97706; }
+    .slot-row.state-confirmed { border-left: 4px solid #059669; }
+    .slot-row.state-na { border-left: 4px solid #94a3b8; opacity: 0.85; }
+
+    .state-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .state-toggle button {
+      border: none;
+      background: var(--surface-2);
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      border-right: 1px solid var(--border);
+    }
+    .state-toggle button:last-child { border-right: none; }
+    .state-toggle button.active-confirmed { background: var(--success); color: #fff; }
+    .state-toggle button.active-tbd { background: #d97706; color: #fff; }
+    .state-toggle button.active-na { background: #475569; color: #fff; }
+
+    .alert {
+      border-radius: 8px;
+      padding: 10px 12px;
+      border: 1px solid;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .alert-amber { background: var(--amber-soft); border-color: var(--amber-border); color: #78350f; }
+    .alert-blue { background: var(--primary-soft); border-color: var(--primary-border); color: #1e3a8a; }
+    .alert-danger { background: var(--danger-soft); border-color: var(--danger-border); color: #881337; }
+    .alert-success { background: var(--success-soft); border-color: var(--success-border); color: #064e3b; }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .link-chip:hover { background: #dbeafe; }
+
+    .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      z-index: 99;
+      font-size: 12.5px;
+      display: none;
+      max-width: 420px;
+    }
+    .toast.show { display: block; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+    }
+    .muted { color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-tag">HLPL / SSM One · Interactive Prototype</div>
+      <h1>Cross-Dept Handoff Sync</h1>
+      <p>Donor Simplicity → Receiver Clarity ↔ 4 Google Sheets</p>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">1. Big Picture</div>
+      <button class="nav-btn active" data-view="overview" onclick="switchView('overview')">
+        <span>🔀 Pipeline &amp; Readiness Map</span>
+        <span class="nav-badge" id="badge-products">13</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">2. Info Donor Workspace (Easy Entry)</div>
+      <button class="nav-btn" data-view="donor" onclick="switchView('donor')">
+        <span>📤 My Outgoing Handoffs</span>
+        <span class="nav-badge warn" id="badge-donor-gaps">0</span>
+      </button>
+      <button class="nav-btn" data-view="shortcuts" onclick="switchView('shortcuts')">
+        <span>⚡ Zero-Typing Shortcuts</span>
+        <span class="nav-badge">3</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">3. Info Receiver Workspace (Clear Packet)</div>
+      <button class="nav-btn" data-view="receiver" onclick="switchView('receiver')">
+        <span>📥 Incoming Handoff Packet</span>
+        <span class="nav-badge" id="badge-recv-pending">0</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">4. Live 4-Sheet Bidirectional Sync</div>
+      <button class="nav-btn" data-view="sheets" onclick="switchView('sheets')">
+        <span>📊 4-Sheet Mirror &amp; Conflicts</span>
+        <span class="nav-badge danger" id="badge-conflicts">1</span>
+      </button>
+      <button class="nav-btn" data-view="client" onclick="switchView('client')">
+        <span>🔒 Client-Safe Redaction Check</span>
+      </button>
+    </div>
+
+    <div class="sidebar-foot">
+      <div><span class="sheet-dot"></span><strong>Connected Workbooks:</strong></div>
+      <div style="margin-top:4px; line-height:1.55;">
+        1. RnD Major Projects Specs/RFQ/HSI/BOM<br/>
+        2. MECH ↔ HW Pipeline Handoff<br/>
+        3. Purchase Ordering (Dec26 / Master)<br/>
+        4. HW → FW Handover Master (5 tabs)
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <label style="font-weight:700; font-size:12px; color:#475569;">Project:</label>
+        <select id="projectSelect" class="select" onchange="onProjectChange(this.value)"></select>
+
+        <label style="font-weight:700; font-size:12px; color:#475569; margin-left:6px;">Viewing As Dept:</label>
+        <select id="deptSelect" class="select" onchange="onDeptChange(this.value)">
+          <option value="EHW">EHW · Embedded Hardware (Donor + Receiver)</option>
+          <option value="MECH">MECH · Mechanical (Donor + Receiver)</option>
+          <option value="FW">FW · Firmware (Receiver + Signoff)</option>
+          <option value="SAL">SAL · Sales / Intake (Donor)</option>
+          <option value="PUR">PUR · Purchasing &amp; SCM (Receiver)</option>
+          <option value="QA">QA · Quality &amp; DVP (Donor + Receiver)</option>
+          <option value="EMF">EMF · Electronics Mfg (Receiver)</option>
+        </select>
+      </div>
+
+      <div class="topbar-right">
+        <span class="pill pill-sync" id="syncTopPill">Sync: Idle · 0 pending push</span>
+        <button class="btn btn-primary btn-sm" onclick="runSyncNow()">🔄 Sync 4 Sheets Now</button>
+      </div>
+    </header>
+
+    <main class="content" id="appContent"></main>
+  </div>
+</div>
+
+<!-- CLARIFICATION MODAL -->
+<div class="modal-backdrop" id="clarifyModal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="margin:0;">Flag Gap / Request Clarification from Donor</h3>
+      <button class="btn btn-sm" onclick="closeModal('clarifyModal')">✕</button>
+    </div>
+    <p class="muted" id="clarifyTargetLabel" style="margin-top:0;"></p>
+    <label style="font-weight:600; display:block; margin-bottom:4px;">What does your department need?</label>
+    <textarea id="clarifyText" rows="3" class="input" style="width:100%;" placeholder="e.g. Need confirmed power-up rail delay before starting STM32 bootloader bring-up..."></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn" onclick="closeModal('clarifyModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitClarification()">Send to Donor Queue</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT SLOT MODAL -->
+<div class="modal-backdrop" id="editSlotModal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="margin:0;" id="editSlotTitle">Update Handoff Slot</h3>
+      <button class="btn btn-sm" onclick="closeModal('editSlotModal')">✕</button>
+    </div>
+    <div id="editSlotMeta" class="muted" style="margin-bottom:10px;"></div>
+    <label style="font-weight:600; display:block; margin-bottom:4px;">Display Value / File Name / Spec</label>
+    <input id="editSlotValue" class="input" style="width:100%; margin-bottom:10px;" />
+    <label style="font-weight:600; display:block; margin-bottom:4px;">Hyperlink URL (Drive / Google Doc / Altium 365 — preserved in Sheet!)</label>
+    <input id="editSlotUrl" class="input" style="width:100%; margin-bottom:10px;" placeholder="https://drive.google.com/..." />
+    <label style="font-weight:600; display:block; margin-bottom:4px;">Note / TBD Blocker / N/A Justification</label>
+    <input id="editSlotNote" class="input" style="width:100%; margin-bottom:12px;" placeholder="Optional revision or ETA note" />
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn" onclick="closeModal('editSlotModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveSlotEdit()">Save &amp; Queue Sheet Push</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =========================================================================
+// REAL DATA SNAPSHOT FROM THE 4 SSM GOOGLE SHEETS (PROTOTYPE MODEL)
+// =========================================================================
+const SHEET_SOURCES = [
+  { id: '1AxCuCT37bEa3I7qeRk0l87nThSq61z2rZ4JR3Sg2-Qk', key: 'rnd', name: '1. Internal RnD SSM Major Projects Specs/RFQ/HSI/BOM', tabs: 'SSM Projects + 11 product tabs', lastSync: '2 mins ago' },
+  { id: '1fUNlKREiAM_6jq8TpBs0_Q8aOI_iw8yYcWwLI9A4lqg', key: 'mech', name: '2. Mechanical Product Data Pipeline MECH-HW', tabs: 'Sheet1 (MECH ↔ EHW)', lastSync: '2 mins ago' },
+  { id: '1-1jBjaWhCpoiM0tYsoxUWI_Ia4x55MHLRZ0tynD1Prs', key: 'pur', name: '3. Purchase Ordering Request SSM-HW', tabs: 'Master_Orders, Dec26, Nov26, Config_Lists', lastSync: '2 mins ago' },
+  { id: '1lrlbhHzhqwOfaCtolKA-P7bLuoEbGDBGoY2pmtS1BLc', key: 'fw', name: '4. SixSense HW → Firmware Handover Master', tabs: 'HW-FW Master, GPIO, Interfaces, Power, Signoff', lastSync: '2 mins ago' },
+];
+
+// Each slot: { id, lane ('rnd'|'mech'|'fw'), donor, receivers:[], label, sheetRef, mandatoryFor:[], state ('confirmed'|'tbd'|'na'|'missing'), value, url, note }
+const INITIAL_PROJECTS = [
+  {
+    key: 'TCU_03',
+    name: 'TCU_03 (8-58V)',
+    client: 'ITL Sonalika + TATA',
+    brief: 'Advanced Telematics Control Unit combining OBD_Top_3.0.5 and Bottom_V3.3.5 modules.',
+    hwRev: 'Rev 3.3.5 (Base) + Rev 3.0.5 (Network TOP)',
+    mcu: 'STM32 + Quectel EC200U LTE Cat-1',
+    errata: ['24V pulse5a fail (Next Change Plan)', 'TCU-EC-03 Sonalika Datasheet temperature range to be corrected'],
+    fwSignoff: { hwSignedBy: 'EHW Lead', fwSignedBy: '', status: 'Pending FW Signoff', date: '' },
+    slots: [
+      { id: 'rfq', lane: 'rnd', donor: 'SAL', receivers: ['EHW','MECH','QA'], label: 'Requirement (RFQ) - PRS', sheetRef: 'Sheet1 · Col F', mandatoryFor: ['EHW'], state: 'missing', value: '', url: '', note: 'Need ITL/TATA PRS upload' },
+      { id: 'specs', lane: 'rnd', donor: 'SAL', receivers: ['EHW','FW','MECH'], label: 'Technical Specs Sheet', sheetRef: 'Sheet1 · Col E', mandatoryFor: ['EHW'], state: 'confirmed', value: 'TCU-03_TechnicalSpecs_14042026.pptx', url: 'https://docs.google.com/presentation/d/example-tcu03-specs', note: '' },
+      { id: 'sch', lane: 'rnd', donor: 'EHW', receivers: ['FW','EMF','QA'], label: 'Schematic PDF', sheetRef: 'Sheet1 · Col H', mandatoryFor: ['FW','EMF'], state: 'confirmed', value: 'Network PCB-TOP_3.0.5_Schematic_[No Variations].pdf', url: 'https://drive.google.com/file/d/example-tcu03-sch', note: 'Rev 3.0.5' },
+      { id: 'altium', lane: 'rnd', donor: 'EHW', receivers: ['EMF'], label: 'Altium 365 Link', sheetRef: 'Sheet1 · Col I', mandatoryFor: [], state: 'confirmed', value: 'Top + Bot Altium 365 Projects', url: 'https://365.altium.com/files/A0DACBB4-8C85-4F90-882D-734AD57ED251', note: 'Internal only' },
+      { id: 'hsi', lane: 'rnd', donor: 'EHW', receivers: ['FW','SW'], label: 'HSI (Hardware-Software Interface)', sheetRef: 'Sheet1 · Col K + Sheet4 · Col N', mandatoryFor: ['FW'], state: 'confirmed', value: 'HLPL-HSI-EHW-009_TCU3_Rev-3.3.5.docx', url: 'https://drive.google.com/file/d/1lgAd7nSNePPDwyaAbnaV-7A2dfYxWO8I/view', note: 'Auto-synced to Sheet 1 & Sheet 4' },
+      { id: 'bom', lane: 'rnd', donor: 'EHW', receivers: ['PUR','EMF'], label: 'Engineering BOM', sheetRef: 'Sheet1 · Col P', mandatoryFor: ['PUR','EMF'], state: 'confirmed', value: 'TOP_OBD_EC_V3.0.5_BOM_22062025.xlsx', url: 'https://drive.google.com/file/d/example-tcu03-bom', note: '' },
+      { id: 'gerber', lane: 'rnd', donor: 'EHW', receivers: ['EMF','PUR'], label: 'Gerber & Panel Package', sheetRef: 'Sheet1 · Col N & O', mandatoryFor: ['EMF'], state: 'confirmed', value: 'Gerber + Panel Drive ZIPs', url: 'https://drive.google.com/file/d/1AlVj9V3VaZgV43uOmdC4ZVQydD7i5uO8/view', note: '' },
+      { id: 'bringup', lane: 'rnd', donor: 'EHW', receivers: ['EMF','FW','QA'], label: 'SOP / Board Bring-Up Process', sheetRef: 'Sheet1 · Col R', mandatoryFor: ['EMF'], state: 'confirmed', value: 'TCU-3 Installation & Bring-up SOP', url: 'https://drive.google.com/file/d/1-Tsa0zCeC1jpetldgxLLRjAlainkZ4lv/view', note: '' },
+      { id: 'dvp', lane: 'rnd', donor: 'QA', receivers: ['EHW','SAL'], label: 'DVP & Test Reports (EVT)', sheetRef: 'Sheet1 · Col J & Q', mandatoryFor: ['QA'], state: 'confirmed', value: 'DVP TCU status as per ITL 05/11/2026.xlsx', url: 'https://drive.google.com/file/d/example-tcu03-dvp', note: '24V pulse5a fail recorded' },
+      // MECH <-> HW
+      { id: 'mech_env', lane: 'mech', donor: 'MECH', receivers: ['EHW','QA'], label: 'Environmental & Protection (IP/Temp)', sheetRef: 'Sheet2 · Col E', mandatoryFor: ['EHW'], state: 'confirmed', value: 'IP67 Automotive Grade (-40C to +85C)', url: '', note: '' },
+      { id: 'mech_step', lane: 'mech', donor: 'MECH', receivers: ['EHW','EMF'], label: 'Mechanical 2D Drawing & 3D STEP', sheetRef: 'Sheet2 · Col G', mandatoryFor: ['EHW'], state: 'confirmed', value: 'TCU_03 Enclosure 3D STEP', url: 'https://drive.google.com/file/d/1aiFDPGN4PhUqnvfO2ErKlDwSTSjVKSI2/view', note: '' },
+      { id: 'mech_holes', lane: 'mech', donor: 'MECH', receivers: ['EHW'], label: 'PCB Mounting Hole Coordinates (X/Y, datum)', sheetRef: 'Sheet2 · Col H', mandatoryFor: ['EHW'], state: 'missing', value: '', url: '', note: 'Waiting from MECH for Rev 3.3.5 housing' },
+      { id: 'mech_harness', lane: 'mech', donor: 'MECH', receivers: ['EHW','EMF','PUR'], label: 'Connector Pinout & 16-Pin Harness Details', sheetRef: 'Sheet2 · Col I & M', mandatoryFor: ['EMF'], state: 'confirmed', value: '16-Pin Automotive Locking Connector & Harness', url: 'https://drive.google.com/file/d/1-Tsa0zCeC1jpetldgxLLRjAlainkZ4lv/view', note: '' },
+      { id: 'hw_pcb_dim', lane: 'mech', donor: 'EHW', receivers: ['MECH'], label: 'PCB Dimensions & Thickness (L×W×T, mm) - HW TEAM', sheetRef: 'Sheet2 · Col J', mandatoryFor: ['MECH'], state: 'tbd', value: '112 × 88 × 1.6 mm (target)', url: '', note: 'Finalizing keepout after pulse5a TVS change' },
+      { id: 'hw_pcb_step', lane: 'mech', donor: 'EHW', receivers: ['MECH'], label: 'PCB 3D STEP & Max Component Height - HW TEAM', sheetRef: 'Sheet2 · Col K', mandatoryFor: ['MECH'], state: 'missing', value: '', url: '', note: 'Export from Altium needed by MECH' },
+      // HW -> FW
+      { id: 'fw_mcu', lane: 'fw', donor: 'EHW', receivers: ['FW'], label: 'MCU MPN, Rails & Debug/Boot Method', sheetRef: 'Sheet4 · Col H,J,L,M', mandatoryFor: ['FW'], state: 'confirmed', value: 'STM32 + EC200U · 8-58V · SWD / USB AT · FOTA/DFOTA/QFlash', url: '', note: '' },
+      { id: 'fw_gpio', lane: 'fw', donor: 'EHW', receivers: ['FW'], label: 'GPIO Pin Mapping Tab (Pin-by-Pin)', sheetRef: 'Sheet4 · Tab 2', mandatoryFor: ['FW'], state: 'missing', value: '0 pins populated (header only)', url: '', note: 'Use CSV / CubeMX drop-zone to populate!' },
+      { id: 'fw_power', lane: 'fw', donor: 'EHW', receivers: ['FW'], label: 'Power-Up Order, Reset & Sleep/Wake Behaviour', sheetRef: 'Sheet4 · Tab 4 & Col K', mandatoryFor: ['FW'], state: 'tbd', value: 'EC200U PWRKEY sequence pending timing check', url: '', note: 'Target: 08 Dec' },
+    ],
+    gpioRows: [],
+    pos: [
+      { id: 'PO-101', tab: 'Dec26', date: '03/12/2026', by: 'Narendra', item: 'SMCJ58A TVS Diode (Pulse5a Fix)', qty: 20, vendor: 'Evelta', status: 'Ordered', link: 'https://evelta.com/smcj58a' }
+    ]
+  },
+  {
+    key: 'BCU_S_V2.0',
+    name: 'BCM_S_V2.0 (8-18V)',
+    client: 'ITL Sonalika',
+    brief: 'Farm Smart Controller - Enables conversion of a standard tractor into an automated tractor.',
+    hwRev: 'V2.0',
+    mcu: 'SPC584B / Automotive 32-Bit MCU',
+    errata: [],
+    fwSignoff: { hwSignedBy: 'EHW Lead', fwSignedBy: 'FW Lead', status: 'Bring-up Signed Off', date: '2026-11-28' },
+    slots: [
+      { id: 'rfq', lane: 'rnd', donor: 'SAL', receivers: ['EHW','MECH'], label: 'Requirement (RFQ) - PRS', sheetRef: 'Sheet1 · Col F', mandatoryFor: ['EHW'], state: 'confirmed', value: 'BCU_Hardware_PRS.docx', url: 'https://drive.google.com/file/d/1X5aMKvf-Sn4xQWBZW9PGiFqmQTxrUymg/view', note: '' },
+      { id: 'kpa', lane: 'rnd', donor: 'EHW', receivers: ['PUR'], label: 'Tech Analysis HW (KPA)', sheetRef: 'Sheet1 · Col G', mandatoryFor: [], state: 'confirmed', value: 'KPA Drive Document', url: 'https://drive.google.com/file/d/1vFHoLxO1H10QxI15UIFrq2RHhqONl3b3/view', note: '' },
+      { id: 'hsi', lane: 'rnd', donor: 'EHW', receivers: ['FW'], label: 'HSI (Hardware-Software Interface)', sheetRef: 'Sheet1 · Col K + Sheet4 · Col N', mandatoryFor: ['FW'], state: 'confirmed', value: 'HLPL-HSI-EHW-009_BCU_S.docx', url: 'https://drive.google.com/file/d/1VV8TbbqGHz6UJAiaamvXTivQoMElYNkk/view', note: '' },
+      { id: 'bom', lane: 'rnd', donor: 'EHW', receivers: ['PUR','EMF'], label: 'Engineering BOM', sheetRef: 'Sheet1 · Col P', mandatoryFor: ['PUR','EMF'], state: 'confirmed', value: 'BCM_S_V2.1_BOM_26102026.xlsx', url: 'https://drive.google.com/file/d/1gz50JGAj25NVDpFNzzjAx1bCER13hsoo/view', note: '' },
+      { id: 'mech_step', lane: 'mech', donor: 'MECH', receivers: ['EHW'], label: 'Mechanical 2D/3D STEP + Harness', sheetRef: 'Sheet2 · Col G,I,M', mandatoryFor: ['EHW'], state: 'confirmed', value: 'Sonalika Tractor Sealed Harness + STEP', url: 'https://drive.google.com/file/d/1nKpIy6hBdOK6C2WkeFdVCCwIpQUKKV-o/view', note: '' },
+      { id: 'hw_pcb_dim', lane: 'mech', donor: 'EHW', receivers: ['MECH'], label: 'PCB Dimensions & 3D STEP - HW TEAM', sheetRef: 'Sheet2 · Col J,K', mandatoryFor: ['MECH'], state: 'missing', value: '', url: '', note: '' },
+      { id: 'fw_mcu', lane: 'fw', donor: 'EHW', receivers: ['FW'], label: 'MCU MPN, Rails & Debug/Boot', sheetRef: 'Sheet4 · Col H,J,L', mandatoryFor: ['FW'], state: 'confirmed', value: 'SPC584B · 8-18V · SWD / JTAG', url: '', note: '' },
+      { id: 'fw_gpio', lane: 'fw', donor: 'EHW', receivers: ['FW'], label: 'GPIO Pin Mapping Tab', sheetRef: 'Sheet4 · Tab 2', mandatoryFor: ['FW'], state: 'confirmed', value: '48-pin Main Connector mapped via HSI', url: '', note: '' },
+    ],
+    gpioRows: [
+      { pin: 'PA0', signal: 'HBRIDGE_SPOOL_F', dir: 'OUT', af: 'PWM_TIM1', level: '5V/Driver', device: 'Spool F/R Motor', status: 'Confirmed' },
+      { pin: 'PA4', signal: 'WHEEL_ANGLE_ADC', dir: 'IN', af: 'ADC1_CH4', level: '0-5V', device: 'Wheel Angle Sensor', status: 'Confirmed' },
+      { pin: 'PB10', signal: 'CAN1_TX', dir: 'AF', af: 'CAN1', level: '3.3V->CAN', device: 'Tractor CAN Bus', status: 'Confirmed' }
+    ],
+    pos: []
+  },
+  {
+    key: 'E_FCU_1_0',
+    name: 'eFAN (FCU) 1.0 (10-18V)',
+    client: 'B2B',
+    brief: 'Intelligent automotive cooling fan controller driving 50-60A high-current fans via PWM.',
+    hwRev: 'V1.0',
+    mcu: 'FAN Controller MCU + TI DRV8706 + Infineon MOSFET',
+    errata: ['Under-hood engine compartment IP67 (-40C to +105C) thermal clearance check'],
+    fwSignoff: { hwSignedBy: '', fwSignedBy: '', status: 'Draft', date: '' },
+    slots: [
+      { id: 'rfq', lane: 'rnd', donor: 'SAL', receivers: ['EHW','MECH'], label: 'Requirement (SOR)', sheetRef: 'Sheet1 · Col F', mandatoryFor: ['EHW'], state: 'confirmed', value: 'Marked SOR_eFAN_Controller_REV_1.pdf', url: 'https://drive.google.com/open?id=1FIxlr5Z1nVGmB2Hj4TU7CqgWJbrSUGLj', note: '' },
+      { id: 'sch', lane: 'rnd', donor: 'EHW', receivers: ['FW','EMF'], label: 'Schematic PDF', sheetRef: 'Sheet1 · Col H', mandatoryFor: ['FW'], state: 'confirmed', value: 'FCU 1.0 Schematic PDF_[No Variations].pdf', url: 'https://drive.google.com/file/d/1rtUxxa5b0AWdauHd2oK50AzYpBPRLc2j/view', note: '' },
+      { id: 'hsi', lane: 'rnd', donor: 'EHW', receivers: ['FW'], label: 'HSI (Hardware-Software Interface)', sheetRef: 'Sheet1 · Col K + Sheet4 · Col N', mandatoryFor: ['FW'], state: 'missing', value: '', url: '', note: 'Need DRV8706 SPI & PWM pin table for FW' },
+      { id: 'mech_step', lane: 'mech', donor: 'MECH', receivers: ['EHW'], label: 'Enclosure 3D STEP & High-Current Harness', sheetRef: 'Sheet2 · Col G,I,M', mandatoryFor: ['EHW'], state: 'confirmed', value: 'Under-Hood IP67 Enclosure & Mating Harness', url: 'https://drive.google.com/file/d/1hiH_C5PX4kz374XVr4CEJQi8toYHNHgH/view', note: '' },
+      { id: 'hw_pcb_step', lane: 'mech', donor: 'EHW', receivers: ['MECH'], label: 'PCB 3D STEP & Max Height - HW TEAM', sheetRef: 'Sheet2 · Col K', mandatoryFor: ['MECH'], state: 'confirmed', value: 'FCU PCB 3D STEP', url: 'https://drive.google.com/file/d/1nmwJCfEfBxtqHfMjZduI13v3YrEZWiIg/view', note: '' },
+      { id: 'fw_mcu', lane: 'fw', donor: 'EHW', receivers: ['FW'], label: 'MCU MPN, Rails & Debug/Boot', sheetRef: 'Sheet4 · Col H,J', mandatoryFor: ['FW'], state: 'confirmed', value: 'FAN Controller MCU · 10-18V', url: '', note: '' },
+    ],
+    gpioRows: [],
+    pos: [
+      { id: 'PO-201', tab: 'Dec26', date: '05/12/2026', by: 'Afzal', item: 'Texas Instruments DRV8706HQRHBRQ1', qty: 5, vendor: 'DigiKey', status: 'Pending Approval', link: 'https://www.digikey.in/en/products/detail/texas-instruments/DRV8706HQRHBRQ1/15286864' },
+      { id: 'PO-202', tab: 'Dec26', date: '05/12/2026', by: 'Afzal', item: 'Infineon IAUC120N04S6L008ATMA1', qty: 10, vendor: 'DigiKey', status: 'Pending Approval', link: 'https://www.digikey.in/en/products/detail/infineon-technologies/IAUC120N04S6L008ATMA1/9816181' }
+    ]
+  },
+  {
+    key: 'BCU_E_V2.1',
+    name: 'BCU_E_V2.1 (8-32V)',
+    client: 'ITL Sonalika + VECV Volvo Eicher',
+    brief: 'Commercial Vehicle Body Control Unit (CAN-3, Lamps, Wiper, Diff Lock, Diagnostics).',
+    hwRev: 'V2.1 / V2.1.1',
+    mcu: 'Automotive 32-Bit Controller',
+    errata: ['2.1.1 made for diode pad change (Production Challenge)'],
+    fwSignoff: { hwSignedBy: 'EHW Lead', fwSignedBy: '', status: 'Pending FW Signoff', date: '' },
+    slots: [
+      { id: 'rfq', lane: 'rnd', donor: 'SAL', receivers: ['EHW'], label: 'Requirement (RFQ) - PRS', sheetRef: 'Sheet1 · Col F', mandatoryFor: ['EHW'], state: 'confirmed', value: 'HEX_BCU_PRS_001.docx', url: 'https://drive.google.com/file/d/1iXU48CvEJvxH6gAtyiXNaAXIOB62ZVw5/view', note: '' },
+      { id: 'sch', lane: 'rnd', donor: 'EHW', receivers: ['FW','EMF'], label: 'Schematic PDF', sheetRef: 'Sheet1 · Col H', mandatoryFor: ['FW'], state: 'confirmed', value: 'Schematic PDF_BCU_E_2.1.pdf', url: 'https://drive.google.com/file/d/1hvmG8ma8lMH_DxZiq4zmAQnyVN6SFuXI/view', note: '' },
+      { id: 'hsi', lane: 'rnd', donor: 'EHW', receivers: ['FW'], label: 'HSI (Hardware-Software Interface)', sheetRef: 'Sheet1 · Col K + Sheet4 · Col N', mandatoryFor: ['FW'], state: 'tbd', value: 'Updating for V2.1.1 diode pad rev', url: '', note: 'Linked in Sheet 4' },
+      { id: 'mech_step', lane: 'mech', donor: 'MECH', receivers: ['EHW'], label: 'Enclosure STEP & Harness (ITL + VECV)', sheetRef: 'Sheet2 · Col G,I,M', mandatoryFor: ['EHW'], state: 'confirmed', value: 'Dual BCU Tractor & VECV Heavy-Duty Harness', url: 'https://drive.google.com/file/d/17yi9lHZ6Orh1aCGXWyar5Zb-zqXw_SAK/view', note: '' },
+      { id: 'hw_pcb_dim', lane: 'mech', donor: 'EHW', receivers: ['MECH'], label: 'PCB Dimensions & 3D STEP - HW TEAM', sheetRef: 'Sheet2 · Col J,K', mandatoryFor: ['MECH'], state: 'missing', value: '', url: '', note: '' },
+    ],
+    gpioRows: [],
+    pos: []
+  },
+  {
+    key: 'SLCT_V2.0',
+    name: 'SLCT_V2.0 (8-58V)',
+    client: 'B2B (Windson Motors) + B2C',
+    brief: 'Six Sense Low Cost Tracker — Single CAN + GPS (EMC compliant revision).',
+    hwRev: 'V2.0 (successor to SLCT_V1.1)',
+    mcu: 'Quectel LTE Cat-1 Module',
+    errata: ['EMC compliant redesign from V1.1'],
+    fwSignoff: { hwSignedBy: '', fwSignedBy: '', status: 'Draft', date: '' },
+    slots: [
+      { id: 'hsi', lane: 'rnd', donor: 'EHW', receivers: ['FW'], label: 'HSI Document', sheetRef: 'Sheet1 · Col K + Sheet4 · Col N', mandatoryFor: ['FW'], state: 'confirmed', value: 'SLCT_V2.0_HSI_Document_08_10_2026.docx', url: 'https://docs.google.com/document/d/15Vg9i-4HTgc9RZPrr-mr_5JeE2IgUo75s06i1vG0TS4/edit', note: '' },
+      { id: 'altium', lane: 'rnd', donor: 'EHW', receivers: ['EMF'], label: 'Altium 365 Link', sheetRef: 'Sheet1 · Col I', mandatoryFor: [], state: 'confirmed', value: 'SLCT_V2.0 Altium', url: 'https://365.altium.com/files/6D216EF4-60D8-4AD8-B602-7B41EAFCE7F2', note: '' },
+      { id: 'bom', lane: 'rnd', donor: 'EHW', receivers: ['PUR','EMF'], label: 'BOM', sheetRef: 'Sheet1 · Col P', mandatoryFor: ['PUR','EMF'], state: 'missing', value: '', url: '', note: 'Can clone from SLCT_V1.1!' },
+      { id: 'mech_step', lane: 'mech', donor: 'MECH', receivers: ['EHW'], label: 'IP67 Waterproof Enclosure STEP', sheetRef: 'Sheet2 · Col G,I', mandatoryFor: ['EHW'], state: 'confirmed', value: 'Ultra-compact Sealed Wire Harness & STEP', url: 'https://drive.google.com/file/d/18TGO-D7zMG4TOuoPQ28wJLRDUEVe9S7u/view', note: '' },
+      { id: 'hw_pcb_dim', lane: 'mech', donor: 'EHW', receivers: ['MECH'], label: 'PCB Dimensions & 3D STEP - HW TEAM', sheetRef: 'Sheet2 · Col J,K', mandatoryFor: ['MECH'], state: 'missing', value: '', url: '', note: '' },
+    ],
+    gpioRows: [],
+    pos: [{ id: 'PO-301', tab: 'Master_Orders', date: '12/11/2026', by: 'Narendra', item: 'SMCJ58a (TCU-04 SLCT)', qty: 10, vendor: 'Evelta', status: 'Received', link: 'https://evelta.com/smcj58a' }]
+  }
+];
+
+let state = {
+  view: 'overview',
+  selectedProject: 'TCU_03',
+  activeDept: 'EHW',
+  donorFilterOnlyGaps: false,
+  pendingPushCount: 0,
+  lastSyncAt: '2026-12-06 04:02 IST',
+  projects: JSON.parse(JSON.stringify(INITIAL_PROJECTS)),
+  clarifications: [
+    { id: 'CLR-1', projectKey: 'TCU_03', slotId: 'fw_power', fromDept: 'FW', toDept: 'EHW', text: 'Need EC200U PWRKEY & main 3.3V LDO sequencing timing before finalizing deep-sleep wake.', resolved: false, at: 'Today 03:45' },
+    { id: 'CLR-2', projectKey: 'TCU_03', slotId: 'hw_pcb_step', fromDept: 'MECH', toDept: 'EHW', text: 'Please confirm max component height near 16-pin connector so housing ribs clear.', resolved: false, at: 'Yesterday' }
+  ],
+  conflicts: [
+    {
+      id: 'CNF-1',
+      sheet: 'Sheet 2 · MECH-HW',
+      projectKey: 'TCU_03',
+      field: 'PCB Dimensions & Thickness (L × W × T, mm)',
+      portalValue: '112 × 88 × 1.6 mm (target)',
+      sheetValue: '114 × 88 × 1.6 mm (edited directly in Sheet by Kapil)',
+      resolved: false
+    }
+  ],
+  syncLogs: [
+    { at: '04:02 IST', type: 'Pull (4 Sheets)', detail: 'Pulled 16 RnD rows, 14 MECH-HW rows, 14 HW-FW rows, 9 PO rows; 1 conflict flagged on TCU_03.' }
+  ],
+  clarifyContext: null,
+  editSlotContext: null
+};
+
+// =========================================================================
+// HELPERS
+// =========================================================================
+function getProject(key = state.selectedProject) {
+  return state.projects.find(p => p.key === key) || state.projects[0];
+}
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+}
+function pillForState(st) {
+  if (st === 'confirmed') return '<span class="pill pill-ok">✔ Confirmed</span>';
+  if (st === 'tbd') return '<span class="pill pill-tbd">⏳ TBD</span>';
+  if (st === 'na') return '<span class="pill pill-na">— N/A</span>';
+  return '<span class="pill pill-miss">⚠ Missing</span>';
+}
+function computeReadiness(slots, filterFn) {
+  const relevant = slots.filter(filterFn);
+  if (!relevant.length) return { done: 0, total: 0, pct: 100 };
+  const done = relevant.filter(s => s.state === 'confirmed' || s.state === 'na').length;
+  return { done, total: relevant.length, pct: Math.round((done / relevant.length) * 100) };
+}
+function updateBadges() {
+  const proj = getProject();
+  const donorGaps = proj.slots.filter(s => s.donor === state.activeDept && (s.state === 'missing' || s.state === 'tbd')).length
+    + state.clarifications.filter(c => c.projectKey === proj.key && c.toDept === state.activeDept && !c.resolved).length;
+  const recvPending = proj.slots.filter(s => s.receivers.includes(state.activeDept) && (s.state === 'missing' || s.state === 'tbd')).length;
+  const openConflicts = state.conflicts.filter(c => !c.resolved).length;
+
+  document.getElementById('badge-donor-gaps').textContent = donorGaps;
+  document.getElementById('badge-recv-pending').textContent = recvPending;
+  document.getElementById('badge-conflicts').textContent = openConflicts;
+  document.getElementById('badge-products').textContent = state.projects.length;
+
+  const pill = document.getElementById('syncTopPill');
+  if (state.pendingPushCount > 0) {
+    pill.textContent = `Pending Push → Sheets: ${state.pendingPushCount} edit(s)`;
+    pill.className = 'pill pill-tbd';
+  } else {
+    pill.textContent = `Synced (${state.lastSyncAt}) · 4 Sheets Connected`;
+    pill.className = 'pill pill-sync';
+  }
+}
+
+function initProjectSelect() {
+  const sel = document.getElementById('projectSelect');
+  sel.innerHTML = state.projects.map(p => `<option value="${p.key}" ${p.key === state.selectedProject ? 'selected' : ''}>${p.name} — ${p.client}</option>`).join('');
+}
+
+function switchView(view) {
+  state.view = view;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  render();
+}
+function onProjectChange(key) { state.selectedProject = key; render(); }
+function onDeptChange(dept) { state.activeDept = dept; render(); }
+
+// =========================================================================
+// RENDERERS
+// =========================================================================
+function render() {
+  updateBadges();
+  const root = document.getElementById('appContent');
+  if (state.view === 'overview') root.innerHTML = renderOverview();
+  else if (state.view === 'donor') root.innerHTML = renderDonorView();
+  else if (state.view === 'shortcuts') root.innerHTML = renderShortcutsView();
+  else if (state.view === 'receiver') root.innerHTML = renderReceiverView();
+  else if (state.view === 'sheets') root.innerHTML = renderSheetsView();
+  else if (state.view === 'client') root.innerHTML = renderClientView();
+}
+
+function renderOverview() {
+  const proj = getProject();
+  const salToEng = computeReadiness(proj.slots, s => s.donor === 'SAL');
+  const mechToHw = computeReadiness(proj.slots, s => s.donor === 'MECH');
+  const hwToMech = computeReadiness(proj.slots, s => s.donor === 'EHW' && s.receivers.includes('MECH'));
+  const hwToFw = computeReadiness(proj.slots, s => s.lane === 'fw' || (s.donor === 'EHW' && s.receivers.includes('FW')));
+  const poOpen = proj.pos.filter(p => p.status !== 'Received').length;
+
+  return `
+    <div class="alert alert-blue">
+      <div>
+        <strong>How This Solves Cross-Dept Handoffs:</strong>
+        Instead of making engineers hunt across <strong>4 wide Google Sheets</strong> (20–28 columns), each <strong>Info Donor</strong> edits a tiny vertical card of <em>only their fields</em>, while each <strong>Info Receiver</strong> sees an actionable, gate-checked <strong>Handoff Packet</strong>. Everything stays bidirectionally synced with the 4 Google Sheets.
+      </div>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button class="btn btn-primary btn-sm" onclick="switchView('donor')">Try Donor Mode →</button>
+        <button class="btn btn-sm" onclick="switchView('receiver')">Try Receiver Mode →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0; font-size:15px;">Cross-Department Handoff Pipeline — <span class="mono">${proj.name}</span></h2>
+          <div class="muted">${proj.brief} · <strong>${proj.hwRev}</strong> · <strong>${proj.mcu}</strong></div>
+        </div>
+        <span class="pill pill-info">${proj.fwSignoff.status}</span>
+      </div>
+
+      <div class="pipeline-strip">
+        <div class="pipe-node" onclick="jumpRole('donor','SAL')">
+          <div style="display:flex; justify-content:space-between;"><strong>1. SAL → ENG</strong><span class="pill ${salToEng.pct===100?'pill-ok':'pill-tbd'}">${salToEng.done}/${salToEng.total}</span></div>
+          <div class="muted" style="font-size:11px; margin-top:3px;">Specs PPTX, RFQ/PRS, Client Scope</div>
+          <div class="progress-bar"><div class="progress-fill ${salToEng.pct===100?'good':'warn'}" style="width:${salToEng.pct}%"></div></div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node" onclick="jumpRole('donor','MECH')">
+          <div style="display:flex; justify-content:space-between;"><strong>2. MECH ↔ EHW</strong><span class="pill ${mechToHw.pct===100&&hwToMech.pct===100?'pill-ok':'pill-tbd'}">${mechToHw.done+hwToMech.done}/${mechToHw.total+hwToMech.total}</span></div>
+          <div class="muted" style="font-size:11px; margin-top:3px;">Enclosure/Harness ↔ PCB Dim/3D STEP</div>
+          <div class="progress-bar"><div class="progress-fill ${(mechToHw.pct+hwToMech.pct)/2===100?'good':'warn'}" style="width:${Math.round((mechToHw.pct+hwToMech.pct)/2)}%"></div></div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node" onclick="jumpRole('receiver','FW')">
+          <div style="display:flex; justify-content:space-between;"><strong>3. EHW → FW</strong><span class="pill ${hwToFw.pct===100?'pill-ok':'pill-miss'}">${hwToFw.done}/${hwToFw.total}</span></div>
+          <div class="muted" style="font-size:11px; margin-top:3px;">HSI, GPIO, Power, Bring-Up &amp; Signoff</div>
+          <div class="progress-bar"><div class="progress-fill ${hwToFw.pct===100?'good':''}" style="width:${hwToFw.pct}%"></div></div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node" onclick="jumpRole('receiver','PUR')">
+          <div style="display:flex; justify-content:space-between;"><strong>4. ENG → PUR</strong><span class="pill ${poOpen?'pill-tbd':'pill-ok'}">${proj.pos.length} PO(s)</span></div>
+          <div class="muted" style="font-size:11px; margin-top:3px;">BOM + Dec26 / Master_Orders</div>
+          <div class="progress-bar"><div class="progress-fill ${poOpen?'warn':'good'}" style="width:${proj.pos.length?(poOpen?55:100):100}%"></div></div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-node" onclick="jumpRole('receiver','EMF')">
+          <div style="display:flex; justify-content:space-between;"><strong>5. → QA / EMF</strong><span class="pill pill-info">Release</span></div>
+          <div class="muted" style="font-size:11px; margin-top:3px;">Gerber, Panel, DVP, Bring-Up SOP</div>
+          <div class="progress-bar"><div class="progress-fill good" style="width:82%"></div></div>
+        </div>
+      </div>
+      <div class="muted" style="font-size:11px; margin-top:8px;">💡 Click any stage card above to jump straight into that department's Donor or Receiver view.</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 10px; font-size:14px;">All Synced Products — Cross-Department Health Matrix</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product / Project</th>
+              <th>Client</th>
+              <th>SAL → ENG</th>
+              <th>MECH → HW</th>
+              <th>HW → MECH</th>
+              <th>HW → FW</th>
+              <th>PO Queue</th>
+              <th>Known Issues / Errata</th>
+              <th>Quick Open</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${state.projects.map(p => {
+              const r1 = computeReadiness(p.slots, s => s.donor === 'SAL');
+              const r2 = computeReadiness(p.slots, s => s.donor === 'MECH');
+              const r3 = computeReadiness(p.slots, s => s.donor === 'EHW' && s.receivers.includes('MECH'));
+              const r4 = computeReadiness(p.slots, s => s.lane === 'fw' || (s.donor === 'EHW' && s.receivers.includes('FW')));
+              const openPo = p.pos.filter(x => x.status !== 'Received').length;
+              return `
+                <tr>
+                  <td><strong>${p.name}</strong><br/><span class="muted">${p.hwRev}</span></td>
+                  <td>${p.client}</td>
+                  <td><span class="pill ${r1.pct===100?'pill-ok':'pill-miss'}">${r1.done}/${r1.total}</span></td>
+                  <td><span class="pill ${r2.pct===100?'pill-ok':'pill-tbd'}">${r2.done}/${r2.total}</span></td>
+                  <td><span class="pill ${r3.pct===100?'pill-ok':'pill-miss'}">${r3.done}/${r3.total}</span></td>
+                  <td><span class="pill ${r4.pct===100?'pill-ok':'pill-tbd'}">${r4.done}/${r4.total}</span></td>
+                  <td>${p.pos.length ? `<span class="pill ${openPo?'pill-tbd':'pill-ok'}">${openPo} open / ${p.pos.length}</span>` : '<span class="muted">0</span>'}</td>
+                  <td>${p.errata.length ? `<span class="pill pill-tbd">⚠ ${p.errata.length} note</span>` : '<span class="muted">None</span>'}</td>
+                  <td>
+                    <button class="btn btn-sm" onclick="openProjectView('${p.key}','donor')">Donor</button>
+                    <button class="btn btn-sm" onclick="openProjectView('${p.key}','receiver')">Receiver</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function jumpRole(view, dept) {
+  state.activeDept = dept;
+  document.getElementById('deptSelect').value = dept;
+  switchView(view);
+}
+function openProjectView(key, view) {
+  state.selectedProject = key;
+  initProjectSelect();
+  switchView(view);
+}
+
+// =========================================================================
+// DONOR VIEW — HOW INFO DONOR MANAGES INFO EASILY
+// =========================================================================
+function renderDonorView() {
+  const proj = getProject();
+  const dept = state.activeDept;
+  const mySlots = proj.slots.filter(s => s.donor === dept);
+  const visibleSlots = state.donorFilterOnlyGaps ? mySlots.filter(s => s.state !== 'confirmed' && s.state !== 'na') : mySlots;
+  const readiness = computeReadiness(proj.slots, s => s.donor === dept);
+  const myClarifications = state.clarifications.filter(c => c.projectKey === proj.key && c.toDept === dept && !c.resolved);
+
+  // Group by primary receiver
+  const groups = {};
+  visibleSlots.forEach(s => {
+    const target = s.receivers.join(', ');
+    if (!groups[target]) groups[target] = [];
+    groups[target].push(s);
+  });
+
+  return `
+    <div class="alert alert-success">
+      <div>
+        <strong>Donor Mode (${dept}) — Focused Vertical Entry:</strong>
+        You only see the <strong>${mySlots.length} handoff slots owned by ${dept}</strong> for <strong>${proj.name}</strong> (instead of 60+ columns across 4 sheets). Mark any slot <strong>Confirmed</strong>, <strong>TBD</strong>, or <strong>N/A</strong> in 1 click.
+      </div>
+      <div style="display:flex; gap:6px; flex-shrink:0;">
+        <button class="btn btn-sm" onclick="simulateAutoCapture()">✨ Simulate Smart Upload Auto-Fill</button>
+        <button class="btn btn-sm" onclick="switchView('shortcuts')">⚡ Zero-Typing Shortcuts</button>
+      </div>
+    </div>
+
+    ${myClarifications.length ? `
+      <div class="card" style="border-color: var(--amber-border); background: var(--amber-soft); margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="color:var(--amber);">🔔 Receiver Clarifications Waiting on ${dept} (${myClarifications.length})</strong>
+        </div>
+        ${myClarifications.map(c => {
+          const slot = proj.slots.find(x => x.id === c.slotId);
+          return `
+            <div style="background:#fff; border:1px solid var(--amber-border); border-radius:8px; padding:9px 11px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div>
+                <span class="pill pill-info">${c.fromDept} → ${c.toDept}</span>
+                <strong style="margin-left:6px;">${slot ? slot.label : c.slotId}</strong>
+                <div style="margin-top:3px;">"${c.text}" <span class="muted">(${c.at})</span></div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                ${slot ? `<button class="btn btn-sm btn-primary" onclick="openEditSlot('${slot.id}')">Update Slot</button>` : ''}
+                <button class="btn btn-sm btn-success" onclick="resolveClarification('${c.id}')">Mark Answered</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    ` : ''}
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0; font-size:15px;">Outgoing Handoffs from ${dept} · ${proj.name}</h2>
+          <div class="muted">Completion: <strong>${readiness.done}/${readiness.total} (${readiness.pct}%)</strong> · Auto-syncs to mapped Google Sheet cells</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:600;">
+            <input type="checkbox" ${state.donorFilterOnlyGaps ? 'checked' : ''} onchange="state.donorFilterOnlyGaps=this.checked; render();" />
+            Show Only Missing / TBD
+          </label>
+          <button class="btn btn-sm" onclick="switchView('receiver')">Preview What Receiver Sees →</button>
+        </div>
+      </div>
+
+      ${mySlots.length === 0 ? `
+        <div class="alert alert-blue">
+          <div><strong>${dept}</strong> has no outgoing donor slots in this project view (or switch <strong>Viewing As Dept</strong> in top bar to <strong>EHW</strong>, <strong>MECH</strong>, <strong>SAL</strong>, or <strong>QA</strong>).</div>
+        </div>
+      ` : Object.keys(groups).length === 0 ? `
+        <div class="alert alert-success"><div>All ${dept} outgoing handoff items for ${proj.name} are Confirmed or N/A! 🎉</div></div>
+      ` : Object.entries(groups).map(([receivers, list]) => `
+        <div style="margin-bottom:14px;">
+          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#475569; margin-bottom:6px;">
+            Target Info Receiver(s): <span class="pill pill-info">${receivers}</span>
+          </div>
+          ${list.map(s => `
+            <div class="slot-row state-${s.state}">
+              <div style="flex:1; min-width:260px;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <strong>${s.label}</strong>
+                  ${pillForState(s.state)}
+                  <span class="mono muted">${s.sheetRef}</span>
+                  ${s.mandatoryFor.length ? `<span class="pill pill-miss">Mandatory Gate: ${s.mandatoryFor.join(', ')}</span>` : ''}
+                </div>
+                <div style="margin-top:5px;">
+                  ${s.url ? `<a class="link-chip" href="${s.url}" target="_blank" rel="noreferrer">🔗 ${s.value || 'Open Link'}</a>`
+                    : (s.value ? `<span style="font-weight:500;">${s.value}</span>` : `<span class="muted">No value or link attached yet</span>`)}
+                  ${s.note ? `<span class="muted" style="margin-left:8px;">· Note: ${s.note}</span>` : ''}
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div class="state-toggle" title="1-click status toggle">
+                  <button class="${s.state==='confirmed'?'active-confirmed':''}" onclick="setSlotState('${s.id}','confirmed')">Confirmed</button>
+                  <button class="${s.state==='tbd'?'active-tbd':''}" onclick="setSlotState('${s.id}','tbd')">TBD</button>
+                  <button class="${s.state==='na'?'active-na':''}" onclick="setSlotState('${s.id}','na')">N/A</button>
+                </div>
+                <button class="btn btn-sm" onclick="openEditSlot('${s.id}')">✏️ Edit / Attach Link</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// =========================================================================
+// ZERO-TYPING SHORTCUTS FOR DONORS
+// =========================================================================
+function renderShortcutsView() {
+  const proj = getProject();
+  return `
+    <div class="alert alert-blue">
+      <div><strong>3 "Zero-Typing" Shortcuts for Info Donors:</strong> Eliminate manual 48-pin tables, variant re-entry, and monthly PO tab hunting.</div>
+    </div>
+
+    <div class="grid-3">
+      <!-- Shortcut 1: Pinmap Import -->
+      <div class="card">
+        <span class="pill pill-info">Shortcut 1 · Sheet 4 (HW → FW)</span>
+        <h3 style="margin:8px 0 6px;">Import Pinmap / CubeMX / Altium CSV</h3>
+        <p class="muted">Today, Sheet 4's <em>GPIO Pin Mapping</em>, <em>Interfaces</em>, and <em>Power</em> tabs are empty because manual entry is too slow. Drop an exported CSV to populate all rows in 1 click.</p>
+        <div class="mono" style="background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px; padding:8px; margin-bottom:10px;">
+          Sample: ${proj.key}_Pinmap_Rev3.csv<br/>
+          • PA11/PA12 → CAN1_RX/TX (500 kbps)<br/>
+          • PB6/PB7 → UART1 EC200U AT (115200)<br/>
+          • PC13 → IGNITION_SENSE_ADC (8-58V)
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="importDemoPinmap()">📥 Parse &amp; Populate ${proj.key} GPIO Table</button>
+      </div>
+
+      <!-- Shortcut 2: Clone from Previous Rev -->
+      <div class="card">
+        <span class="pill pill-ok">Shortcut 2 · Sheet 1 &amp; 4</span>
+        <h3 style="margin:8px 0 6px;">Clone Handoff Baseline from Previous Rev</h3>
+        <p class="muted">Creating <strong>SLCT_V2.0 / V3.0</strong> or <strong>BCU_E_V2.1.1</strong>? Clone shared MCU, rails, enclosure IP, and BOM baseline from an existing product and edit only the delta.</p>
+        <div style="margin-bottom:10px;">
+          <label style="font-weight:600; display:block; margin-bottom:4px;">Copy missing confirmed fields into ${proj.name} from:</label>
+          <select id="cloneSourceSelect" class="select" style="width:100%;">
+            ${state.projects.filter(p => p.key !== proj.key).map(p => `<option value="${p.key}">${p.name}</option>`).join('')}
+          </select>
+        </div>
+        <button class="btn btn-success" style="width:100%; justify-content:center;" onclick="cloneBaselineIntoProject()">🧬 Clone Missing Baseline Fields</button>
+      </div>
+
+      <!-- Shortcut 3: Paste Link PO -->
+      <div class="card">
+        <span class="pill pill-tbd">Shortcut 3 · Sheet 3 (PUR)</span>
+        <h3 style="margin:8px 0 6px;">15-Second Part / PO Request</h3>
+        <p class="muted">Paste any DigiKey / Evelta / Amazon / Mouser URL. SSM-new detects Vendor &amp; Part and pushes directly to <strong>Dec26</strong> + <strong>Master_Orders</strong>.</p>
+        <input id="poUrlInput" class="input" style="width:100%; margin-bottom:6px;" placeholder="Paste product link (e.g. https://www.digikey.in/...)" value="https://www.digikey.in/en/products/detail/texas-instruments/TCAN1042HGVDQ1/6139224" />
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <input id="poPartInput" class="input" style="flex:1;" value="TI TCAN1042HGVDQ1 CAN FD Transceiver" />
+          <input id="poQtyInput" class="input" style="width:64px;" type="number" value="15" />
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="quickSubmitPo()">🛒 Auto-Detect &amp; Route to PUR (Dec26)</button>
+      </div>
+    </div>
+
+    ${proj.gpioRows.length ? `
+      <div class="card" style="margin-top:14px;">
+        <h3 style="margin:0 0 8px;">Parsed GPIO / Interface Rows for ${proj.name} (${proj.gpioRows.length} rows ready for FW &amp; Sheet 4)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>MCU Pin</th><th>Signal Name</th><th>Direction</th><th>Peripheral</th><th>Level</th><th>Connected Device</th><th>Status</th></tr></thead>
+            <tbody>
+              ${proj.gpioRows.map(g => `<tr><td class="mono">${g.pin}</td><td><strong>${g.signal}</strong></td><td>${g.dir}</td><td>${g.af}</td><td>${g.level}</td><td>${g.device}</td><td><span class="pill pill-ok">${g.status}</span></td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : ''}
+  `;
+}
+
+// =========================================================================
+// RECEIVER VIEW — WHAT THE INFO RECEIVER SEES
+// =========================================================================
+function renderReceiverView() {
+  const proj = getProject();
+  const dept = state.activeDept;
+  const incoming = proj.slots.filter(s => s.receivers.includes(dept));
+  const mandatory = incoming.filter(s => s.mandatoryFor.includes(dept));
+  const mandDone = mandatory.filter(s => s.state === 'confirmed' || s.state === 'na').length;
+  const allReadiness = computeReadiness(proj.slots, s => s.receivers.includes(dept));
+  const readyToStart = mandatory.length === 0 || mandDone === mandatory.length;
+
+  return `
+    <div class="card" style="margin-bottom:14px; border-color:${readyToStart ? 'var(--success-border)' : 'var(--amber-border)'};">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span class="pill ${readyToStart ? 'pill-ok' : 'pill-tbd'}">
+            ${readyToStart ? `✔ Gate Ready for ${dept}` : `⏳ ${mandatory.length - mandDone} Mandatory Gate Item(s) Pending`}
+          </span>
+          <h2 style="margin:6px 0 2px; font-size:16px;">Incoming Handoff Packet for ${dept} · ${proj.name}</h2>
+          <div class="muted">Mandatory Gates Met: <strong>${mandDone}/${mandatory.length}</strong> · Total Incoming Items: <strong>${allReadiness.done}/${allReadiness.total} (${allReadiness.pct}%)</strong></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          ${dept === 'FW' ? `
+            <button class="btn btn-success" onclick="signoffFw()">✍ Acknowledge &amp; FW Signoff (${proj.fwSignoff.fwSignedBy ? 'Signed' : 'Pending'})</button>
+          ` : `
+            <button class="btn btn-success" onclick="showToast('${dept} acknowledged current handoff packet for ${proj.name}!')">✔ Acknowledge Packet</button>
+          `}
+        </div>
+      </div>
+    </div>
+
+    ${proj.errata.length ? `
+      <div class="alert alert-amber">
+        <div>
+          <strong>⚠ Pinned Known Issues / Production Constraints (Never Buried in Column Y/T):</strong>
+          <ul style="margin:4px 0 0; padding-left:18px;">
+            ${proj.errata.map(e => `<li>${e}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="card">
+      <h3 style="margin:0 0 10px; font-size:14px;">What ${dept} Needs from Upstream Departments</h3>
+      ${incoming.length === 0 ? `
+        <div class="alert alert-blue"><div>No incoming document slots filtered to <strong>${dept}</strong> on this project. Try switching <strong>Viewing As Dept</strong> to <strong>FW</strong>, <strong>MECH</strong>, <strong>EHW</strong>, <strong>PUR</strong>, or <strong>EMF</strong>!</div></div>
+      ` : incoming.map(s => `
+        <div class="slot-row state-${s.state}">
+          <div style="flex:1; min-width:260px;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span class="pill pill-info">From: ${s.donor}</span>
+              <strong>${s.label}</strong>
+              ${pillForState(s.state)}
+              ${s.mandatoryFor.includes(dept) ? '<span class="pill pill-miss">Required Before Start</span>' : ''}
+            </div>
+            <div style="margin-top:5px;">
+              ${s.url ? `<a class="link-chip" href="${s.url}" target="_blank" rel="noreferrer">📄 ${s.value || 'Open Document'}</a>`
+                : (s.value ? `<span>${s.value}</span>` : `<span class="muted">Not provided yet by ${s.donor}</span>`)}
+              ${s.note ? `<span class="muted" style="margin-left:8px;">· ${s.note}</span>` : ''}
+            </div>
+          </div>
+          <div>
+            <button class="btn btn-amber btn-sm" onclick="openClarify('${s.id}')">💬 Flag Gap / Ask ${s.donor}</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    ${dept === 'FW' && proj.gpioRows.length ? `
+      <div class="card">
+        <h3 style="margin:0 0 8px; font-size:14px;">GPIO Pin Mapping Ready for Firmware (${proj.gpioRows.length} signals)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Pin</th><th>Signal</th><th>Dir</th><th>Peripheral</th><th>Level</th><th>Device</th></tr></thead>
+            <tbody>${proj.gpioRows.map(g => `<tr><td class="mono">${g.pin}</td><td><strong>${g.signal}</strong></td><td>${g.dir}</td><td>${g.af}</td><td>${g.level}</td><td>${g.device}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>
+      </div>
+    ` : ''}
+
+    ${(dept === 'PUR' || proj.pos.length) ? `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="margin:0; font-size:14px;">Linked Purchase Ordering Requests (${proj.pos.length} · Sheet 3)</h3>
+          <button class="btn btn-sm" onclick="switchView('shortcuts')">+ Quick Request Part</button>
+        </div>
+        ${proj.pos.length ? `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tab</th><th>Date</th><th>Requested By</th><th>Part / Item</th><th>Qty</th><th>Vendor</th><th>Status</th><th>Link</th></tr></thead>
+              <tbody>
+                ${proj.pos.map(po => `
+                  <tr>
+                    <td class="mono">${po.tab}</td>
+                    <td>${po.date}</td>
+                    <td>${po.by}</td>
+                    <td><strong>${po.item}</strong></td>
+                    <td>${po.qty}</td>
+                    <td>${po.vendor}</td>
+                    <td>
+                      <select class="select" style="padding:2px 6px; font-size:11px;" onchange="updatePoStatus('${po.id}', this.value)">
+                        ${['Pending Approval','To Order','Ordered','Partially Received','Received'].map(st => `<option ${po.status===st?'selected':''}>${st}</option>`).join('')}
+                      </select>
+                    </td>
+                    <td><a class="link-chip" href="${po.link}" target="_blank" rel="noreferrer">Open</a></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : '<div class="muted">No open purchase requests on this project.</div>'}
+      </div>
+    ` : ''}
+  `;
+}
+
+// =========================================================================
+// 4-SHEET MIRROR & CONFLICT RESOLVER
+// =========================================================================
+function renderSheetsView() {
+  const openConflicts = state.conflicts.filter(c => !c.resolved);
+  const proj = getProject();
+  return `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0; font-size:15px;">Bidirectional Sync Engine — 4 Google Sheets Mirror</h2>
+          <div class="muted">Hyperlinks preserved via <span class="mono">includeGridData</span> · 3-way hash conflict protection</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm" onclick="simulateExternalSheetEdit()">⚡ Simulate Direct Google Sheet Edit</button>
+          <button class="btn btn-primary btn-sm" onclick="runSyncNow()">🔄 Sync Now (Pull &amp; Push)</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        ${SHEET_SOURCES.map(sh => `
+          <div style="border:1px solid var(--border); border-radius:8px; padding:10px 12px; background:var(--surface-2);">
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <strong>${sh.name}</strong>
+              <span class="pill pill-ok">Connected</span>
+            </div>
+            <div class="muted" style="font-size:11px; margin-top:4px;">Tabs: ${sh.tabs}</div>
+            <div class="mono muted" style="margin-top:4px;">ID: ${sh.id} · Last sync: ${sh.lastSync}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      ${openConflicts.length ? `
+        <div class="alert alert-danger" style="flex-direction:column;">
+          <div><strong>⚠ ${openConflicts.length} Sync Conflict(s) Detected</strong> — Modified in both SSM-new and Google Sheets since last sync.</div>
+          ${openConflicts.map(c => `
+            <div style="background:#fff; border:1px solid var(--danger-border); border-radius:8px; padding:10px 12px; width:100%; margin-top:6px;">
+              <div><span class="pill pill-sync">${c.sheet}</span> <strong style="margin-left:6px;">${c.projectKey} · ${c.field}</strong></div>
+              <div class="grid-2" style="margin-top:8px;">
+                <div style="background:#f8fafc; padding:8px; border-radius:6px; border:1px solid var(--border);">
+                  <div class="muted" style="font-size:10.5px; font-weight:700;">SSM-NEW PORTAL VALUE</div>
+                  <div style="margin-top:3px; font-weight:600;">${c.portalValue}</div>
+                  <button class="btn btn-primary btn-sm" style="margin-top:6px;" onclick="resolveConflict('${c.id}','portal')">Keep Portal &amp; Push to Sheet</button>
+                </div>
+                <div style="background:#fffbeb; padding:8px; border-radius:6px; border:1px solid var(--amber-border);">
+                  <div class="muted" style="font-size:10.5px; font-weight:700;">GOOGLE SHEET VALUE</div>
+                  <div style="margin-top:3px; font-weight:600;">${c.sheetValue}</div>
+                  <button class="btn btn-sm" style="margin-top:6px;" onclick="resolveConflict('${c.id}','sheet')">Accept Sheet Value</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : `<div class="alert alert-success"><div>✔ Zero sync conflicts across all 4 Google Sheets.</div></div>`}
+
+      <h3 style="margin:12px 0 8px; font-size:14px;">Live Mapped Cells for ${proj.name}</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Google Sheet Ref</th><th>Donor → Receiver</th><th>Field</th><th>Status</th><th>Value / Preserved Hyperlink</th></tr></thead>
+          <tbody>
+            ${proj.slots.map(s => `
+              <tr>
+                <td class="mono">${s.sheetRef}</td>
+                <td><span class="pill pill-info">${s.donor} → ${s.receivers.join(', ')}</span></td>
+                <td><strong>${s.label}</strong></td>
+                <td>${pillForState(s.state)}</td>
+                <td>${s.url ? `<a class="link-chip" href="${s.url}" target="_blank" rel="noreferrer">${s.value || s.url}</a>` : (s.value || '<span class="muted">—</span>')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:14px 0 6px; font-size:13px;">Recent Sync Audit Log</h3>
+      <ul style="margin:0; padding-left:18px;" class="muted">
+        ${state.syncLogs.slice(0,5).map(l => `<li><strong>${l.at}</strong> · ${l.type}: ${l.detail}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+}
+
+// =========================================================================
+// CLIENT REDACTION PREVIEW
+// =========================================================================
+function renderClientView() {
+  const proj = getProject();
+  const safeSlots = proj.slots.filter(s => !['altium'].includes(s.id) && s.lane !== 'fw');
+  return `
+    <div class="alert alert-blue">
+      <div><strong>🔒 Client-Safe Redaction Preview (Ext CLIENT):</strong> External OEMs (e.g. ITL Sonalika, VECV) are blocked at the Supabase RLS/RPC boundary from internal Altium links, HW/FW errata, production challenges, and internal vendor PO costs.</div>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 6px; font-size:15px;">Client Delivery Readiness — ${proj.name} (${proj.client})</h2>
+      <div class="grid-2" style="margin-top:10px;">
+        <div style="border:1px solid var(--success-border); background:var(--success-soft); padding:12px; border-radius:8px;">
+          <strong style="color:var(--success);">✔ Visible to Client</strong>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            ${safeSlots.slice(0,5).map(s => `<li>${s.label}: <strong>${s.state.toUpperCase()}</strong></li>`).join('')}
+            <li>DVP / Certification Milestone Readiness</li>
+          </ul>
+        </div>
+        <div style="border:1px solid var(--danger-border); background:var(--danger-soft); padding:12px; border-radius:8px;">
+          <strong style="color:var(--danger);">🚫 Automatically Redacted by RLS/RPC</strong>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li>Altium 365 CAD Links &amp; Raw Firmware Repos</li>
+            <li>Internal Known Issues / Errata (${proj.errata.length} hidden)</li>
+            <li>Internal Purchase Orders &amp; Vendor Unit Costs (${proj.pos.length} hidden)</li>
+            <li>GPIO Pin Maps &amp; Production Challenges</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// =========================================================================
+// INTERACTIVE ACTIONS
+// =========================================================================
+function setSlotState(slotId, newState) {
+  const proj = getProject();
+  const slot = proj.slots.find(s => s.id === slotId);
+  if (!slot) return;
+  slot.state = newState;
+  state.pendingPushCount++;
+  showToast(`Updated "${slot.label}" → ${newState.toUpperCase()} (queued for Sheet push)`);
+  render();
+}
+
+function openEditSlot(slotId) {
+  const proj = getProject();
+  const slot = proj.slots.find(s => s.id === slotId);
+  if (!slot) return;
+  state.editSlotContext = slotId;
+  document.getElementById('editSlotTitle').textContent = `Edit ${slot.donor} Handoff Slot`;
+  document.getElementById('editSlotMeta').textContent = `${proj.name} · ${slot.label} (${slot.sheetRef})`;
+  document.getElementById('editSlotValue').value = slot.value || '';
+  document.getElementById('editSlotUrl').value = slot.url || '';
+  document.getElementById('editSlotNote').value = slot.note || '';
+  document.getElementById('editSlotModal').classList.add('open');
+}
+function saveSlotEdit() {
+  const proj = getProject();
+  const slot = proj.slots.find(s => s.id === state.editSlotContext);
+  if (!slot) return;
+  slot.value = document.getElementById('editSlotValue').value.trim();
+  slot.url = document.getElementById('editSlotUrl').value.trim();
+  slot.note = document.getElementById('editSlotNote').value.trim();
+  if (slot.value || slot.url) slot.state = 'confirmed';
+  state.pendingPushCount++;
+  closeModal('editSlotModal');
+  showToast(`Saved "${slot.label}" with hyperlink preserved. Queued for Google Sheets push.`);
+  render();
+}
+
+function openClarify(slotId) {
+  const proj = getProject();
+  const slot = proj.slots.find(s => s.id === slotId);
+  state.clarifyContext = { slotId, toDept: slot ? slot.donor : 'EHW' };
+  document.getElementById('clarifyTargetLabel').textContent = `Asking ${state.clarifyContext.toDept} about "${slot ? slot.label : slotId}" on ${proj.name}`;
+  document.getElementById('clarifyText').value = '';
+  document.getElementById('clarifyModal').classList.add('open');
+}
+function submitClarification() {
+  const text = document.getElementById('clarifyText').value.trim();
+  if (!text) return;
+  state.clarifications.unshift({
+    id: 'CLR-' + Math.floor(Math.random()*900 + 100),
+    projectKey: state.selectedProject,
+    slotId: state.clarifyContext.slotId,
+    fromDept: state.activeDept,
+    toDept: state.clarifyContext.toDept,
+    text,
+    resolved: false,
+    at: 'Just now'
+  });
+  closeModal('clarifyModal');
+  showToast(`Clarification pinned to ${state.clarifyContext.toDept}'s Outgoing Handoffs queue!`);
+  render();
+}
+function resolveClarification(id) {
+  const c = state.clarifications.find(x => x.id === id);
+  if (c) c.resolved = true;
+  state.pendingPushCount++;
+  showToast('Clarification marked answered — Receiver notified.');
+  render();
+}
+
+function simulateAutoCapture() {
+  const proj = getProject();
+  let updated = 0;
+  proj.slots.forEach(s => {
+    if (s.donor === state.activeDept && s.state === 'missing') {
+      s.state = 'confirmed';
+      s.value = s.value || `${proj.key}_${s.id.toUpperCase()}_AutoLinked_Rev01.pdf`;
+      s.url = s.url || 'https://drive.google.com/file/d/auto-linked-from-vault';
+      s.note = 'Auto-captured from Smart Upload';
+      updated++;
+    }
+  });
+  if (updated) {
+    state.pendingPushCount += updated;
+    showToast(`Auto-captured ${updated} missing ${state.activeDept} handoff slot(s) from Smart Upload!`);
+  } else {
+    showToast(`No missing slots left for ${state.activeDept} on ${proj.name}.`);
+  }
+  render();
+}
+
+function importDemoPinmap() {
+  const proj = getProject();
+  proj.gpioRows = [
+    { pin: 'PA11', signal: 'CAN1_RX', dir: 'AF', af: 'FDCAN1', level: '3.3V', device: 'TCAN1042 CAN1', status: 'Confirmed' },
+    { pin: 'PA12', signal: 'CAN1_TX', dir: 'AF', af: 'FDCAN1', level: '3.3V', device: 'TCAN1042 CAN1', status: 'Confirmed' },
+    { pin: 'PB6', signal: 'EC200U_UART_TX', dir: 'OUT', af: 'USART1', level: '1.8V (Level Shifter)', device: 'Quectel EC200U', status: 'Confirmed' },
+    { pin: 'PC13', signal: 'IGNITION_SENSE', dir: 'IN', af: 'ADC1_CH14', level: '8-58V Scaled', device: 'Vehicle IGN Divider', status: 'Confirmed' }
+  ];
+  const gpioSlot = proj.slots.find(s => s.id === 'fw_gpio');
+  if (gpioSlot) {
+    gpioSlot.state = 'confirmed';
+    gpioSlot.value = `${proj.gpioRows.length} pins imported from CSV`;
+  }
+  state.pendingPushCount++;
+  showToast(`Imported ${proj.gpioRows.length} pin rows into ${proj.name} → ready for FW & Sheet 4!`);
+  render();
+}
+
+function cloneBaselineIntoProject() {
+  const srcKey = document.getElementById('cloneSourceSelect').value;
+  const src = getProject(srcKey);
+  const dst = getProject();
+  let copied = 0;
+  dst.slots.forEach(ds => {
+    if (ds.state === 'missing') {
+      const match = src.slots.find(ss => ss.id === ds.id && ss.state === 'confirmed');
+      if (match) {
+        ds.state = 'confirmed';
+        ds.value = `[Cloned from ${src.key}] ${match.value}`;
+        ds.url = match.url;
+        copied++;
+      }
+    }
+  });
+  state.pendingPushCount += copied;
+  showToast(copied ? `Cloned ${copied} baseline item(s) from ${src.name} into ${dst.name}.` : 'No matching missing items to clone.');
+  render();
+}
+
+function quickSubmitPo() {
+  const url = document.getElementById('poUrlInput').value.trim();
+  const item = document.getElementById('poPartInput').value.trim();
+  const qty = Number(document.getElementById('poQtyInput').value) || 1;
+  if (!item) return;
+  let vendor = 'Other';
+  if (/digikey/i.test(url)) vendor = 'DigiKey';
+  else if (/evelta/i.test(url)) vendor = 'Evelta';
+  else if (/amazon/i.test(url)) vendor = 'Amazon';
+  else if (/flyrobo/i.test(url)) vendor = 'FlyRobo';
+  const proj = getProject();
+  proj.pos.unshift({
+    id: 'PO-' + Math.floor(Math.random()*900+100),
+    tab: 'Dec26',
+    date: '06/12/2026',
+    by: state.activeDept + ' Lead',
+    item,
+    qty,
+    vendor,
+    status: 'Pending Approval',
+    link: url || '#'
+  });
+  state.pendingPushCount++;
+  showToast(`Routed "${item}" (${vendor} × ${qty}) to PUR & Sheet 3 (Dec26)!`);
+  render();
+}
+
+function updatePoStatus(poId, newStatus) {
+  const proj = getProject();
+  const po = proj.pos.find(x => x.id === poId);
+  if (po) po.status = newStatus;
+  state.pendingPushCount++;
+  showToast(`Updated ${poId} status → ${newStatus} (queued for Sheet 3 Dec26)`);
+  render();
+}
+
+function signoffFw() {
+  const proj = getProject();
+  proj.fwSignoff.fwSignedBy = 'FW Lead';
+  proj.fwSignoff.status = 'Bring-Up Signed Off';
+  proj.fwSignoff.date = '2026-12-06';
+  state.pendingPushCount++;
+  showToast(`FW Owner Signoff stamped for ${proj.name} — queued to push to Sheet 4 (Instructions & Signoff)!`);
+  render();
+}
+
+function simulateExternalSheetEdit() {
+  state.conflicts.push({
+    id: 'CNF-' + Math.floor(Math.random()*900+100),
+    sheet: 'Sheet 1 · SSM Projects',
+    projectKey: state.selectedProject,
+    field: 'Next Change Plans',
+    portalValue: getProject().errata[0] || 'None',
+    sheetValue: '24V pulse5a TVS + diode pad verified on bench (edited in Google Sheet)',
+    resolved: false
+  });
+  showToast('Simulated a concurrent Google Sheet edit — Conflict flagged for review!');
+  render();
+}
+
+function resolveConflict(id, choice) {
+  const c = state.conflicts.find(x => x.id === id);
+  if (!c) return;
+  c.resolved = true;
+  if (choice === 'portal') {
+    state.pendingPushCount++;
+    showToast(`Kept Portal value for "${c.field}" — queued to push to ${c.sheet}.`);
+  } else {
+    showToast(`Accepted Google Sheet value for "${c.field}" into SSM-new.`);
+  }
+  render();
+}
+
+function runSyncNow() {
+  const pushed = state.pendingPushCount;
+  state.pendingPushCount = 0;
+  state.lastSyncAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' IST';
+  SHEET_SOURCES.forEach(s => s.lastSync = 'Just now');
+  state.syncLogs.unshift({
+    at: state.lastSyncAt,
+    type: pushed ? `Bidirectional (Pushed ${pushed} + Pulled 4 Sheets)` : 'Pull (4 Sheets)',
+    detail: pushed ? `Pushed ${pushed} SSM-new update(s) back to Google Sheets with hyperlinks preserved.` : 'All 4 workbooks verified in sync.'
+  });
+  showToast(pushed ? `Synced! Pushed ${pushed} update(s) & pulled latest from all 4 Google Sheets.` : 'All 4 Google Sheets pulled & verified in sync!');
+  render();
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// Boot
+initProjectSelect();
+render();
+</script>
+</body>
+</html>
