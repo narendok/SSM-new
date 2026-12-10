@@ -8318,6 +8318,11 @@
         topBadge.textContent = `Locked & Client Signed-Off (${cName})`;
         topBadge.className = "px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
       }
+      const kpaBadge = document.getElementById('hw-kpa-gate-badge');
+      if (kpaBadge) {
+        kpaBadge.textContent = `✅ Unlocked • Signed by ${cName}`;
+        kpaBadge.className = "px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+      }
     }
 
     function exportProjectAnalysisSummary() {
@@ -8335,6 +8340,307 @@
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `SSM_Project_Analysis_Board_${fieldAuditState.visitId}.json`;
+      a.click();
+    }
+
+    // ================= UNIVERSAL HARDWARE DELIVERABLES GENERATOR (TCU03_HND_RA_20261123) =================
+    const hwDeliverablesState = {
+      activeTab: 'hsi',
+      activeWorkbookSubTab: 'procedure',
+      kpa: {
+        mcu: 'STM32G0B1CBT6 (ARM Cortex-M0+)',
+        modem: 'Quectel EC200U-CN + L89HA',
+        pmic: 'TI LM5164 (6-100V) + BQ24075',
+        transceiver: 'TCAN1042HGVDRQ1 + MAX13487E',
+        bomRev: 'BOM-TENTATIVE-R0.1'
+      },
+      generated: null
+    };
+
+    function syncHwKpaFromInputs() {
+      hwDeliverablesState.kpa.mcu = document.getElementById('hw-kpa-mcu')?.value?.trim() || hwDeliverablesState.kpa.mcu;
+      hwDeliverablesState.kpa.modem = document.getElementById('hw-kpa-modem')?.value?.trim() || hwDeliverablesState.kpa.modem;
+      hwDeliverablesState.kpa.pmic = document.getElementById('hw-kpa-pmic')?.value?.trim() || hwDeliverablesState.kpa.pmic;
+      hwDeliverablesState.kpa.transceiver = document.getElementById('hw-kpa-transceiver')?.value?.trim() || hwDeliverablesState.kpa.transceiver;
+      hwDeliverablesState.kpa.bomRev = document.getElementById('hw-kpa-bom-rev')?.value?.trim() || hwDeliverablesState.kpa.bomRev;
+    }
+
+    function synthesizeHwDeliverablesPack() {
+      syncHwKpaFromInputs();
+      const kpa = hwDeliverablesState.kpa;
+      const is24v = wizardState.voltageSystem === '24v' || fieldAuditState.nomV === '24';
+      const nomV = is24v ? '24.0 V DC' : '12.0 V DC';
+      const opRange = is24v ? '18.0 V – 36.0 V (Load Dump 65V)' : '9.0 V – 16.0 V (Crank 6.5V)';
+      const battSpec = wizardState.batteryType === 'lifepo4' ? 'LiFePO4 3.2V 1100mAh' : (wizardState.batteryType === 'none' ? 'None (External Only)' : 'Li-Poly 3.7V 450mAh');
+
+      // 1. HSI MCU Pinout Matrix
+      const hsiPinout = [
+        { pin: 'PA9 / PA10', net: 'UART1_MODEM_TX/RX', dir: 'Bidirectional (3.3V)', reset: 'High-Z', pull: 'Weak Pull-Up', active: '115200 / 921600 bps AT', periph: 'USART1 → ' + kpa.modem },
+        { pin: 'PB6 / PB7', net: 'CAN1_TX / CAN1_RX', dir: 'Out / In', reset: 'Recessive (High-Z)', pull: 'None (Ext 120Ω)', active: wizardState.hasCAN ? '250/500 kbps J1939/OBD' : 'DNP / Unused', periph: 'FDCAN1 → ' + kpa.transceiver },
+        { pin: 'PA2 / PA3', net: 'UART2_GNSS_TX/RX', dir: 'Out / In', reset: 'High-Z', pull: 'Pull-Up', active: 'NMEA 9600/115200 bps', periph: 'USART2 → GNSS (' + wizardState.gnssOption + ')' },
+        { pin: 'PA4–PA7', net: 'SPI1_FLASH_CS/CLK/MISO/MOSI', dir: 'Master', reset: 'CS High (Inactive)', pull: 'Ext 10kΩ PU on CS', active: '24 MHz Blackbox Log', periph: 'SPI1 → 64Mb NOR Flash' },
+        { pin: 'PA0', net: 'ADC1_VBAT_MAIN_SENSE', dir: 'Analog In', reset: 'Analog', pull: 'None (100k/10k Div)', active: 'Ratiometric 0–3.3V (Vref=3.3V)', periph: 'ADC1_IN0' },
+        { pin: 'PB0', net: 'DI_IGN_KL15_SENSE', dir: 'Digital In', reset: 'High-Z', pull: 'Ext 10kΩ PD', active: 'Active High (>5.5V KL15)', periph: 'GPIO_EXTI0' },
+        { pin: 'PB1', net: 'DI_SOS_PANIC_BTN', dir: 'Digital In', reset: 'High-Z', pull: 'Int Pull-Up (3.3V)', active: 'Active Low (GND Closure)', periph: 'GPIO_EXTI1' },
+        { pin: 'PC13', net: 'DO_IMMOBILIZER_CUT', dir: 'Digital Out', reset: 'LOW (Fail-Safe OFF)', pull: 'Ext 10kΩ PD', active: 'High = Relay Cut (DFMEA Guarded)', periph: 'GPIO_OUT' },
+        { pin: 'PA13 / PA14', net: 'SWDIO / SWCLK', dir: 'Debug', reset: 'SWD Alternate', pull: 'Int PU/PD', active: 'Production Lock via RDP Level-1', periph: 'SWD Header (J2)' }
+      ];
+
+      // 2. HSI Communication Matrix
+      const commMatrix = [
+        { bus: 'CAN Bus (FDCAN1)', phy: kpa.transceiver, rate: '250 kbps / 500 kbps', term: '120 Ω Split Termination', addr: 'SAE J1939 / ISO 15765' },
+        { bus: 'RS485 (USART3)', phy: wizardState.hasRS485 ? 'MAX13487E Auto-Dir' : 'Not Populated (DNP)', rate: '9600 / 19200 bps', term: '120 Ω + 680Ω Fail-Safe Bias', addr: 'Modbus RTU (0x01–0x04)' },
+        { bus: 'Cellular / GNSS', phy: kpa.modem, rate: '921600 bps (LTE) / 115200 (GNSS)', term: '50 Ω RF Coax / Trace', addr: 'AT Command / NMEA-0183' },
+        { bus: 'SPI Blackbox', phy: 'W25Q64JVSIQ (64Mb)', rate: '24 MHz Mode 0', term: '33 Ω Series Damping', addr: 'CS = PA4 (Active Low)' }
+      ];
+
+      // 3. Mode Current Budgets
+      const currentBudgets = [
+        { mode: 'Active TX (LTE + GNSS + CAN)', target: '180 mA avg / 1.8 A peak', wake: 'N/A (Running)', source: 'Master 700 + Modem Datasheet' },
+        { mode: 'Standby (Ignition OFF, GNSS Sleep)', target: '22 mA max', wake: 'KL15 / CAN Activity / Timer', source: '[CONFIRM BEFORE RELEASE - Missing Tolerance Source]' },
+        { mode: 'Deep Sleep (eDRX / PSM)', target: '< 2.5 mA @ ' + nomV, wake: 'Accel Motion / RTC / KL15 / SOS', source: 'Master Spec INT-0010' }
+      ];
+
+      // 4. 5-Tab Bring-Up Test Parameters
+      const testParams = [
+        { id: 'TP-01', stage: 'Unpowered', net: 'VBAT_IN to GND', stim: 'DMM Continuity / Resistance', nom: '> 50 kΩ', tol: 'Min 10 kΩ (No Short)', src: 'HW/SOP/001 Rev A', unit: 'kΩ', res: 'NT' },
+        { id: 'TP-02', stage: 'Unpowered', net: '3V3_SYS to GND', stim: 'DMM Resistance', nom: '> 5 kΩ', tol: 'Min 1 kΩ', src: 'HW/SOP/001 Rev A', unit: 'kΩ', res: 'NT' },
+        { id: 'TP-03', stage: 'Power-Up', net: 'VIN Supply Current', stim: nomV + ' @ 250 mA Limit', nom: '45 mA (Blank MCU)', tol: '20 mA – 120 mA', src: 'Ref Only - Not a Pass/Fail Limit', unit: 'mA', res: 'NT' },
+        { id: 'TP-04', stage: 'Rail Check', net: 'VCC_3V3_MCU', stim: nomV + ' Input', nom: '3.30 V', tol: '3.20 V – 3.40 V (±3%)', src: kpa.pmic + ' Rev 1.0', unit: 'V', res: 'NT' },
+        { id: 'TP-05', stage: 'Rail Check', net: 'VBAT_MODEM_3V8', stim: nomV + ' Input', nom: '3.85 V', tol: '3.75 V – 3.95 V', src: kpa.modem + ' HW Guide', unit: 'V', res: 'NT' },
+        { id: 'TP-06', stage: 'Crank Sim', net: '3V3_SYS Holdover', stim: 'Step Dip to ' + (fieldAuditState.isApplied ? fieldAuditState.crankDipV : 6.8) + 'V (500ms)', nom: '3.30 V (No Reset)', tol: 'Min 3.15 V', src: fieldAuditState.isApplied ? 'Field Audit ' + fieldAuditState.visitId : '[CONFIRM BEFORE RELEASE - Missing Tolerance Source]', unit: 'V', res: 'NT' },
+        { id: 'TP-07', stage: 'Functional', net: 'CANH / CANL Diff', stim: 'CANoe / PCAN 250 kbps Frame', nom: '2.0 V Diff Dominant', tol: '1.5 V – 3.0 V', src: 'ISO 11898-2', unit: 'V', res: 'NT' },
+        { id: 'TP-08', stage: 'Functional', net: 'DO_IMMOBILIZER_CUT', stim: 'Test Cmd AT+DO=1 / 0', nom: '0V / 12V Sink', tol: 'Leakage < 10 µA OFF', src: 'DFMEA Fail-Safe Rule', unit: 'V / µA', res: 'NT' }
+      ];
+
+      // 5. Tentative BOM from KPA + Wizard
+      const tentativeBom = [
+        { item: '1', cat: 'MCU / Controller', mpn: kpa.mcu, qty: 1, ref: 'U1', note: 'Core processor per KPA decision' },
+        { item: '2', cat: 'Cellular + GNSS', mpn: kpa.modem, qty: 1, ref: 'U2', note: wizardState.gnssOption === 'navic_l5' ? 'Includes NavIC L5 support' : 'GPS/GLONASS L1' },
+        { item: '3', cat: 'Power Buck / PMIC', mpn: kpa.pmic, qty: 1, ref: 'U3, U4', note: opRange + ' + TVS Surge Clamp' },
+        { item: '4', cat: 'Bus Transceivers', mpn: kpa.transceiver, qty: wizardState.hasCAN ? 1 : 0, ref: 'U5', note: wizardState.hasCAN ? 'CAN + optional RS485' : 'DNP if No Bus' },
+        { item: '5', cat: 'Backup Battery', mpn: battSpec, qty: wizardState.batteryType === 'none' ? 0 : 1, ref: 'BT1', note: 'Thermal JEITA Monitored' },
+        { item: '6', cat: 'Blackbox Memory', mpn: 'Winbond W25Q64JVSIQ (64Mb)', qty: 1, ref: 'U6', note: 'Offline 250k records buffer' },
+        { item: '7', cat: 'Primary Connector', mpn: wizardState.custConnectorPN || 'TE Superseal 14-Pin', qty: 1, ref: 'J1', note: `${wizardState.calculatedPins || 14} Pins • ${wizardState.ipRating.toUpperCase()}` },
+        { item: '8', cat: 'Enclosure Envelope', mpn: `Custom / Standard (${wizardState.dimL}×${wizardState.dimW}×${wizardState.dimH}mm)`, qty: 1, ref: 'MECH-1', note: wizardState.ipRating.toUpperCase() + ' Sealed Housing' }
+      ];
+
+      hwDeliverablesState.generated = { kpa, nomV, opRange, battSpec, hsiPinout, commMatrix, currentBudgets, testParams, tentativeBom };
+      return hwDeliverablesState.generated;
+    }
+
+    function openHwDeliverablesModal() {
+      if (!feasibilityState.clientSignedOff) {
+        alert('Please complete Client Requirement Sign-Off (Section 3) before generating the official HW Deliverables Suite.');
+        return;
+      }
+      synthesizeHwDeliverablesPack();
+      const sub = document.getElementById('hw-deliv-subtitle');
+      if (sub) {
+        sub.textContent = `Doc ID: TCU03_HND_RA_20261123 • SOP: HW/SOP/001/17.08.2026/REV(A) • BOM: ${hwDeliverablesState.kpa.bomRev}`;
+      }
+      const pill = document.getElementById('hw-deliv-signoff-pill');
+      if (pill) {
+        pill.textContent = `SIGNED: ${feasibilityState.clientSigner.toUpperCase()}`;
+      }
+      switchHwDelivTab('hsi');
+      document.getElementById('modal-hw-deliverables')?.classList.remove('hidden');
+    }
+
+    function closeHwDeliverablesModal() {
+      document.getElementById('modal-hw-deliverables')?.classList.add('hidden');
+    }
+
+    function switchHwDelivTab(tab) {
+      hwDeliverablesState.activeTab = tab;
+      ['hsi', 'workbook', 'wiring', 'unittest', 'bom'].forEach(t => {
+        const b = document.getElementById(`hw-tab-btn-${t}`);
+        if (!b) return;
+        b.className = (t === tab)
+          ? "px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold text-[10.5px] cursor-pointer"
+          : "px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)] font-bold text-[10.5px] cursor-pointer";
+      });
+      renderHwDelivTab();
+    }
+
+    function switchHw5TabSub(sub) {
+      hwDeliverablesState.activeWorkbookSubTab = sub;
+      renderHwDelivTab();
+    }
+
+    function renderHwDelivTab() {
+      const container = document.getElementById('hw-deliv-content');
+      const d = hwDeliverablesState.generated || synthesizeHwDeliverablesPack();
+      if (!container) return;
+
+      if (hwDeliverablesState.activeTab === 'hsi') {
+        container.innerHTML = `
+          <div class="p-3 rounded-xl border border-cyan-500/30 bg-[var(--card)] space-y-2">
+            <div class="font-bold text-xs text-cyan-400">Deliverable 1: Hardware–Software Interface (HSI) — MCU Pinout Matrix (${d.kpa.mcu})</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[10.5px]">
+                <thead><tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)] font-mono">
+                  <th class="p-1.5">Pin</th><th class="p-1.5">Net Name</th><th class="p-1.5">Direction</th><th class="p-1.5">Reset State</th><th class="p-1.5">Pull</th><th class="p-1.5">Active / Scaling</th><th class="p-1.5">Peripheral</th>
+                </tr></thead>
+                <tbody>${d.hsiPinout.map(r => `<tr class="border-b border-[var(--card-border)]/50 font-mono">
+                  <td class="p-1.5 font-bold text-cyan-400">${r.pin}</td><td class="p-1.5">${r.net}</td><td class="p-1.5">${r.dir}</td>
+                  <td class="p-1.5 text-amber-400">${r.reset}</td><td class="p-1.5">${r.pull}</td><td class="p-1.5">${r.active}</td><td class="p-1.5 text-[var(--muted-foreground)]">${r.periph}</td>
+                </tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-1.5">
+              <div class="font-bold text-[11px] text-indigo-400">Communication &amp; Termination Matrix</div>
+              ${d.commMatrix.map(c => `<div class="p-1.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[10px] font-mono">
+                <strong class="text-[var(--foreground)]">${c.bus}</strong> (${c.phy}) • ${c.rate} • <span class="text-emerald-400">${c.term}</span>
+              </div>`).join('')}
+            </div>
+            <div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-1.5">
+              <div class="font-bold text-[11px] text-amber-400">Mode Current Budgets &amp; DFMEA Fail-Safe Defaults</div>
+              ${d.currentBudgets.map(b => `<div class="p-1.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[10px] font-mono">
+                <strong>${b.mode}:</strong> <span class="text-cyan-400">${b.target}</span> | Wake: ${b.wake}<br><span class="text-[9px] text-amber-400">Source: ${b.source}</span>
+              </div>`).join('')}
+            </div>
+          </div>
+        `;
+      } else if (hwDeliverablesState.activeTab === 'workbook') {
+        const sub = hwDeliverablesState.activeWorkbookSubTab;
+        const subBtns = [
+          ['procedure', 'Tab 1: Procedure'],
+          ['eol', 'Tab 2: EOL Setup'],
+          ['params', 'Tab 3: Test Parameters'],
+          ['jig', 'Tab 4: Jig Connection Map'],
+          ['fw', 'Tab 5: FW & Jig Handoff']
+        ].map(([k, lbl]) => `<button onclick="switchHw5TabSub('${k}')" class="px-2 py-1 rounded text-[10px] font-bold cursor-pointer ${sub===k ? 'bg-indigo-600 text-white' : 'border border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">${lbl}</button>`).join('');
+
+        let subBody = '';
+        if (sub === 'procedure') {
+          subBody = `<div class="p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 text-[10.5px] font-bold text-amber-300 mb-2">
+            ⚠️ MANDATORY SAFETY RULE (HW/SOP/001): Power DUT OFF before mating harnesses, attaching probes, moving jumpers, or altering load connections.
+          </div>
+          <ol class="list-decimal pl-5 space-y-1.5 text-[11px] font-mono">
+            <li>Visual &amp; ESD inspection (verify ${d.kpa.bomRev} assembly, polarity diodes, no solder bridges).</li>
+            <li>Unpowered continuity &amp; short check on VBAT_IN (&gt;50 kΩ) and 3V3_SYS (&gt;5 kΩ).</li>
+            <li>Current-limited power-up at ${d.nomV} with 250 mA foldback limit.</li>
+            <li>Verify 3.30V MCU rail, 3.85V Modem rail, and cranking dip holdover.</li>
+            <li>Flash signed bring-up firmware via SWD (J2) &amp; run automated AT/CAN self-test.</li>
+            <li>Restore shipping configuration (remove debug jumpers, enable SWD RDP Level-1).</li>
+          </ol>`;
+        } else if (sub === 'eol') {
+          subBody = `<ul class="space-y-1.5 text-[11px] font-mono">
+            <li>• <strong>Programmable DC Supply:</strong> 0–36V / 5A (Current limit set to 250 mA bring-up, 3.0 A RF TX).</li>
+            <li>• <strong>Instruments:</strong> Calibrated 4.5-digit DMM, 100 MHz Oscilloscope (10x probes), Peak/Kvaser CAN Analyzer (${wizardState.hasCAN ? 'Required' : 'Optional'}).</li>
+            <li>• <strong>ESD Control:</strong> Grounded ESD mat + wrist strap verified (&lt; 10 MΩ) before handling PCBA.</li>
+          </ul>`;
+        } else if (sub === 'params') {
+          subBody = `<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[10px] font-mono">
+            <thead><tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+              <th class="p-1">ID</th><th class="p-1">Stage</th><th class="p-1">Net / TP</th><th class="p-1">Stimulus</th><th class="p-1">Nominal</th><th class="p-1">Min/Max Tolerance</th><th class="p-1">Tolerance Source</th><th class="p-1">Result</th>
+            </tr></thead>
+            <tbody>${d.testParams.map(t => `<tr class="border-b border-[var(--card-border)]/50">
+              <td class="p-1 font-bold text-cyan-400">${t.id}</td><td class="p-1">${t.stage}</td><td class="p-1">${t.net}</td>
+              <td class="p-1">${t.stim}</td><td class="p-1 text-emerald-400">${t.nom}</td><td class="p-1">${t.tol}</td>
+              <td class="p-1 text-amber-400">${t.src}</td><td class="p-1">${t.res}</td>
+            </tr>`).join('')}</tbody>
+          </table></div>`;
+        } else if (sub === 'jig') {
+          subBody = `<div class="text-[11px] font-mono space-y-1">
+            <div>• <strong>Primary DUT Connector:</strong> ${wizardState.custConnectorPN || 'TE Superseal'} (${wizardState.calculatedPins || 14} Pins)</div>
+            <div>• <strong>Pin 1 (Red 18AWG):</strong> KL30 Constant ${d.nomV} → Relay K1 Supply</div>
+            <div>• <strong>Pin 2 (Black 18AWG):</strong> GND → Common Star Ground</div>
+            <div>• <strong>Pin 3 (Yellow 22AWG):</strong> KL15 Ignition → Simulated Toggle SW1</div>
+            <div>• <strong>Unused / DNP Circuits:</strong> Explicitly flagged NC on Fixture Bed-of-Nails</div>
+          </div>`;
+        } else {
+          subBody = `<div class="text-[11px] font-mono space-y-1.5">
+            <div>• <strong>Test FW Image:</strong> SSM_EOL_TEST_${d.kpa.mcu.split(' ')[0]}_v1.0.bin (SHA-256: [ATTACH_RELEASE_HASH])</div>
+            <div>• <strong>Serial Contract (115200 8N1):</strong> <code class="text-cyan-400">AT+EOL_PING</code> → <code class="text-emerald-400">+EOL_OK:MCU,FLASH,CAN,GNSS</code></div>
+            <div>• <strong>Immobilizer Check:</strong> <code class="text-cyan-400">AT+DO_TEST=1</code> → Verify load sink &amp; restore <code class="text-cyan-400">AT+DO_TEST=0</code></div>
+          </div>`;
+        }
+        container.innerHTML = `<div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-2.5">
+          <div class="flex flex-wrap gap-1.5 border-b border-[var(--card-border)] pb-2">${subBtns}</div>
+          <div>${subBody}</div>
+        </div>`;
+      } else if (hwDeliverablesState.activeTab === 'wiring') {
+        container.innerHTML = `<div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-2 font-mono text-[11px]">
+          <div class="font-bold text-xs text-indigo-400">Deliverable 3: Production Station &amp; Fixture Wiring Package</div>
+          <div>• <strong>Safety Controls:</strong> Physical E-Stop series cut on Main Relay, Reverse-Polarity MOSFET guard, 250 mA bring-up foldback.</div>
+          <div>• <strong>Simulated Loads:</strong> KL15 Ignition switch, SOS Push-Button to GND, 10kΩ Potentiometer (Fuel Analog), 120Ω Switchable CAN Terminator, 12V/24V 500mA Immobilizer LED Load.</div>
+          <div>• <strong>Mating Harness:</strong> ${wizardState.custConnectorPN || 'TE Superseal 14-Pin'} • Length: ${fieldAuditState.cableLen}m</div>
+        </div>`;
+      } else if (hwDeliverablesState.activeTab === 'unittest') {
+        container.innerHTML = `<div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-2 font-mono text-[11px]">
+          <div class="font-bold text-xs text-emerald-400">Deliverable 4: Unit Test Evidence Bundle, NCR &amp; Non-Destructive Retest Tracker</div>
+          <div class="p-2 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
+            <strong>Non-Destructive Retest Rule:</strong> Failed initial runs are NEVER overwritten or deleted. Linked retest records require Root Cause Analysis (RCA) + NCR reference.
+          </div>
+          <div>• <strong>Traceability Binding:</strong> Unit Serial No | PCB Serial No | Operator Initials | Timestamp | Raw Serial Log &amp; Scope Capture.</div>
+          <div>• <strong>Dispatch Sign-Off Checklist:</strong> [ ] Debug Jumpers Removed · [ ] Test FW Replaced with Shipping Release · [ ] SWD Readout Protection Enabled.</div>
+        </div>`;
+      } else {
+        container.innerHTML = `<div class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-2">
+          <div class="font-bold text-xs text-amber-400">Tentative BOM (${d.kpa.bomRev}) — Synthesized from KPA &amp; Locked Wizard</div>
+          <table class="w-full text-left border-collapse text-[10.5px] font-mono">
+            <thead><tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+              <th class="p-1.5">#</th><th class="p-1.5">Category</th><th class="p-1.5">Proposed KPA / MPN</th><th class="p-1.5">Qty</th><th class="p-1.5">Desig</th><th class="p-1.5">Engineering Notes</th>
+            </tr></thead>
+            <tbody>${d.tentativeBom.map(b => `<tr class="border-b border-[var(--card-border)]/50">
+              <td class="p-1.5">${b.item}</td><td class="p-1.5 font-bold">${b.cat}</td><td class="p-1.5 text-cyan-400">${b.mpn}</td>
+              <td class="p-1.5">${b.qty}</td><td class="p-1.5">${b.ref}</td><td class="p-1.5 text-[var(--muted-foreground)]">${b.note}</td>
+            </tr>`).join('')}</tbody>
+          </table>
+        </div>`;
+      }
+    }
+
+    function exportHsiCsv() {
+      const d = hwDeliverablesState.generated || synthesizeHwDeliverablesPack();
+      const rows = [['PIN', 'NET NAME', 'DIRECTION', 'RESET STATE', 'PULL', 'ACTIVE / SCALING', 'PERIPHERAL']];
+      d.hsiPinout.forEach(r => rows.push([r.pin, r.net, r.dir, r.reset, r.pull, r.active, r.periph]));
+      downloadCsv(`SSM_HSI_Pinout_${d.kpa.bomRev}.csv`, rows);
+    }
+
+    function exportHw5TabWorkbookCsv() {
+      const d = hwDeliverablesState.generated || synthesizeHwDeliverablesPack();
+      const rows = [['TEST ID', 'STAGE', 'NET / TEST POINT', 'STIMULUS / CONDITION', 'NOMINAL EXPECTED', 'MIN / MAX TOLERANCE', 'TOLERANCE SOURCE & REV', 'ACTUAL READING', 'UNITS', 'RESULT', 'TECH INITIALS', 'TIMESTAMP']];
+      d.testParams.forEach(t => rows.push([t.id, t.stage, t.net, t.stim, t.nom, t.tol, t.src, '', t.unit, t.res, '', '']));
+      downloadCsv(`SSM_5Tab_BringUp_Workbook_${d.kpa.bomRev}.csv`, rows);
+    }
+
+    function exportHwDeliverablesMd() {
+      const d = hwDeliverablesState.generated || synthesizeHwDeliverablesPack();
+      const md = [
+        `# Hardware Deliverables Suite (${d.kpa.bomRev})`,
+        `Document ID: TCU03_HND_RA_20261123 | SOP: HW/SOP/001/17.08.2026/REV(A)`,
+        `Client Sign-Off: ${feasibilityState.clientSigner || 'Pending'} | Platform: ${wizardState.vehicle.toUpperCase()} (${d.nomV})`,
+        ``,
+        `## Hardware KPA`,
+        `- MCU: ${d.kpa.mcu}`,
+        `- Cellular/GNSS: ${d.kpa.modem}`,
+        `- Power/PMIC: ${d.kpa.pmic}`,
+        `- Transceivers: ${d.kpa.transceiver}`,
+        ``,
+        `## Deliverable 1: HSI Pinout Matrix`,
+        `| Pin | Net | Direction | Reset | Active | Peripheral |`,
+        `|---|---|---|---|---|---|`,
+        ...d.hsiPinout.map(r => `| ${r.pin} | ${r.net} | ${r.dir} | ${r.reset} | ${r.active} | ${r.periph} |`),
+        ``,
+        `## Deliverable 2: 5-Tab Bring-Up Test Parameters`,
+        `| ID | Stage | Net | Stimulus | Nominal | Tolerance | Source |`,
+        `|---|---|---|---|---|---|---|`,
+        ...d.testParams.map(t => `| ${t.id} | ${t.stage} | ${t.net} | ${t.stim} | ${t.nom} | ${t.tol} | ${t.src} |`),
+        ``,
+        `## Tentative BOM`,
+        `| # | Category | MPN | Qty | Ref | Notes |`,
+        `|---|---|---|---|---|---|`,
+        ...d.tentativeBom.map(b => `| ${b.item} | ${b.cat} | ${b.mpn} | ${b.qty} | ${b.ref} | ${b.note} |`)
+      ].join('\n');
+      const blob = new Blob([md], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `SSM_HW_Deliverables_Suite_${d.kpa.bomRev}.md`;
       a.click();
     }
 
@@ -9125,6 +9431,47 @@
             </button>
           </div>
         </div>
+
+        <!-- Section 4: Hardware KPA & Tentative BOM -> Universal HW Deliverables Auto-Generation -->
+        <div class="p-3 rounded-xl border border-cyan-500/35 bg-cyan-500/5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-xs text-cyan-400">4. Hardware KPA Decided &amp; Tentative BOM → Auto-Generate HW Deliverables</div>
+              <div class="text-[10px] text-[var(--muted-foreground)]">Framework: <span class="font-mono">TCU03_HND_RA_20261123</span> • SOP: <span class="font-mono">HW/SOP/001/17.08.2026/REV(A)</span></div>
+            </div>
+            <span id="hw-kpa-gate-badge" class="px-2 py-0.5 rounded-full text-[9.5px] font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+              🔒 Requires Client Sign-Off Above
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+            <div>
+              <label class="text-[9.5px] text-[var(--muted-foreground)] block mb-0.5">KPA: Main MCU / SoC</label>
+              <input id="hw-kpa-mcu" type="text" value="STM32G0B1CBT6 (ARM Cortex-M0+)" class="w-full px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)] text-[11px] font-mono">
+            </div>
+            <div>
+              <label class="text-[9.5px] text-[var(--muted-foreground)] block mb-0.5">KPA: Cellular / GNSS</label>
+              <input id="hw-kpa-modem" type="text" value="Quectel EC200U-CN + L89HA" class="w-full px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)] text-[11px] font-mono">
+            </div>
+            <div>
+              <label class="text-[9.5px] text-[var(--muted-foreground)] block mb-0.5">KPA: Power / PMIC</label>
+              <input id="hw-kpa-pmic" type="text" value="TI LM5164 (6-100V) + BQ24075" class="w-full px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)] text-[11px] font-mono">
+            </div>
+            <div>
+              <label class="text-[9.5px] text-[var(--muted-foreground)] block mb-0.5">KPA: CAN / RS485 PHY</label>
+              <input id="hw-kpa-transceiver" type="text" value="TCAN1042HGVDRQ1 + MAX13487E" class="w-full px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)] text-[11px] font-mono">
+            </div>
+            <div>
+              <label class="text-[9.5px] text-[var(--muted-foreground)] block mb-0.5">Tentative BOM Rev</label>
+              <input id="hw-kpa-bom-rev" type="text" value="BOM-TENTATIVE-R0.1" class="w-full px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)] text-[11px] font-mono">
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-[10px] text-[var(--muted-foreground)]">Generates: 1) HSI Spec, 2) 5-Tab Bring-Up &amp; Test Workbook, 3) Station Wiring Package, 4) Unit Test &amp; NCR Retest Bundle.</span>
+            <button onclick="openHwDeliverablesModal()" id="btn-gen-hw-deliverables" class="px-3.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow-sm cursor-pointer flex items-center gap-1.5">
+              <span>⚡</span> <span>Auto-Generate 4 HW Deliverables</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Footer -->
@@ -9134,6 +9481,48 @@
           <button onclick="exportProjectAnalysisSummary()" class="px-3 py-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/15 text-indigo-400 font-bold text-xs cursor-pointer">📄 Export Analysis Board (JSON)</button>
         </div>
         <button onclick="closeProjectAnalysisBoard()" class="px-4 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: UNIVERSAL HARDWARE DELIVERABLES GENERATOR (4 DOCS + TENTATIVE BOM) ================= -->
+  <div id="modal-hw-deliverables" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-[var(--card)] border border-cyan-500/40 rounded-2xl w-full max-w-6xl max-h-[93vh] flex flex-col shadow-2xl overflow-hidden text-xs">
+      <!-- Header -->
+      <div class="px-4 py-3 border-b border-[var(--card-border)] bg-[var(--background)] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-base font-bold">⚙️</span>
+          <div>
+            <h3 class="text-xs sm:text-sm font-bold text-[var(--foreground)]">Universal Hardware Deliverables Suite (Auto-Synthesized)</h3>
+            <p id="hw-deliv-subtitle" class="text-[10px] text-[var(--muted-foreground)] font-mono">Doc ID: TCU03_HND_RA_20261123 • SOP: HW/SOP/001/17.08.2026/REV(A)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="hw-deliv-signoff-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">VERIFIED BASELINE</span>
+          <button onclick="closeHwDeliverablesModal()" class="w-7 h-7 rounded-lg border border-[var(--card-border)] hover:bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center justify-center font-bold cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- 5 Deliverable Tabs -->
+      <div class="px-4 py-2 border-b border-[var(--card-border)] bg-[var(--card)] flex flex-wrap items-center gap-1.5">
+        <button onclick="switchHwDelivTab('hsi')" id="hw-tab-btn-hsi" class="px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold text-[10.5px] cursor-pointer">1. HSI Specification</button>
+        <button onclick="switchHwDelivTab('workbook')" id="hw-tab-btn-workbook" class="px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)] font-bold text-[10.5px] cursor-pointer">2. 5-Tab Bring-Up &amp; Test Workbook</button>
+        <button onclick="switchHwDelivTab('wiring')" id="hw-tab-btn-wiring" class="px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)] font-bold text-[10.5px] cursor-pointer">3. Station &amp; Fixture Wiring</button>
+        <button onclick="switchHwDelivTab('unittest')" id="hw-tab-btn-unittest" class="px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)] font-bold text-[10.5px] cursor-pointer">4. Unit Test, NCR &amp; Retest</button>
+        <button onclick="switchHwDelivTab('bom')" id="hw-tab-btn-bom" class="px-2.5 py-1 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)] font-bold text-[10.5px] cursor-pointer">5. Tentative BOM (KPA)</button>
+      </div>
+
+      <!-- Content Area -->
+      <div id="hw-deliv-content" class="p-4 overflow-y-auto custom-scrollbar space-y-3 flex-1 bg-[var(--background)]"></div>
+
+      <!-- Footer -->
+      <div class="px-4 py-3 border-t border-[var(--card-border)] bg-[var(--card)] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportHsiCsv()" class="px-3 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/15 text-cyan-400 font-bold text-xs cursor-pointer">📥 Export HSI Matrix (CSV)</button>
+          <button onclick="exportHw5TabWorkbookCsv()" class="px-3 py-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/15 text-indigo-400 font-bold text-xs cursor-pointer">📥 Export 5-Tab Workbook (CSV)</button>
+          <button onclick="exportHwDeliverablesMd()" class="px-3 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 font-bold text-xs cursor-pointer">📄 Export Complete 4-Doc Pack (MD)</button>
+        </div>
+        <button onclick="closeHwDeliverablesModal()" class="px-4 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-xs font-bold cursor-pointer">Close</button>
       </div>
     </div>
   </div>
