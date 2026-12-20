@@ -3,6 +3,8 @@
 **Updated:** 19 December 2026
 **Status:** Single authority for shared SSM One product requirements. Web and Android subplans implement this plan; they do not redefine shared lifecycle, organization, data or approval rules.
 
+For a fresh Web portal, start with the [Web Portal Rebuild Blueprint](WEB_PORTAL_REBUILD_BLUEPRINT.md). It is the concise build and acceptance guide that accompanies this master plan.
+
 ## Current decisions for project intake and document delivery
 
 - Sales owns Enquiry → Opportunity → Requirements & Feasibility. Authorized Operations can coordinate projects where configured. A separate PM account is optional. Department leads see and manage work permitted by their role and assignment.

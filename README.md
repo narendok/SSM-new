@@ -6,6 +6,8 @@ This directory holds the active planning index and supporting references for **S
 
 ## Active plans
 
+- [Web Portal Rebuild Blueprint](01_Master_Architecture_and_Governance/WEB_PORTAL_REBUILD_BLUEPRINT.md) is the starting point for a fresh Web portal.
+
 - [Master plan](01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) owns shared product and governance decisions.
 - [Project lifecycle roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md) summarizes the agreed workflow, draft dependencies and current TEST acceptance gates.
 - [Web implementation plan](https://github.com/narendok/ssm-new-web/blob/main/SSM_ONE_WEB_IMPLEMENTATION_PLAN.md) records detailed implementation and dated verification evidence.
