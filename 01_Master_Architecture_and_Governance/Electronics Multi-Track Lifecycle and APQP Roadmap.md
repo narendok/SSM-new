@@ -17,6 +17,12 @@ This is the dedicated product-lifecycle reference requested for hardware, firmwa
 - Component/asset qualification and finished-product/project certification are separate scopes. Reusable PCB/assembly, enclosure, harness, firmware, or other asset evidence is linked to its exact revision; product certification is tied to the integrated project configuration, market and applicable authority.
 - Cross-track handoffs are reviewable records with explicit acceptance. They never imply that a physical test, approval, client acceptance, certificate, deployment, or inventory transaction occurred.
 
+## Portal views and track choice
+
+Sales starts the enquiry and routes feasibility. Authorized Operations can coordinate where configured. The feasibility decision records what is new or reused across hardware, firmware and software, and whether reused hardware is in-house or third-party. Apply the chosen track to the configured phase and stage graph.
+
+Project Analysis shows the selected project's current stage, department status and Gantt. Department Work shows authorized execution and opens Stage Work in place. Shared records drive both views. Keep detailed delivery and Shared TEST acceptance in the [Web lifecycle roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md).
+
 ## Lifecycle hierarchy
 
 | Level | Governing configuration |

@@ -2,9 +2,15 @@
 
 Scope: customer-intake content only. Uses the current generic intake bank and supplied Autodrafted template header/footer. Stage/task and later engineering automation remain in SSM-new.
 
-Template reference: Templates/Autodrafted Template (Header Footer Reference).docx. Use its header/footer and branding/layout elements only; populate document body content from accepted customer-master fields and applicable project-stage inputs.
+Template reference: Templates/Autodrafted Template (Header Footer Reference).docx. Use it for branding where applicable. The AIS140 reference pack governs the layout of corresponding technical drafts. Populate body content from approved project inputs and relevant controlled sources.
 
 This is a template/binding specification for implementation, not a deployed document generator. No customer answers have been fabricated.
+
+## Portal binding and document status
+
+Bind by stable parameter ID from the final applicable set on the canonical Requirements sheet. Keep pre-lock intake output visibly provisional. Use the frozen revision for controlled PRS and DVP snapshots. Write concise engineering statements from parameter names and approved values. Keep the original question as guidance, source context or clarification where it helps.
+
+The supplied AIS140 document family guides layout by document type. Preserve configurable header/footer metadata and use actual record IDs, dates and approvals. Preview in Vault before export. Trace KPA, tentative BOM and architecture decisions into SAR. Bind schematic, layout, firmware and downstream verification documents only to their available controlled inputs.
 
 ## What can draft from customer data
 

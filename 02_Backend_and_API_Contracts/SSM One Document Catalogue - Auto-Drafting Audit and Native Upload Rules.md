@@ -6,17 +6,23 @@ Refined: 10 November 2026. **Canonical plan for role documents, lifecycle delive
 
 ## Consolidated generation and role Docs Vault plan
 
-This section owns current generation requirements. The [master plan](SSM_ONE_MASTER_PLAN.md) owns organization, permissions and lifecycle policy; the [multi-track roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) owns stage/dependency definitions. The existing D01–D38 families below retain their stable IDs. Add versioned document profiles within those families for distinct formats, roles and deliverables; do not create duplicate plans or one mandatory file per family. This is a planning update; source files do not establish deployed template support.
+This section owns current generation requirements. The [master plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) owns organization, permissions and lifecycle policy; the [multi-track roadmap](../01_Master_Architecture_and_Governance/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) owns stage/dependency definitions. The existing D01–D38 families below retain their stable IDs. Add versioned document profiles within those families for distinct formats, roles and deliverables; do not create duplicate plans or one mandatory file per family. This is a planning update; source files do not establish deployed template support.
+
+### Current draft sequence and Vault loading
+
+PRS and DVP use the exact locked set of selected requirements and linked controlled evidence. The 699-parameter catalogue is the source bank. It is not the approved project scope. For SAR, bind the decided architecture, KPA and tentative BOM with their revisions and evidence status. For downstream work, require the applicable controlled schematic, layout, firmware, fixture and raw evidence before filling dependent fields.
+
+Use editable portal previews with document-specific AIS140 layout, spacing, tables, Arial where specified, and configurable header/footer metadata. Generated drafts remain unissued until authorized review and release. The Vault list reads summaries only. Fetch registration details for the opened document and the full snapshot only on Preview. Avoid background refresh traffic and preserve an explicit refresh path.
 
 ### Source reconciliation and priority
 
 | Supplied reference | Use in this plan |
 |---|---|
-| [Role and stage drafting specification](References/SCMS%20Role-Based%20%26%20Stage-Wise%20Auto-Drafting%20Master%20Specification.docx) | Role/document coverage, generation pipeline, variables and audit dossier candidates |
-| [Header and footer template](Customer%20Master%20Data/Templates/Autodrafted%20Template%20%28Header%20Footer%20Reference%29.docx) | Visual source for issuer branding, document metadata, page numbering and approval slots; replace its environmental-procedure body |
-| [Customer drafting pack](Customer%20Master%20Data/SCMS_Customer_Data_Drafting_Pack.md) and [template bindings](Customer%20Master%20Data/SCMS_Customer_Data_Drafting_Templates.json) | Ten intake-based draft profiles, field provenance, unknown states and limits |
-| [Expanded customer intake](Customer%20Master%20Data/SCMS_Expanded_Customer_Intake_Question_Bank.xlsx) and [intake handoff](Customer%20Master%20Data/SCMS_Portal_Intake_Handoff.md) | Stable questions/parameters, units, conditional branches, role routing, clarification and baseline acceptance |
-| [Company audit checklist](References/Smart%20Company%20document%20management%20system%20audit%20checklist%20.xlsx) | Coverage checklist for Design Development Support, HW, Production & Assembly, OEM audit and AIS140 sheets; individual applicability requires review |
+| [Role and stage drafting specification](../07_Exported_Docs_and_References/SCMS%20Role-Based%20%26%20Stage-Wise%20Auto-Drafting%20Docs%20Master%20Specification.docx) | Role/document coverage, generation pipeline, variables and audit dossier candidates |
+| [Header and footer template](../04_Customer_Intake_and_Drafting/Templates/Autodrafted%20Template%20%28Header%20Footer%20Reference%29.docx) | Visual source for issuer branding, document metadata, page numbering and approval slots; replace its environmental-procedure body |
+| [Customer drafting pack](../04_Customer_Intake_and_Drafting/SCMS_Customer_Data_Drafting_Pack.md) and [template bindings](../04_Customer_Intake_and_Drafting/SCMS_Customer_Data_Drafting_Templates.json) | Ten intake-based draft profiles, field provenance, unknown states and limits |
+| [Expanded customer intake](../04_Customer_Intake_and_Drafting/SCMS_Expanded_Customer_Intake_Question_Bank.xlsx) and [intake handoff](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) | Stable questions/parameters, units, conditional branches, role routing, clarification and baseline acceptance |
+| [Company audit checklist](../07_Exported_Docs_and_References/Smart%20Company%20document%20management%20system%20audit%20checklist%20.xlsx) | Coverage checklist for Design Development Support, HW, Production & Assembly, OEM audit and AIS140 sheets; individual applicability requires review |
 
 Reconcile references against the latest user decisions and configured lifecycle. The specification's 25 role labels are candidate functions, not 25 departments or a fixed role count. Keep the initial configurable 12-department registry. CFT/PM maps to Operations; DOC_CTRL is a configured document-controller capability, not a required new department. SW_BE/SW_FE/SW_APP are SW role profiles; STR/DSP are Procurement/store/dispatch responsibilities unless explicitly configured otherwise; TST is a testing function shared by QA/execution owners. RND, FAC and LEG map to explicitly configured department scopes. MMF retains the confirmed enclosure/3D stages. One person can hold several authorized department/role assignments.
 
@@ -311,7 +317,7 @@ Source coverage checked: **89 of 89 unique annexure blocks mapped across 90 fami
 
 ## Lifecycle integration — 8 November 2026
 
-This catalogue is the single owner for the 38 controlled-document families and their source mappings. The [SSM One master plan](SSM_ONE_MASTER_PLAN.md) owns shared lifecycle and approval rules; the web and Android plans own platform implementation. Fixed TG-0–TG-9 phases and configurable department stages/tasks link to these existing families and exact revisions; a deliverable label does not create a new family or imply approval/release.
+This catalogue is the single owner for the 38 controlled-document families and their source mappings. The [SSM One master plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) owns shared lifecycle and approval rules; the web and Android plans own platform implementation. Fixed TG-0–TG-9 phases and configurable department stages/tasks link to these existing families and exact revisions; a deliverable label does not create a new family or imply approval/release.
 
 The latest recorded shared TEST settings checkpoint contains 110 stages and 478 default tasks, including 82 workbook source stages and 28 supporting stages. The 82 evidence bindings reuse the existing catalogue families. Full TG-0–TG-9 business acceptance and Android/hosted-preview parity remain open; refer to the master plan and dated evidence rather than older checkpoint counts.
 
