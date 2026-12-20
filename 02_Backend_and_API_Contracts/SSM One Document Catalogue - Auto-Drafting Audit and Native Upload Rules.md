@@ -10,6 +10,9 @@ This section owns current generation requirements. The [master plan](../01_Maste
 
 ### Current draft sequence and Vault loading
 
+**One requirements output:** PRS is the main requirements document. CRS is its legacy alias/review view. Intake stays in the enquiry; clarifications are linked specification-row records; scope/assumptions/functional targets are PRS sections. IDs below are stable registry references, not mandatory files or process serial numbers. DVP remains separate. See the [ENGG blueprint](../01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md#domain-a-one-main-prs-with-supporting-portal-records) for content; the customer-baseline blueprint owns drafting order.
+
+
 PRS and DVP planning review drafts may use the saved selected working requirement revision before client sign-off. Review selected parameters row by row in the canonical specification sheet; obtain client sign-off and required department reviews before authorized baseline lock. Align the drafts to the exact accepted revision and refresh affected content after changes. Downstream baseline-controlled generation uses the exact locked set and linked controlled evidence; this planning rule is not a claim that pre-sign-off drafting is implemented. The 699-parameter catalogue is the source bank. It is not the approved project scope. For SAR, bind the decided architecture, KPA and tentative BOM with their revisions and evidence status. For downstream work, require the applicable controlled schematic, layout, firmware, fixture and raw evidence before filling dependent fields.
 
 Use editable portal previews with document-specific AIS140 layout, spacing, tables, Arial where specified, and configurable header/footer metadata. Generated drafts remain unissued until authorized review and release. The Vault list reads summaries only. Fetch registration details for the opened document and the full snapshot only on Preview. Avoid background refresh traffic and preserve an explicit refresh path.
@@ -42,7 +45,7 @@ Admin configures shared company identity, numbering, department registry and aut
 |---|---|---|
 | Every lead and member | Scoped SOP/WI, responsibility matrix, task/checklist, review minutes, KPI/risk inputs and controlled blank forms | D01, D25, D30, D32, D38; actual assigned work and approved procedures |
 | Executive, Operations/CFT/PM and document controller | Quality/manual/policy drafts, charter, eight-tab PMSS summaries, controlled-document/format indexes, gate decision records, management review, risks, improvement and closeout | D01, D08, D25, D30–D33, D38; approved company data and recorded decisions |
-| Sales and authorized client | Enquiry summary, customer requirements/SOR, clarification list, scope, feasibility inputs, quotation inputs/offer, NDA draft, order/customer register and requested acceptance | D02–D08; client sees only explicitly shared project/revision; commercial issuance needs approved terms |
+| Sales and authorized client | One main PRS with customer requirements/SOR traceability, scope and linked clarification history; enquiry/feasibility portal records; applicable quotation/offer, NDA, order/customer records and acceptance | D02–D08; client sees only explicitly shared project/revision; commercial issuance needs approved terms |
 | EHW and assigned R&D | PRS, SAR/block/HSI metadata, KPA, BOM, DFMEA, schematic/layout checklist, PoC/DVP plan and report, ECO/ECN and release index | D08–D16; reviewed design/parts data and actual evidence; native design originals uploaded |
 | Firmware | Development plan, SWRS/SRS, architecture/design, HSI, code/static-analysis review, smoke/integration plan/report, configuration/release recipe, maintenance/change | D08–D10, D13–D16; source/build/test versions and verified tool outputs |
 | SW backend/frontend/mobile | PRD/SRS, functional/design/API/data/telemetry contracts, UI review, software FMEA, security/performance/compatibility tests, release/deployment and incident summaries | D08–D10, D12–D15, D36; actual contracts, source/build, reviews and test/deployment evidence |
@@ -77,9 +80,9 @@ This table describes coverage, not permission to draft every output immediately.
 
 | Supplied profile ID | Family mapping | Allowed draft |
 |---|---|---|
-| INTAKE_SUMMARY | D03 | Enquiry summary |
-| CRS | D04, D08 | Normalized customer requirements |
-| CLARIFICATIONS | D04 | Missing/conflicting requirement questions |
+| INTAKE_SUMMARY | D03 | Portal enquiry-summary view; not a separate mandatory document |
+| CRS | D04, D08 | Legacy alias/review view of the same main PRS record/revision; no second requirements output |
+| CLARIFICATIONS | D04 | Linked PRS/specification-row questions, responses and changes; not a separate mandatory log document |
 | SCOPE | D04, D05 | Requested scope and acceptance conditions |
 | FEASIBILITY_INPUT | D05 | Department review input packets |
 | QUOTATION_INPUT | D06 | Scope/estimate input; costs and commitments require Finance/Sales evidence |

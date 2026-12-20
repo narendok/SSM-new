@@ -139,7 +139,7 @@ flowchart TD
     A["Trigger: New Client Enquiry / RFQ<br/>(Portal Intake or Uploaded SOR/Email)"] --> B["Portal Auto-Drafts Intake Summary<br/>& Opportunity ID (OPP-YYYY-XXXX)"]
     B --> C["Customer Completes / SAL Imports<br/>Configurable Graphical Wizard<br/>Selected Applicable Parameters"]
     C --> D["Selected Scope + PRS/DVP Review Drafts<br/>Canonical Spec Sheet; Flag Gaps"]
-    D -->|"Gaps Found"| D1["Auto-Draft Clarification List<br/>-> Route to CLIENT / SAL"]
+    D -->|"Gaps Found"| D1["Record PRS-Row Clarifications<br/>-> Route to CLIENT / SAL"]
     D1 --> C
     D -->|"Selected Rows Ready"| CR["Row-by-Row Client Review and Sign-Off<br/>Exact Specification Sheet Revision"]
     CR --> E["Required Department Feasibility Reviews<br/>(Applicable EHW, FW, SW, MECH, QA, PUR, FIN)"]
@@ -163,9 +163,9 @@ Intake/clarification records and review-only PRS/DVP drafts can precede sign-off
 
 | Doc ID | Document Name | Content Source from Baseline | Strictly Human / Native Upload |
 | :--- | :--- | :--- | :--- |
-| `SAL-01` | **Enquiry Summary** (`INTAKE_SUMMARY`) | Customer profile, product family, target volume, timeline | â€” |
-| `SAL-02` | **Normalized CRS (`DEL-10`)** | Selected applicable parameters, values, units, comparators and source clauses | Customer baseline sign-off |
-| `SAL-03` | **Clarification List** (`CLARIFICATIONS`) | Auto-flagged `Unknown` / conflicting intake answers | Customer responses |
+| `SAL-01` | **Enquiry summary — portal view** (`INTAKE_SUMMARY`) | Customer profile, product family, target volume, timeline | â€” |
+| `SAL-02` | **Main PRS / spec-sheet view (`DEL-10`; CRS alias)** | Selected applicable parameters, values, units, comparators and source clauses | Customer baseline sign-off |
+| `SAL-03` | **Linked PRS-row clarification history** (`CLARIFICATIONS`; no separate required file) | Auto-flagged `Unknown` / conflicting intake answers | Customer responses |
 | `SAL-04` | **Contract Review Record** | Scope, standards (`AIS-140`, `IP67`, `IATF`), delivery & warranty terms | Dept feasibility sign-offs |
 | `SAL-05` | **Commercial Quote & Costing (`DEL-15`)** | Volume tiers, NRE, BOM estimate, lab/cert fees | Margin %, final selling price (`FIN + SAL`) |
 | `SAL-06` | **Order Monitoring Tracker** | PO #, scheduled dispatch dates, milestone billing triggers | Client PO PDF (`Native Upload`) |

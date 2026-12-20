@@ -63,7 +63,7 @@ List supplied SOR revision and unresolved questions. Binding: `source_and_gap_li
 
 Completion boundary: Creates a customer enquiry draft; no project activation, feasibility acceptance or contract approval.
 
-## Normalized Customer Requirement Specification
+## PRS specification-sheet view — legacy CRS alias
 
 Template profile: `CRS`. Default: alias/review view of the main PRS record; not a second requirements document.
 
@@ -89,7 +89,7 @@ Keep signature/acceptance blank unless actual record supplied. Binding: `accepta
 
 Completion boundary: Normalizes customer requirements. Does not establish design implementation, supplier feasibility or compliance success.
 
-## Customer Requirement Clarification List
+## PRS-row clarification history — portal record
 
 Template profile: `CLARIFICATIONS`. Default: linked specification-sheet discussion/change records, not a separate mandatory document.
 
