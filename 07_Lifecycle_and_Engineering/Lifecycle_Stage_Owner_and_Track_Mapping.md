@@ -2,7 +2,7 @@
 
 This is a documentation match to the checked-in Web registry and the current Master Plan, Lifecycle Roadmap and ENGG Blueprint. Verify the published Settings revision for a particular organization or project before activation. The checked-in default owner is a department for routing; it grants no approval or access.
 
-Sources: [base stage templates](https://github.com/narendok/ssm-new/blob/cae78537795ef1509a6733ef3b01d4fa00c01792/supabase/migrations/20261028120000_lifecycle_and_sample_pack_sync.sql), [additional stages](https://github.com/narendok/ssm-new/blob/cae78537795ef1509a6733ef3b01d4fa00c01792/supabase/migrations/20261107094957_complete_phase_stage_registry.sql), [company phase normalization](https://github.com/narendok/ssm-new/blob/cae78537795ef1509a6733ef3b01d4fa00c01792/supabase/migrations/20261112181809_normalize_catalogue_phases_to_tg_codes.sql), [Master settings](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates), [Lifecycle roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md), [ENGG Blueprint](SSM_Unified_ENGG_Deliverables_Blueprint.md) and [deliverable alignment](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment).
+Sources: [base stage templates](https://github.com/narendok/ssm-new/blob/cae78537795ef1509a6733ef3b01d4fa00c01792/supabase/migrations/20261028120000_lifecycle_and_sample_pack_sync.sql), [additional stages](https://github.com/narendok/ssm-new/blob/cae78537795ef1509a6733ef3b01d4fa00c01792/supabase/migrations/20261107094957_complete_phase_stage_registry.sql), [company phase normalization](https://github.com/narendok/ssm-new/blob/cae78537795ef1509a6733ef3b01d4fa00c01792/supabase/migrations/20261112181809_normalize_catalogue_phases_to_tg_codes.sql), [Master settings](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates), [Lifecycle roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md), [ENGG Blueprint](SSM_Unified_ENGG_Deliverables_Blueprint.md) and [deliverable alignment](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment).
 
 Track key: HW = hardware only; FW = firmware only; SW = software only; HW+FW = new hardware and firmware; FW+SW = firmware and software on existing hardware; Full = hardware, firmware and software; Ready = ready-made deployment. Track membership selects candidates. Published Settings still control optional work, task prerequisites and deliverable applicability.
 
@@ -34,7 +34,7 @@ These are planning defaults for the next reviewed Settings revision. This docume
 - Resolve each prerequisite using the project's published track and pinned Settings revision. An applicable predecessor must meet its required decision and evidence. For an inapplicable predecessor, require a documented exclusion or an approved substitute dependency before closing a gate that references it.
 - Hardware-only pilot requires hardware and production evidence. Firmware validation is required when firmware is in scope or the approved baseline depends on an identified existing firmware revision. Software-only and ready-made tracks require their applicable release, deployment and acceptance evidence. Physical EOL, PPAP and manufacturing tasks apply only where the approved scope requires them.
 - Reuse deliverables by exact controlled record and revision. Record variant, compatibility, applicability, evidence owner and any remaining gap. Route reuse to the responsible lead and required QA or gate approver. Create a revision or new output only for a documented delta. Preserve the original approval and evidence history.
-- Resolve colliding hardware references by source namespace and deliverable meaning. Fixture readiness uses E3, test-mode firmware uses C5, bench validation supplies evidence to the applicable test record, and QA qualification uses D1. Dispatch and installation use their own outputs. Use the [deliverable ID alignment](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment) to select the maintained record.
+- Resolve colliding hardware references by source namespace and deliverable meaning. Fixture readiness uses E3, test-mode firmware uses C5, bench validation supplies evidence to the applicable test record, and QA qualification uses D1. Dispatch and installation use their own outputs. Use the [deliverable ID alignment](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment) to select the maintained record.
 - Configure durations, sample sizes, tolerances and limits only from approved policy or project evidence. A workbook example remains a candidate until reviewed.
 
 ### Hardware SOP reference rule
@@ -53,11 +53,11 @@ The controlled Hardware SOP is the primary source for hardware work meaning, eng
 | HW_32, qualification report | D1 qualification evidence | HW_32 bench functional validation. QA reviews its applicability before using bench evidence for qualification. |
 | HW_35, hardware release and handover | B8 release record and applicable E4/E7 handover evidence; E6 manual separately | HW_35 final fabrication and panel package, B7. |
 
-Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) using a reviewed revision. Store the source document and revision with each SOP clause or stage reference. Use the stable portal stage ID for workflow state and the correct ENGG deliverable ID for the output. This preserves traceability when the same number appears in more than one source.
+Manage these mappings through [Portal Settings](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) using a reviewed revision. Store the source document and revision with each SOP clause or stage reference. Use the stable portal stage ID for workflow state and the correct ENGG deliverable ID for the output. This preserves traceability when the same number appears in more than one source.
 
 ## Source phase TG-0
 
-[Source tasks and outputs](Lifecycle_Source_Coverage/TG_0_New_Hexa_Source.md)
+[Source tasks and outputs](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_0_New_Hexa_Source.md)
 
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
@@ -70,7 +70,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 
 ## Source phase TG-1
 
-[Source tasks and outputs](Lifecycle_Source_Coverage/TG_1_New_Hexa_Source.md)
+[Source tasks and outputs](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_1_New_Hexa_Source.md)
 
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
@@ -86,7 +86,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 
 ## Source phase TG-2
 
-[Source tasks and outputs](Lifecycle_Source_Coverage/TG_2_New_Hexa_Source.md)
+[Source tasks and outputs](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_2_New_Hexa_Source.md)
 
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
@@ -109,7 +109,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 
 ## Source phase TG-3
 
-[Source tasks and outputs](Lifecycle_Source_Coverage/TG_3_New_Hexa_Source.md)
+[Source tasks and outputs](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_3_New_Hexa_Source.md)
 
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
@@ -132,7 +132,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 
 ## Source phase TG-4
 
-[Source tasks and outputs](Lifecycle_Source_Coverage/TG_4_New_Hexa_Source.md)
+[Source tasks and outputs](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_4_New_Hexa_Source.md)
 
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
@@ -145,7 +145,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 
 ## Source phase TG-5
 
-[Source tasks and outputs](Lifecycle_Source_Coverage/TG_5_New_Hexa_Source.md)
+[Source tasks and outputs](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_5_New_Hexa_Source.md)
 
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
@@ -158,7 +158,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 
 ## Source phase TG-6
 
-[Source tasks and outputs](Lifecycle_Source_Coverage/TG_6_New_Hexa_Source.md)
+[Source tasks and outputs](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_6_New_Hexa_Source.md)
 
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
@@ -170,7 +170,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 
 ## Source phase TG-7
 
-[Source tasks and outputs](Lifecycle_Source_Coverage/TG_7_New_Hexa_Source.md)
+[Source tasks and outputs](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_7_New_Hexa_Source.md)
 
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
@@ -183,7 +183,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 
 ## Source phase TG-8
 
-[Source tasks and outputs](Lifecycle_Source_Coverage/TG_8_New_Hexa_Source.md)
+[Source tasks and outputs](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_8_New_Hexa_Source.md)
 
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
@@ -196,7 +196,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 
 ## Source phase TG-9
 
-[Source tasks and outputs](Lifecycle_Source_Coverage/TG_9_New_Hexa_Source.md)
+[Source tasks and outputs](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_9_New_Hexa_Source.md)
 
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|

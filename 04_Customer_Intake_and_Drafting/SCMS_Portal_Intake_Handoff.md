@@ -10,7 +10,7 @@ Status: intake source and mapping reference. The current Web flow and live verif
 
 ## Workbook ownership
 
-The intake question bank is the maintained review register for question wording, choices, units and applicability. The [deliverables workbook](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx) binds the same 699 question IDs to document fields. Its copied question values, automotive presets and source department tags provide traceability. Update intake wording in the question register and use the portal's published catalogue and routing for runtime. Treat qualification limits and compliance applicability as project decisions.
+The intake question bank is the maintained review register for question wording, choices, units and applicability. The [deliverables workbook](../Reference/Supporting_Files/02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx) binds the same 699 question IDs to document fields. Its copied question values, automotive presets and source department tags provide traceability. Update intake wording in the question register and use the portal's published catalogue and routing for runtime. Treat qualification limits and compliance applicability as project decisions.
 
 ## Intended client flow
 
@@ -64,11 +64,11 @@ Question/parameter IDs are unique; no historical numbered-pin or DRG/customer-sp
 
 ## Shared requirement-to-engineering flow
 
-Follow the [canonical customer-baseline drafting flow](../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
+Follow the [canonical customer-baseline drafting flow](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
 
 ## Intake drafting profiles and bindings
 
-The [template bindings JSON](SCMS_Customer_Data_Drafting_Templates.json) retains the ten profile IDs, exact parameter keys, section bindings and render variables. Resolve output classification before any generation. The [document workflow](../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md) owns revision, review and release. Use the approved template header/footer with issuer identity, department, number, revision, date, classification and page fields. Keep customer identity separate and populate signatures only from the actual authorized decision.
+The [template bindings JSON](../Implementation_Data/SCMS_Customer_Data_Drafting_Templates.json) retains the ten profile IDs, exact parameter keys, section bindings and render variables. Resolve output classification before any generation. The [document workflow](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md) owns revision, review and release. Use the approved template header/footer with issuer identity, department, number, revision, date, classification and page fields. Keep customer identity separate and populate signatures only from the actual authorized decision.
 
 | Profile | Where it appears | Binding and boundary |
 |---|---|---|

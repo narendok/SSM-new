@@ -1,8 +1,8 @@
 # Drafting workbook field binding reference
 
-These tables preserve the workbook field inventory. The [document workflow](../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment) maps each source ID to its maintained output. Apply the approved Engineering Blueprint, Finance rules and configured workflow for content, status, approvals and applicability. The source workbook's owner, mandatory and gate columns are review inputs.
+These tables preserve the workbook field inventory. The [document workflow](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment) maps each source ID to its maintained output. Apply the approved Engineering Blueprint, Finance rules and configured workflow for content, status, approvals and applicability. The source workbook's owner, mandatory and gate columns are review inputs.
 
-Use the [intake question register](../04_Customer_Intake_and_Drafting/SCMS_Expanded_Customer_Intake_Question_Bank.xlsx) for the 699 question definitions and units. Resolve bindings by question ID. Presets and standards in source rows are candidates for review. Financial aging, alert, margin, cost variance and invoice-match limits come from the approved settings.
+Use the [intake question register](../Reference/Supporting_Files/04_Customer_Intake_and_Drafting/SCMS_Expanded_Customer_Intake_Question_Bank.xlsx) for the 699 question definitions and units. Resolve bindings by question ID. Presets and standards in source rows are candidates for review. Financial aging, alert, margin, cost variance and invoice-match limits come from the approved settings.
 
 ## DEL-01 Product Requirement Specification (PRS)
 

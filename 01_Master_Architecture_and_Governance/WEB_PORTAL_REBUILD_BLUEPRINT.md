@@ -39,7 +39,7 @@ Keep Overview, Tasks, Projects, Team, Registers, Documents, Approvals, Smart Upl
 | Engineering → Production → QA → Dispatch | Released design and firmware revision, BOM and test plan feed production. Record unit/lot identity and QA disposition before controlled dispatch. |
 | Dispatch → Service → Client | Service receives shipment and as-built identity. Client workspace shows authorized project and delivery updates and opens released Vault documents, applicable visit reports or support tickets. |
 
-See the [lifecycle roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) for track applicability and [intake handoff](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) for field mappings.
+See the [lifecycle roadmap](../07_Lifecycle_and_Engineering/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) for track applicability and [intake handoff](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) for field mappings.
 
 ## The project path
 
@@ -102,15 +102,15 @@ Follow the [Portal Settings Implementation Plan](PORTAL_SETTINGS_IMPLEMENTATION_
 ## Where the detail lives
 
 - [Cross-platform master plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) governs shared product, data and role policy.
-- [Multi-track lifecycle and APQP roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) defines phase/stage mappings, dependencies and schedules.
+- [Multi-track lifecycle and APQP roadmap](../07_Lifecycle_and_Engineering/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) defines phase/stage mappings, dependencies and schedules.
 - [Sample Data and Test Plan](../05_Testing_and_Sample_Data/Sample%20Data%20and%20Test%20Plan.md) owns the fictional fixture and cross-role coverage matrix. Keep protected AIS140 records and restrict cleanup to verified disposable TEST samples.
 - [Project lifecycle roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md) lists current project workflow decisions and open Shared TEST acceptance.
-- [Drafting and document-control workflow](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md) owns document families, revision and release rules.
+- [Drafting and document-control workflow](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md) owns document families, revision and release rules.
 - [Web implementation plan](https://github.com/narendok/ssm-new-web/blob/main/SSM_ONE_WEB_IMPLEMENTATION_PLAN.md) contains implementation detail, regression checkpoints and historical evidence.
 
 ## Shared requirement-to-engineering flow
 
-Follow the [canonical customer-baseline drafting flow](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
+Follow the [canonical customer-baseline drafting flow](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
 
 ## Documents / Shared Vault UI placement
 

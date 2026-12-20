@@ -1,6 +1,6 @@
 # Client Portal and Service Handoff
 
-This plan covers customer-facing records, stage visibility and service actions. The [Master Plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) owns shared authority. The [intake handoff](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) owns technical input bindings, and the [Vault workflow](../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#6-shared-vault-organization-and-client-sharing) owns sharing and revision control.
+This plan covers customer-facing records, stage visibility and service actions. The [Master Plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) owns shared authority. The [intake handoff](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) owns technical input bindings, and the [Vault workflow](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#6-shared-vault-organization-and-client-sharing) owns sharing and revision control.
 
 | Entry or event | Client experience | Shared record and owner |
 |---|---|---|

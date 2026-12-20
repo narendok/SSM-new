@@ -1,7 +1,7 @@
 # HR Automation Flow, Job Profiles & Question Bank Specification
 
-> **Scope:** Complete end-to-end HR recruitment, document issuance, public verification, multi-provider SMTP engine, standardized Job Descriptions/KPIs, Role-Wise Asset & Attire Matrix (`HLPL-AST-REG-01`), 1-Click Onboarding (`HR_HIRE_08`), and Interview Question Bank.  
-> **Companion Master Spec:** For enterprise-wide RBAC role codes (`L0`–`L3`), 11 SOP departments, and `FAC`/`EMF`/`MMF`/`EOL` shop-floor boundaries, see [`SCMS_Master_Role_Architecture_and_Governance.md`](../01_Master_Architecture_and_Governance/SCMS_Master_Role_Architecture_and_Governance.md).  
+> **Scope:** Complete end-to-end HR recruitment, document issuance, public verification, multi-provider SMTP engine, standardized Job Descriptions/KPIs, Role-Wise Asset & Attire Matrix (`HLPL-AST-REG-01`), 1-Click Onboarding (`HR_HIRE_08`), and Interview Question Bank.
+> **Companion Master Spec:** For enterprise-wide RBAC role codes (`L0`–`L3`), 11 SOP departments, and `FAC`/`EMF`/`MMF`/`EOL` shop-floor boundaries, see [`SCMS_Master_Role_Architecture_and_Governance.md`](../Reference/Source_Notes/SCMS_Master_Role_Architecture_and_Governance.md).
 > **Sample / Test Data Policy:** No demo or sample records are stored in this specification. All test/sample data is maintained separately in [`Sample Data and Test Plan.md`](../05_Testing_and_Sample_Data/Sample%20Data%20and%20Test%20Plan.md).
 
 ---
@@ -111,14 +111,14 @@ Detailed Level 1 job profiles are maintained in [`Job Profiles _ Requirement Lev
 1. **Automated Onboarding Kit Generation:** When `HR_LEAD` executes **"1-Click Approve & Onboard"** (`HR_HIRE_08`), the system reads the candidate's assigned granular role code and automatically:
    - Generates the controlled **IT Asset & PPE/ESD Allocation Form (`HLPL-HR-AST-XXXX`)** populated strictly from Section 2's matrix (issuing ESD coats/straps/shoes to `EHW`, `EMF`, `EOL`, `QA`, `STR` electronics staff, while routing industrial PPE to `FAC` and `MMF`).
    - Registers the employee's baseline entry in the **Skill Matrix (`HLPL/F/HR/03`)** with status `TRAINEE_SUPERVISED` until practical station certification is signed off by the respective `L1_LEAD` and `QA_LEAD`.
-2. **Workstation & Jig Login Interlock:** Enforced per Section 1 of [`SCMS_Master_Role_Architecture_and_Governance.md`](../01_Master_Architecture_and_Governance/SCMS_Master_Role_Architecture_and_Governance.md).
+2. **Workstation & Jig Login Interlock:** Enforced per Section 1 of [`SCMS_Master_Role_Architecture_and_Governance.md`](../Reference/Source_Notes/SCMS_Master_Role_Architecture_and_Governance.md).
 
 ---
 
 ## 5. Interview Question Bank Reference
 
-- **Excel Workbook (280 Questions — 35 per role + `Roles & Responsibilities` + `=RAND()` Shuffle Key):** [`HLPL_SSM_Question_Bank_Level1.xlsx`](./HLPL_SSM_Question_Bank_Level1.xlsx)
-- **Markdown Index:** [Level 1 question bank workbook](./HLPL_SSM_Question_Bank_Level1.xlsx)
+- **Excel Workbook (280 Questions — 35 per role + `Roles & Responsibilities` + `=RAND()` Shuffle Key):** [`HLPL_SSM_Question_Bank_Level1.xlsx`](../Reference/Supporting_Files/03_HR_and_People_Operations/HLPL_SSM_Question_Bank_Level1.xlsx)
+- **Markdown Index:** [Level 1 question bank workbook](../Reference/Supporting_Files/03_HR_and_People_Operations/HLPL_SSM_Question_Bank_Level1.xlsx)
 
 ## People forms, reviews and reminders
 

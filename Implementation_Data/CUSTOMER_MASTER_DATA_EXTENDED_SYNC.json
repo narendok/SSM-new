@@ -6,7 +6,7 @@
     "portal_smart_inputs": "C:/Users/Admin/AndroidStudioProjects/SSM-new/ssm-new-web/src/lib/project-smart-inputs.ts",
     "portal_master_spec_sheet": "C:/Users/Admin/AndroidStudioProjects/SSM-new/ssm-new-web/src/components/ProjectMasterSpecSheet.tsx",
     "master_plan": "C:/Users/Admin/AndroidStudioProjects/SSM-new/SSM-Planning/SSM_ONE_MASTER_PLAN.md",
-    "customer_master_table": "SCMS_Expanded_Customer_Intake_Question_Bank.xlsx"
+    "customer_master_table": "../Reference/Supporting_Files/04_Customer_Intake_and_Drafting/SCMS_Expanded_Customer_Intake_Question_Bank.xlsx"
   },
   "summary": "Synchronized conversation outcomes and extended vehicle feature & I/O parameters into the SSM-New Project Master Spec Sheet (PMSS) and smart parameter definitions without using restrictive controller acronyms.",
   "vehicle_application_classes": [
@@ -92,5 +92,5 @@
       "downstream_impact": "Allocates physical CAN transceivers (up to 3 isolated buses), CAN-FD termination, and LIN master transceiver for cabin switch clusters."
     }
   ],
-  "customer_master_table": "SCMS_Expanded_Customer_Intake_Question_Bank.xlsx"
+  "customer_master_table": "../Reference/Supporting_Files/04_Customer_Intake_and_Drafting/SCMS_Expanded_Customer_Intake_Question_Bank.xlsx"
 }

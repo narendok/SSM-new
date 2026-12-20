@@ -3,7 +3,7 @@
 # Sample Data and Test Plan
 
 **Status:** Canonical fictional sample and live-demo acceptance plan; updated 15 November 2026. The inventory Part/opening-balance pack below is deployed to Shared TEST as explicitly fictional fixtures; the broader lifecycle/profile pack remains planned unless a section says otherwise.
-**Authority:** [SSM One Master Plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md); lifecycle context: [Electronics Multi-Track Lifecycle and APQP Roadmap](../01_Master_Architecture_and_Governance/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md). This document owns only fictional fixtures, reset boundaries and repeatable test scenarios. Older crosswalk passages below are historical context and do not supersede the active lifecycle roadmap or master.
+**Authority:** [SSM One Master Plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md); lifecycle context: [Electronics Multi-Track Lifecycle and APQP Roadmap](../07_Lifecycle_and_Engineering/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md). This document owns only fictional fixtures, reset boundaries and repeatable test scenarios. Older crosswalk passages below are historical context and do not supersede the active lifecycle roadmap or master.
 
 ## Shared TEST data retention and acceptance
 
@@ -14,7 +14,7 @@ On the Free plan, avoid repeated bulk reads. After access returns, verify AIS140
 <a id="source-20-purpose-and-boundaries"></a>
 #### Purpose and boundaries
 
-Auto-drafting acceptance is owned by the [consolidated generation and role Docs Vault plan](../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#delivery-and-acceptance). Add a fictional portfolio covering the ten customer-data profiles, applicable deliverables in every TG-0–TG-9 phase, common/operational documents for all configured roles, one lead in multiple departments, genuine sample original files and audit checklist links. Exercise company/lead/policy/source changes, stale drafts, preserved manual edits, superseding revisions, expiry and denied access. Keep results, signatures, certification and business acceptance distinct from generated drafts. Missing profile/stage/question mappings remain explicit gaps rather than invented data.
+Auto-drafting acceptance is owned by the [consolidated generation and role Docs Vault plan](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#delivery-and-acceptance). Add a fictional portfolio covering the ten customer-data profiles, applicable deliverables in every TG-0–TG-9 phase, common/operational documents for all configured roles, one lead in multiple departments, genuine sample original files and audit checklist links. Exercise company/lead/policy/source changes, stale drafts, preserved manual edits, superseding revisions, expiry and denied access. Keep results, signatures, certification and business acceptance distinct from generated drafts. Missing profile/stage/question mappings remain explicit gaps rather than invented data.
 
 Define a small, linked dataset for demonstrating and testing SSM One across web, Android, and backend. Every fixture is synthetic and visibly marked `DEMO_ONLY`. This plan defines the intended sample contents and lifecycle; it does not seed a database or authorize production data changes.
 
@@ -30,7 +30,7 @@ RACI describes work responsibility only. It never grants record access, approval
 
 ### Running-company walkthrough scenarios
 
-Use the [DEMO_ONLY seed pack](SCMS_Full_Lifecycle_Demo_Seed_Pack.json) to inspect these examples. The current fixture configuration controls department routing and stage applicability.
+Use the [DEMO_ONLY seed pack](../Implementation_Data/SCMS_Full_Lifecycle_Demo_Seed_Pack.json) to inspect these examples. The current fixture configuration controls department routing and stage applicability.
 
 - Master intake: customers DEMO-CUS-001 and DEMO-CUS-002, suppliers DEMO-SUP-001 and DEMO-SUP-002, and sample inventory with opening balances.
 - Sales: DEMO-ENQ-01 demonstrates guided requirements and a Draft SOR with no final value. DEMO-OPP-01 demonstrates configured feasibility routing.

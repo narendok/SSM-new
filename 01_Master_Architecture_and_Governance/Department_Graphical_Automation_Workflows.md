@@ -1,7 +1,7 @@
 # Department-Wise Graphical Automation Workflows & Audit Compliance Map
 
 > **Location:** `SSM-Planning/01_Master_Architecture_and_Governance/Department_Automation_Workflows/`
-> **Purpose:** Separates **graphical, step-by-step operational automation workflows** (department by department) from the 17-tab deliverable content matrix ([HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx)).
+> **Purpose:** Separates **graphical, step-by-step operational automation workflows** (department by department) from the 17-tab deliverable content matrix ([HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../Reference/Supporting_Files/02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx)).
 > **Audit Baseline:** Cross-checked against all **13 folders + 8 root files (214 files total)** in `H:\My Drive\Workspace_SSM\SSM Audit Docs new`.
 
 ---
@@ -33,7 +33,7 @@ flowchart LR
 | **6-8. QA & Mfg (`QA`/`EMF`/`EOL`)** | [04_QA_Manufacturing_and_Audit_Compliance_Workflow.md](#top) | `IQC/IPQC/EOL/FQC/PDI -> Calibration/MSA/SPC -> PM/MTBF -> NCR/8D -> 4M Change` | `Quality/` (16) + `Mfg/` (8) |
 | **12. Service & IT (`SIT`)** | [05_Service_RMA_and_IT_Operations_Workflow.md](#top) | `Ticket -> Warranty -> RMA -> Escalation -> Lessons Learned + IT/Cyber` | `Service/` (4) + `IT/` (3) |
 | **11. HR & Ops (`HR`)** | [HR_Automation_Flow_and_Job_Profiles.md](.#top) | `MRF -> Hiring Tracker -> Onboarding -> Asset/ESD Matrix -> EHS/Legal Trackers` | `HR/` (32) + `Ops/` (30) |
-| **2-5. Engineering (`EHW`/`FW`/`SW`/`MECH`)** | [Electronics Multi-Track Lifecycle and APQP Roadmap.md](./Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) | `TG-0..TG-9` & `HW_01..HW_37` multi-track gates + Auto-Draft Matrix `DEL-01..12` | `EHW/` (9) + `FW/` (20) + `SW/` (25) |
+| **2-5. Engineering (`EHW`/`FW`/`SW`/`MECH`)** | [Electronics Multi-Track Lifecycle and APQP Roadmap.md](../07_Lifecycle_and_Engineering/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) | `TG-0..TG-9` & `HW_01..HW_37` multi-track gates + Auto-Draft Matrix `DEL-01..12` | `EHW/` (9) + `FW/` (20) + `SW/` (25) |
 
 ---
 
@@ -330,4 +330,4 @@ flowchart TD
 
 ## Shared requirement-to-engineering flow
 
-Follow the [canonical customer-baseline drafting flow](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
+Follow the [canonical customer-baseline drafting flow](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.

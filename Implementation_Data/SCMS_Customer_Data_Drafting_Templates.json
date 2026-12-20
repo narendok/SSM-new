@@ -18,12 +18,12 @@
 
   "version": "0.1-customer-data-only",
   "status": "IMPLEMENTATION HANDOFF; templates not deployed",
-  "question_bank": "SCMS_Expanded_Customer_Intake_Question_Bank.xlsx",
+  "question_bank": "../Reference/Supporting_Files/04_Customer_Intake_and_Drafting/SCMS_Expanded_Customer_Intake_Question_Bank.xlsx",
   "question_bank_sha256": "ff6e1080f741d2bceffffa3ff7bc38c00310dfac7a99bdd66ad98fd7b47079ed",
   "template_source": {
     "source_id": "SRC-004",
     "file": "Autodrafted Template (Header Footer Reference).docx",
-    "path": "Templates/Autodrafted Template (Header Footer Reference).docx",
+    "path": "../Reference/Supporting_Files/04_Customer_Intake_and_Drafting/Templates/Autodrafted Template (Header Footer Reference).docx",
     "sha256": "8cf0aecb348537d8805d70be54b78f293574ee0bc9b5c9a35eb83dea4600a2d7",
     "role": "Header/footer, logo/branding and page/document metadata reference only; exclude the sample environmental-procedure body.",
     "approval": "Not established",

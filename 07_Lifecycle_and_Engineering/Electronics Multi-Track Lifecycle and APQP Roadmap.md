@@ -165,7 +165,7 @@ Production shipment, service/RMA return or replacement, and R&D evaluation/sampl
 
 ## Document-control alignment
 
-Use the catalogue's [consolidated generation and role Docs Vault plan](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#consolidated-generation-and-role-docs-vault-plan) for role profiles, generation/upload boundaries and TG-0–TG-9 document coverage. Every configured stage binds applicable required/optional profile IDs and exact source revisions. Reconcile conflicting source stage aliases before activation; a missing mapping is visible pending work. Project deliverables and operational/audit documents link into authorized role vaults and the central index without copies. Source changes propose draft updates and preserve approved history; independent review controls phase completion.
+Use the catalogue's [consolidated generation and role Docs Vault plan](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#consolidated-generation-and-role-docs-vault-plan) for role profiles, generation/upload boundaries and TG-0–TG-9 document coverage. Every configured stage binds applicable required/optional profile IDs and exact source revisions. Reconcile conflicting source stage aliases before activation; a missing mapping is visible pending work. Project deliverables and operational/audit documents link into authorized role vaults and the central index without copies. Source changes propose draft updates and preserve approved history; independent review controls phase completion.
 
 The customer-baseline workflow and its retained JSON registry own document families, formats, auto-draft boundaries, uploads and the four top-level department groups: **Common & Standards**, **Internal Projects**, **Client Projects**, and **Department Operations & References**. This lifecycle plan does not add a seven-folder hardware tree or cap the system at twelve templates. A project's PMSS is a structured, versioned project baseline that links approved requirements, track configuration, gate decisions and controlled files; it does not replace native engineering artifacts or the catalogue.
 
@@ -183,25 +183,25 @@ Verify configured task generation, cross-department access, handoff/review decis
 
 [Stage, owner and track reconciliation](Lifecycle_Stage_Owner_and_Track_Mapping.md) records the checked-in matches, phase differences and approval or applicability conflicts. Use the current published Settings revision for live routing. The [recommended configurable defaults](Lifecycle_Stage_Owner_and_Track_Mapping.md#recommended-configurable-defaults) cover ownership splits, dependencies and controlled evidence reuse.
 
-Review inventories preserve 82 source stages, 410 task entries and 163 outputs. Carry confirmed applicability, configured stage ID and owner into the published track. The [review crosswalk](New_Hexa_Stage_Review_Crosswalk.xlsx) tracks unresolved mappings. [Portal settings](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) govern activation.
+Review inventories preserve 82 source stages, 410 task entries and 163 outputs. Carry confirmed applicability, configured stage ID and owner into the published track. The [review crosswalk](../Reference/Supporting_Files/01_Master_Architecture_and_Governance/New_Hexa_Stage_Review_Crosswalk.xlsx) tracks unresolved mappings. [Portal settings](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) govern activation.
 
-- [TG-0 source inventory](Lifecycle_Source_Coverage/TG_0_New_Hexa_Source.md)
-- [TG-1 source inventory](Lifecycle_Source_Coverage/TG_1_New_Hexa_Source.md)
-- [TG-2 source inventory](Lifecycle_Source_Coverage/TG_2_New_Hexa_Source.md)
-- [TG-3 source inventory](Lifecycle_Source_Coverage/TG_3_New_Hexa_Source.md)
-- [TG-4 source inventory](Lifecycle_Source_Coverage/TG_4_New_Hexa_Source.md)
-- [TG-5 source inventory](Lifecycle_Source_Coverage/TG_5_New_Hexa_Source.md)
-- [TG-6 source inventory](Lifecycle_Source_Coverage/TG_6_New_Hexa_Source.md)
-- [TG-7 source inventory](Lifecycle_Source_Coverage/TG_7_New_Hexa_Source.md)
-- [TG-8 source inventory](Lifecycle_Source_Coverage/TG_8_New_Hexa_Source.md)
-- [TG-9 source inventory](Lifecycle_Source_Coverage/TG_9_New_Hexa_Source.md)
+- [TG-0 source inventory](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_0_New_Hexa_Source.md)
+- [TG-1 source inventory](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_1_New_Hexa_Source.md)
+- [TG-2 source inventory](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_2_New_Hexa_Source.md)
+- [TG-3 source inventory](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_3_New_Hexa_Source.md)
+- [TG-4 source inventory](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_4_New_Hexa_Source.md)
+- [TG-5 source inventory](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_5_New_Hexa_Source.md)
+- [TG-6 source inventory](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_6_New_Hexa_Source.md)
+- [TG-7 source inventory](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_7_New_Hexa_Source.md)
+- [TG-8 source inventory](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_8_New_Hexa_Source.md)
+- [TG-9 source inventory](../Reference/01_Master_Architecture_and_Governance/Lifecycle_Source_Coverage/TG_9_New_Hexa_Source.md)
 
 ## Companion references
 
 - [Cross-platform master plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md)
 - [Web portal implementation plan](https://github.com/narendok/ssm-new-web/blob/main/SSM_ONE_WEB_IMPLEMENTATION_PLAN.md)
 - [Android build plan](https://github.com/narendok/SSM-new-app/blob/main/docs/planning/SSM_ONE_ANDROID_BUILD_PLAN.md)
-- [Document catalogue — Auto-Drafting, Audit, and Native Upload Rules](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md)
+- [Document catalogue — Auto-Drafting, Audit, and Native Upload Rules](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md)
 - [Sample Data and Test Plan](../05_Testing_and_Sample_Data/Sample%20Data%20and%20Test%20Plan.md) — concrete fixtures for exercising the lifecycle; sample values do not define required gates or real project facts.
 - [Android backend status snapshot](https://github.com/narendok/SSM-new-app/blob/main/docs/backend-handoff/mobile_backend_contract.json)
 
@@ -213,4 +213,4 @@ The user-approved Shared TEST refresh scope is fictional demo projects only. The
 
 ## Shared requirement-to-engineering flow
 
-Follow the [canonical customer-baseline drafting flow](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
+Follow the [canonical customer-baseline drafting flow](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.

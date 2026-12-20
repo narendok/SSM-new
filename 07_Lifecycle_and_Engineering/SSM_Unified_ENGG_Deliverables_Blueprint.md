@@ -17,7 +17,7 @@ The company master plan governs departments, permissions and approval authority.
 
 PRS review drafts may start from saved selected working requirements; the accepted PRS is aligned to the client-signed and authorized locked baseline. DVP planning links applicable requirements to sourced verification methods and acceptance criteria, separately from actual results. SAR/architecture, key-part selection and tentative BOM use recorded engineering decisions and controlled sources. Intake alone must not fabricate later-stage pinouts, design decisions, part selections, results or release evidence.
 
-The [deliverable ID alignment](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment) resolves workbook IDs to the outputs defined here. Source aliases and example technical limits, including qualification or margin examples, require the approved project requirement, method and revision before use.
+The [deliverable ID alignment](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment) resolves workbook IDs to the outputs defined here. Source aliases and example technical limits, including qualification or margin examples, require the approved project requirement, method and revision before use.
 
 See the [Hardware SOP reference rule](Lifecycle_Stage_Owner_and_Track_Mapping.md#hardware-sop-reference-rule) when SOP and portal stage numbers overlap. Read HW codes cited from the SOP in this blueprint as references to that controlled source.
 
@@ -145,7 +145,7 @@ Source deliverable `DEL-12` maps to E6 (`IUM`) for applicable projects. E5 remai
 | 7. Troubleshooting | Indicator meanings and first-level fault isolation | Released HSI and approved service instructions |
 | 8. Maintenance and support | Inspection intervals, warranty, RMA and escalation | Approved service warranty and escalation policies |
 
-Source references: hardware SOP entries HW_02, HW_28 and HW_35; Service & Support SOP and escalation matrix; [deliverables workbook](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx) tab 12_Install_User_Guide.
+Source references: hardware SOP entries HW_02, HW_28 and HW_35; Service & Support SOP and escalation matrix; [deliverables workbook](../Reference/Supporting_Files/02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx) tab 12_Install_User_Guide.
 
 ### Domain F: Project Control & Learning
 | ID | Deliverable | Purpose | Required TOC / Sections | Key Source Parameters |
@@ -294,7 +294,7 @@ This records content reconciliation, not live engineering acceptance or certific
 
 ## Shared requirement-to-engineering flow
 
-Follow the [canonical customer-baseline drafting flow](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
+Follow the [canonical customer-baseline drafting flow](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
 
 ## Final customer-facing product output
 

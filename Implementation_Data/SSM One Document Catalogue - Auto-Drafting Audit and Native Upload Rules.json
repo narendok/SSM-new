@@ -923,7 +923,7 @@
   "generation_and_role_vault_plan": {
     "updated": "2026-11-10",
     "status": "Consolidated requirements; new source profiles not claimed deployed",
-    "owner_document": "../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#consolidated-generation-and-role-docs-vault-plan",
+    "owner_document": "../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#consolidated-generation-and-role-docs-vault-plan",
     "sources": [
       {
         "path": "References/SCMS Role-Based & Stage-Wise Auto-Drafting Master Specification.docx",

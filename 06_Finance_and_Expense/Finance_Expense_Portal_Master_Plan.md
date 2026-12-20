@@ -1,7 +1,7 @@
 # SSM Finance & Expense Portal — Master Implementation Blueprint
 
 > **Location:** `SSM-Planning/06_Finance_and_Expense/`
-> **Interactive Visual Model:** [`Finance_Expense_Portal_Prototype.html`](Finance_Expense_Portal_Prototype.html) (open directly in any browser to preview all role views, forms, FY dashboards, Activity Log, and PDF voucher printout without modifying production code)
+> **Interactive Visual Model:** [`Finance_Expense_Portal_Prototype.html`](../Reference/Supporting_Files/06_Finance_and_Expense/Finance_Expense_Portal_Prototype.html) (open directly in any browser to preview all role views, forms, FY dashboards, Activity Log, and PDF voucher printout without modifying production code)
 > **Goal:** Upgrade the **Budgets & Expenses** module (`SharedBudgetPresentation.tsx` + `SharedBusinessWorkspace.tsx`) with audit-grade traceability, Amatya-inspired dashboards/controls, and clean Zoho Books accounting handoff—while preserving SSM's existing layout, project/supplier links, travel caps, and Android RPC compatibility.
 >
 > **Portability Note:** All new DB tables, RPC actions, and UI components (`ExpenseDetailDrawer`, `ExpenseAnalyticsPanel`, `ExpenseVoucherPdf`) are self-contained so they drop cleanly into the current sidebar (`Budgets & Expenses`) **or** can be mounted into a standalone fresh Finance portal with zero schema rework.

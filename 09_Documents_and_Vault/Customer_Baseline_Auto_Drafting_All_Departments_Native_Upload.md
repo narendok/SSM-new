@@ -3,11 +3,11 @@
 ## Reading map — two maintained documents
 
 - This document owns customer-baseline/department drafting flow, document control, native upload, audit and Shared Vault behavior.
-- [Unified ENGG Deliverables Blueprint](SSM_Unified_ENGG_Deliverables_Blueprint.md) owns detailed engineering document content and handoffs.
+- [Unified ENGG Deliverables Blueprint](../07_Lifecycle_and_Engineering/SSM_Unified_ENGG_Deliverables_Blueprint.md) owns detailed engineering document content and handoffs.
 - The company master still governs organization, permissions and lifecycle policy; platform plans own implementation/evidence. The retained JSON is a machine-readable family/source registry, not another narrative plan. Reference rows are not mandatory files.
 
 
-> **Purpose:** Complete architectural breakdown of **how auto-drafting works** from graphical requirement capture and client review through the locked **PRS requirements baseline**, covering **company-wide document workflows and departmental drafts** (`EHW`, `SW`, `FW`, `MECH`, `SAL`, `PUR`, `FIN`, `QA/EMF/EOL`, `HR/OPS`, `SIT`, `ADMIN`) alongside the 17-tab hardware/financial matrix ([HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx)).
+> **Purpose:** Complete architectural breakdown of **how auto-drafting works** from graphical requirement capture and client review through the locked **PRS requirements baseline**, covering **company-wide document workflows and departmental drafts** (`EHW`, `SW`, `FW`, `MECH`, `SAL`, `PUR`, `FIN`, `QA/EMF/EOL`, `HR/OPS`, `SIT`, `ADMIN`) alongside the 17-tab hardware/financial matrix ([HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../Reference/Supporting_Files/02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx)).
 
 ---
 
@@ -111,11 +111,11 @@ Rows are record/profile references, not a requirement to export one file each. S
 
 ---
 
-[Stage, owner and track reconciliation](Lifecycle_Stage_Owner_and_Track_Mapping.md) identifies where the same source code has a different phase, role or output in the checked-in registry.
+[Stage, owner and track reconciliation](../07_Lifecycle_and_Engineering/Lifecycle_Stage_Owner_and_Track_Mapping.md) identifies where the same source code has a different phase, role or output in the checked-in registry.
 
 ## 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
-[New Hexa stage review crosswalk](New_Hexa_Stage_Review_Crosswalk.xlsx) lists the 82 source stage rows. Candidate company phases are review aids. Confirm each applicable stage ID, owner and track against the configured lifecycle before adopting a mapping.
+[New Hexa stage review crosswalk](../Reference/Supporting_Files/01_Master_Architecture_and_Governance/New_Hexa_Stage_Review_Crosswalk.xlsx) lists the 82 source stage rows. Candidate company phases are review aids. Confirm each applicable stage ID, owner and track against the configured lifecycle before adopting a mapping.
 
 This table is a source-reference crosswalk, not a competing execution sequence or an adopted stage registry. Section 1 governs the approved drafting order and the master/lifecycle plan governs actual configured stages. Initial architecture/KPA/tentative BOM precede schematic/PCB; later rows may refine them, not postpone their first creation. Source role numbers and HW/Gate aliases do not seed departments or grant permissions. Resolve outstanding source-stage discrepancies before activation.
 
@@ -124,16 +124,16 @@ This table is a source-reference crosswalk, not a competing execution sequence o
 
 | New Hexa Gate (`HW+FW+SW`) | Active Tracks | New Hexa `Gate Exit Deliverable` Scope | Linked Auto-Draft Deliverable / Workflow |
 | :--- | :--- | :--- | :--- |
-| **Gate 0: Kickoff, Technical Feasibility & System Sizing** | `PM`, `EHW`, `MMF`, `FW`, `SW`, `SCM`, `QA`, `OPS` | Project Charter, Feasibility & Prelim Costing (`G0_01`–`G0_05+`), PRS, Quote/Contract Review | `DEL-10` (PRS; legacy CRS alias), `DEL-13` (`Fin Budget`), `DEL-15` (`Sales Quote`), `SAL-01..06`, [Sales Workflow](./Department_Graphical_Automation_Workflows.md) |
+| **Gate 0: Kickoff, Technical Feasibility & System Sizing** | `PM`, `EHW`, `MMF`, `FW`, `SW`, `SCM`, `QA`, `OPS` | Project Charter, Feasibility & Prelim Costing (`G0_01`–`G0_05+`), PRS, Quote/Contract Review | `DEL-10` (PRS; legacy CRS alias), `DEL-13` (`Fin Budget`), `DEL-15` (`Sales Quote`), `SAL-01..06`, [Sales Workflow](../01_Master_Architecture_and_Governance/Department_Graphical_Automation_Workflows.md) |
 | **Gate 1: Concept, Architecture & Interface Freeze** | `EHW`, `FW`, `SW`, `MMF`, `QA` | `PRS`, `SAR`, `HSI`, `PRD`/`SRS`, `02_ESW_SDP`, `03_ESW_SADD`, Enclosure Spec | `DEL-01` (`PRS`), `DEL-02` (`HSI`), `SW-01..03`, `FW-01..02`, `MECH-01` |
-| **Gate 2: Proof of Concept & Subsystem Bring-Up** | `EHW`, `FW`, `SW`, `MMF` | PoC Bring-Up Report, Tentative HW Test Checklist (`T-01..T-11`), Basic Test Code | [Hardware Bring-Up & Tentative HSI Checklist](./Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md), `DEL-03` (`Test Workbook`), `DEL-04` (`FW Pkg`) |
-| **Gate 3: Detailed Engineering & Prototype Tooling** | `EHW`, `MMF`, `FW`, `SW`, `SCM` | `KPA`, `DFMEA`, Schematic/Layout, Final `BOM`, `SW FMEA`, `PR`/`PO` for proto | `DEL-09` (`BOM`), `DEL-11` (`Key Part`), `SW-04`, `FW-03`, `PUR-01..03`, [Purchase Workflow](./Department_Graphical_Automation_Workflows.md) |
-| **Gate 4: Prototype Integration & Alpha Validation** | `EHW`, `FW`, `SW`, `QA` | Alpha Integration, `HW-FW` Functionality Test, `SW` Testing & Verification | `DEL-03`, `DEL-04`, `SW-05`, [Final Validation Plan Part 4](./Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
-| **Gate 5: Design Verification (DV) & Environmental Stress** | `EHW`, `MMF`, `QA`, `FW` | `DVP&R`, EMC/ESD/Thermal/IP67 Lab Reports, `MECH` Leak/Tolerance | `DEL-06` (`DVP&R`), `MECH-02`, [Final Validation Plan Part 4](./Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
+| **Gate 2: Proof of Concept & Subsystem Bring-Up** | `EHW`, `FW`, `SW`, `MMF` | PoC Bring-Up Report, Tentative HW Test Checklist (`T-01..T-11`), Basic Test Code | [Hardware Bring-Up & Tentative HSI Checklist](../07_Lifecycle_and_Engineering/Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md), `DEL-03` (`Test Workbook`), `DEL-04` (`FW Pkg`) |
+| **Gate 3: Detailed Engineering & Prototype Tooling** | `EHW`, `MMF`, `FW`, `SW`, `SCM` | `KPA`, `DFMEA`, Schematic/Layout, Final `BOM`, `SW FMEA`, `PR`/`PO` for proto | `DEL-09` (`BOM`), `DEL-11` (`Key Part`), `SW-04`, `FW-03`, `PUR-01..03`, [Purchase Workflow](../01_Master_Architecture_and_Governance/Department_Graphical_Automation_Workflows.md) |
+| **Gate 4: Prototype Integration & Alpha Validation** | `EHW`, `FW`, `SW`, `QA` | Alpha Integration, `HW-FW` Functionality Test, `SW` Testing & Verification | `DEL-03`, `DEL-04`, `SW-05`, [Final Validation Plan Part 4](../07_Lifecycle_and_Engineering/Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
+| **Gate 5: Design Verification (DV) & Environmental Stress** | `EHW`, `MMF`, `QA`, `FW` | `DVP&R`, EMC/ESD/Thermal/IP67 Lab Reports, `MECH` Leak/Tolerance | `DEL-06` (`DVP&R`), `MECH-02`, [Final Validation Plan Part 4](../07_Lifecycle_and_Engineering/Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
 | **Gate 6: Field Validation, Homologation & Pilot Sign-Off** | `QA`, `EHW`, `FW`, `PM` | Field Trials, Applicable Certification / Homologation Dossier, Pilot Sign-Off | `DEL-06`, `ADM-02` (`Audit Dossier`) |
-| **Gate 7: Pre-Production Pilot & Controlled Launch** | `EMF`, `QA`, `MMF`, `SCM` | `Control Plan`, `PFMEA`, `EOL` Test Jig Specs, Startup Checklist, `FAI` | `DEL-05` (`Jig Pkg`), `QA-02..03`, `MECH-03`, [EOL Jig Specs Part 3](./Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
-| **Gate 8: Industrialization, Part Approval (PPAP) & Ramp-Up** | `QA`, `EMF`, `SCM`, `OPS` | `PPAP`/`PSW`, `MSA`/`SPC`/Calibration, `EOL` Unit Records, `FQC`, `NCR`/`SCAR` | `DEL-07` (`EOL Unit`), `DEL-08` (`NCR/8D`), `QA-04..05`, `PUR-04`, [QA/Mfg Workflow](./Department_Graphical_Automation_Workflows.md) |
-| **Gate 9: Handover, Audit Compliance & Project Closure** | `PM`, `QA`, `OPS`, `SAL`, `FIN` | `PDI`, Install & User Guide, Project P&L Closure, `3-Way Match`, `RMA` Handoff, `LLR` | [`DEL-12` (E6 Installation Manual)](SSM_Unified_ENGG_Deliverables_Blueprint.md#e6-installation-manual-data-bindings), `DEL-13` (`P&L`), `DEL-14` (`3-Way Match`), `SIT-01`, `ADM-02` |
+| **Gate 7: Pre-Production Pilot & Controlled Launch** | `EMF`, `QA`, `MMF`, `SCM` | `Control Plan`, `PFMEA`, `EOL` Test Jig Specs, Startup Checklist, `FAI` | `DEL-05` (`Jig Pkg`), `QA-02..03`, `MECH-03`, [EOL Jig Specs Part 3](../07_Lifecycle_and_Engineering/Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
+| **Gate 8: Industrialization, Part Approval (PPAP) & Ramp-Up** | `QA`, `EMF`, `SCM`, `OPS` | `PPAP`/`PSW`, `MSA`/`SPC`/Calibration, `EOL` Unit Records, `FQC`, `NCR`/`SCAR` | `DEL-07` (`EOL Unit`), `DEL-08` (`NCR/8D`), `QA-04..05`, `PUR-04`, [QA/Mfg Workflow](../01_Master_Architecture_and_Governance/Department_Graphical_Automation_Workflows.md) |
+| **Gate 9: Handover, Audit Compliance & Project Closure** | `PM`, `QA`, `OPS`, `SAL`, `FIN` | `PDI`, Install & User Guide, Project P&L Closure, `3-Way Match`, `RMA` Handoff, `LLR` | [`DEL-12` (E6 Installation Manual)](../07_Lifecycle_and_Engineering/SSM_Unified_ENGG_Deliverables_Blueprint.md#e6-installation-manual-data-bindings), `DEL-13` (`P&L`), `DEL-14` (`3-Way Match`), `SIT-01`, `ADM-02` |
 
 
 ## Optional example — not a default project requirement
@@ -162,7 +162,7 @@ Source IDs resolve to the maintained output below. Apply the listed owner specif
 | DEL-14 | Finance/Purchasing invoice match and payment voucher. Use approved quantity and price policies and retain the vendor original. |
 | DEL-15 | Sales/Finance quotation and costing input. Use approved commercial terms and restrict internal costing. |
 
-See the [ENGG Blueprint](SSM_Unified_ENGG_Deliverables_Blueprint.md#3-master-deliverable-templates-catalogue-all-domains), [Finance Expense plan](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md) and [workbook field binding reference](../02_Backend_and_API_Contracts/Drafting_Workbook_Field_Bindings.md). The [master settings section](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) owns configurable limits.
+See the [ENGG Blueprint](../07_Lifecycle_and_Engineering/SSM_Unified_ENGG_Deliverables_Blueprint.md#3-master-deliverable-templates-catalogue-all-domains), [Finance Expense plan](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md) and [workbook field binding reference](Drafting_Workbook_Field_Bindings.md). The [master settings section](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) owns configurable limits.
 
 ## 4. Document control, native upload, audit and Shared Vault
 
@@ -170,7 +170,7 @@ See the [ENGG Blueprint](SSM_Unified_ENGG_Deliverables_Blueprint.md#3-master-del
 <a id="source-31-ssm-one-document-catalogue--auto-drafting-audit-and-native-upload-rules"></a>
 ### Consolidated generation and role Docs Vault plan
 
-This merged workflow owns generation, document control, native upload and Vault rules. The [master plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) owns organization, permissions and lifecycle policy; the [multi-track roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) owns stage/dependency definitions. The retained JSON registry and reference appendix preserve D01–D38 family IDs. Add versioned document profiles within those families for distinct formats, roles and deliverables; do not create duplicate plans or one mandatory file per family. This is a planning update; source files do not establish deployed template support.
+This merged workflow owns generation, document control, native upload and Vault rules. The [master plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) owns organization, permissions and lifecycle policy; the [multi-track roadmap](../07_Lifecycle_and_Engineering/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) owns stage/dependency definitions. The retained JSON registry and reference appendix preserve D01–D38 family IDs. Add versioned document profiles within those families for distinct formats, roles and deliverables; do not create duplicate plans or one mandatory file per family. This is a planning update; source files do not establish deployed template support.
 
 ### Current draft sequence and Vault loading
 
@@ -183,9 +183,9 @@ Use the approved document-specific editable template, controlled header/footer a
 | Supplied reference | Use in this plan |
 |---|---|
 | [Role and stage drafting specification](../Reference/Exported_Documents/SCMS%20Role-Based%20%26%20Stage-Wise%20Auto-Drafting%20Docs%20Master%20Specification.docx) | Role/document coverage, generation pipeline, variables and audit dossier candidates |
-| [Header and footer template](../04_Customer_Intake_and_Drafting/Templates/Autodrafted%20Template%20%28Header%20Footer%20Reference%29.docx) | Visual source for issuer branding, document metadata, page numbering and approval slots; replace its environmental-procedure body |
-| [Intake drafting profiles](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md#intake-drafting-profiles-and-bindings) and [template bindings](../04_Customer_Intake_and_Drafting/SCMS_Customer_Data_Drafting_Templates.json) | Ten intake-based draft profiles, field provenance, unknown states and limits |
-| [Expanded customer intake](../04_Customer_Intake_and_Drafting/SCMS_Expanded_Customer_Intake_Question_Bank.xlsx) and [intake handoff](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) | Stable questions/parameters, units, conditional branches, role routing, clarification and baseline acceptance |
+| [Header and footer template](../Reference/Supporting_Files/04_Customer_Intake_and_Drafting/Templates/Autodrafted%20Template%20%28Header%20Footer%20Reference%29.docx) | Visual source for issuer branding, document metadata, page numbering and approval slots; replace its environmental-procedure body |
+| [Intake drafting profiles](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md#intake-drafting-profiles-and-bindings) and [template bindings](../Implementation_Data/SCMS_Customer_Data_Drafting_Templates.json) | Ten intake-based draft profiles, field provenance, unknown states and limits |
+| [Expanded customer intake](../Reference/Supporting_Files/04_Customer_Intake_and_Drafting/SCMS_Expanded_Customer_Intake_Question_Bank.xlsx) and [intake handoff](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) | Stable questions/parameters, units, conditional branches, role routing, clarification and baseline acceptance |
 | [Company audit checklist](../Reference/Exported_Documents/Smart%20Company%20document%20management%20system%20audit%20checklist%20.xlsx) | Coverage checklist for Design Development Support, HW, Production & Assembly, OEM audit and AIS140 sheets; individual applicability requires review |
 
 Reconcile references against the latest user decisions and configured lifecycle. The specification's 25 role labels are candidate functions, not 25 departments or a fixed role count. Keep the initial configurable 12-department registry. CFT/PM maps to Operations; DOC_CTRL is a configured document-controller capability, not a required new department. SW_BE/SW_FE/SW_APP are SW role profiles; STR/DSP are Procurement/store/dispatch responsibilities unless explicitly configured otherwise; TST is a testing function shared by QA/execution owners. RND, FAC and LEG map to explicitly configured department scopes. MMF retains the confirmed enclosure/3D stages. One person can hold several authorized department/role assignments.
@@ -309,7 +309,7 @@ Document Control maintains the approved retention and access policy by family/pr
 
 ## Reference appendix — stable families and applicability
 
-The family count remains **38**; historical source coverage remains **89 blocks / 90 source-family links**. The complete family objects, source IDs, overlays and mapping history remain in the [JSON registry](../02_Backend_and_API_Contracts/SSM%20One%20Document%20Catalogue%20-%20Auto-Drafting%20Audit%20and%20Native%20Upload%20Rules.json). These are coverage categories, not a unique-template total or required file count.
+The family count remains **38**; historical source coverage remains **89 blocks / 90 source-family links**. The complete family objects, source IDs, overlays and mapping history remain in the [JSON registry](../Implementation_Data/SSM%20One%20Document%20Catalogue%20-%20Auto-Drafting%20Audit%20and%20Native%20Upload%20Rules.json). These are coverage categories, not a unique-template total or required file count.
 
 <details>
 <summary>Reference tables: roles, lifecycle coverage and family applicability</summary>
@@ -354,7 +354,7 @@ This table describes coverage, not permission to draft every output immediately.
 
 The historical 89 annexure item/note blocks are organized into **38 document/record families** with **90 family-to-source links** because source block B0545 maps to two families; D02 and D04 are clarification-only. A family is a logical group, not one mandatory file. These are coverage counts, not mandatory file counts. Unique subtypes and confidential scopes stay separate; no source requirement is discarded.
 
-Use [the web implementation plan](https://github.com/narendok/ssm-new-web/blob/main/SSM_ONE_WEB_IMPLEMENTATION_PLAN.md) for web delivery order. The full source-block mapping is in [the catalogue JSON](../02_Backend_and_API_Contracts/SSM%20One%20Document%20Catalogue%20-%20Auto-Drafting%20Audit%20and%20Native%20Upload%20Rules.json). The original source inventory is not included in this planning library.
+Use [the web implementation plan](https://github.com/narendok/ssm-new-web/blob/main/SSM_ONE_WEB_IMPLEMENTATION_PLAN.md) for web delivery order. The full source-block mapping is in [the catalogue JSON](../Implementation_Data/SSM%20One%20Document%20Catalogue%20-%20Auto-Drafting%20Audit%20and%20Native%20Upload%20Rules.json). The original source inventory is not included in this planning library.
 
 <a id="source-31-confirmed-master-plan-alignment--1819-october-2026"></a>
 #### Confirmed master-plan alignment — 18–19 October 2026
@@ -440,7 +440,7 @@ All entries below are target/reference families. Actual readiness comes from sav
 <a id="source-31-hardware--rd"></a>
 ##### Hardware / R&D
 
-Engineering document sections, required tables and team handoffs are maintained only in the [Unified ENGG blueprint](SSM_Unified_ENGG_Deliverables_Blueprint.md). This appendix retains the distinct structured asset records below; these do not add mandatory standalone documents.
+Engineering document sections, required tables and team handoffs are maintained only in the [Unified ENGG blueprint](../07_Lifecycle_and_Engineering/SSM_Unified_ENGG_Deliverables_Blueprint.md). This appendix retains the distinct structured asset records below; these do not add mandatory standalone documents.
 
 | Record | Format | Applicability |
 |---|---|---|
