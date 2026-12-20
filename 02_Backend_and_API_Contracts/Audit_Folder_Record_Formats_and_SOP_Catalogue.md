@@ -51,4 +51,4 @@
 
 ## Authority boundary
 
-This is an audit-source inventory, not a new department registry, mandatory-output count or completeness certification. Historical source labels and counts do not authorize RBAC changes. The master plan governs current configurable internal departments; source-to-canonical mapping remains explicit. Use the document catalogue for document-control rules and the Unified ENGG blueprint for engineering output classification. Intake, clarifications and PRS sections are not separate mandatory documents.
+This is an audit-source inventory, not a new department registry, mandatory-output count or completeness certification. Historical source labels and counts do not authorize RBAC changes. The master plan governs current configurable internal departments; source-to-canonical mapping remains explicit. Use the customer-baseline workflow for document-control rules and the Unified ENGG blueprint for engineering output classification. Intake, clarifications and PRS sections are not separate mandatory documents.

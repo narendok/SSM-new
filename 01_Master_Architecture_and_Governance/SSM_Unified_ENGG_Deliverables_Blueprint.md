@@ -13,7 +13,7 @@
 
 This is the active universal engineering-deliverables entry point, including hardware, firmware/software, verification, production and service handoff. The former TCU-03 handoff is consolidated here; both separate local copies were removed as requested. Consolidation does not constitute release approval or verification of source approvals.
 
-The company master plan governs departments, permissions and approval authority. The canonical catalogue retains D01–D38 family IDs; A1–F4 here are blueprint profile identifiers, not replacement families. Map them explicitly. Source-derived numeric limits and standards require the applicable controlled edition, product scope and authorized owner review; they are not universal default pass criteria.
+The company master plan governs departments, permissions and approval authority. The retained JSON family registry preserves D01–D38 IDs; A1–F4 here are blueprint profile identifiers, not replacement families. Map them explicitly. Source-derived numeric limits and standards require the applicable controlled edition, product scope and authorized owner review; they are not universal default pass criteria.
 
 PRS review drafts may start from saved selected working requirements; the accepted PRS is aligned to the client-signed and authorized locked baseline. DVP planning links applicable requirements to sourced verification methods and acceptance criteria, separately from actual results. SAR/architecture, key-part selection and tentative BOM use recorded engineering decisions and controlled sources. Intake alone must not fabricate later-stage pinouts, design decisions, part selections, results or release evidence.
 

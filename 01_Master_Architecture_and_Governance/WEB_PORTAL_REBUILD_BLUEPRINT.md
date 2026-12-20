@@ -79,7 +79,7 @@ Use Settings for template, department, authorization and approved service/expens
 - [Multi-track lifecycle and APQP roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) defines phase/stage mappings, dependencies and schedules.
 - [Sample Data and Test Plan](../05_Testing_and_Sample_Data/Sample%20Data%20and%20Test%20Plan.md) owns the fictional fixture and cross-role coverage matrix. Keep protected AIS140 records and restrict cleanup to verified disposable TEST samples.
 - [Project lifecycle roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md) lists current project workflow decisions and open Shared TEST acceptance.
-- [Document catalogue](../02_Backend_and_API_Contracts/SSM%20One%20Document%20Catalogue%20-%20Auto-Drafting%20Audit%20and%20Native%20Upload%20Rules.md) owns document families, revision and release rules.
+- [Drafting and document-control workflow](Customer_Baseline_Auto_Drafting_All_Departments.md) owns document families, revision and release rules.
 - [Web implementation plan](https://github.com/narendok/ssm-new-web/blob/main/SSM_ONE_WEB_IMPLEMENTATION_PLAN.md) contains implementation detail, regression checkpoints and historical evidence.
 
 ## Shared requirement-to-engineering flow

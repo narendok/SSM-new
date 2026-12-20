@@ -30,7 +30,7 @@ Core system architecture, RBAC, department boundaries, and product lifecycle roa
 Database, RPC, mobile API contracts, and controlled document rules:
 - `Backend Contracts.md` — Backend API & database contracts.
 - `Mobile Backend Contract.json` — Mobile app JSON API contract.
-- `SSM One Document Catalogue - Auto-Drafting Audit and Native Upload Rules.md` & `.json` — Auto-drafting audit & native upload rules.
+- [Customer-baseline workflow](01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md#4-document-control-native-upload-audit-and-shared-vault) — merged auto-drafting, audit, native-upload and Vault rules; [family/source JSON registry](02_Backend_and_API_Contracts/SSM%20One%20Document%20Catalogue%20-%20Auto-Drafting%20Audit%20and%20Native%20Upload%20Rules.json) remains companion data.
 - `Audit_Folder_Record_Formats_and_SOP_Catalogue.md` — Complete catalogue of official HLPL SOPs, matrices, KPI sheets, and record-making formats from `H:\My Drive\Workspace_SSM\SSM Audit Docs new`.
 - `HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx` — 17-tab Excel matrix fixing the exact Content Type (`Auto-Draft`, `Human Entry`, `Native Upload`, `Station Telemetry`, `Blank Until Approved`), 699-parameter mappings, and boundaries for each deliverable (`PRS`, `HSI`, `Test Workbook`, `FW Pkg`, `Jig Pkg`, `DVP&R`, `EOL Unit`, `NCR`, `BOM`, `CRS`, `Key Part Selection`, `Installation & User Guide`, `13_Fin_Budget_PnL`, `14_Fin_3Way_Match_AP`, and `15_Sales_Quote_Costing`).
 
@@ -103,7 +103,7 @@ Yes — this folder now contains everything needed to build the entire SCMS + HR
 | Subject | Maintained authority |
 |---|---|
 | Company, permissions, lifecycle decisions | [Master plan](01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) |
-| Family IDs, templates, review/release and retention | [Document catalogue](02_Backend_and_API_Contracts/SSM%20One%20Document%20Catalogue%20-%20Auto-Drafting%20Audit%20and%20Native%20Upload%20Rules.md) |
+| Family IDs, templates, review/release and retention | [Drafting and document-control workflow](01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md) |
 | Engineering content and handoffs | [Unified ENGG blueprint](01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md) |
 | Selected requirements to departmental drafts | [Customer-baseline workflow](01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md) |
 | AI drafting format for hardware team | Separate Google SSM Auto-Drafting Guide and approved editable template |

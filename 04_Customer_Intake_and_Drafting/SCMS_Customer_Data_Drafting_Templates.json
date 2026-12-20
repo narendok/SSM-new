@@ -10,7 +10,7 @@
     },
     "generation_rule": "Resolve aliases before generation. CRS and PRS identify one canonical record/revision, not duplicate default outputs. Preserve existing IDs, bindings and issued history.",
     "review_rule": "PRS/DVP review drafts may use selected working values; client sign-off, required reviews and authorized baseline lock precede permitted downstream engineering. No automatic approval or release.",
-    "authority": "Customer-baseline blueprint owns flow; catalogue owns document control; Unified ENGG blueprint owns engineering content."
+    "authority": "Customer-baseline workflow owns flow and document control; retained JSON owns stable family/source mappings; Unified ENGG blueprint owns engineering content."
   },
 
   "version": "0.1-customer-data-only",

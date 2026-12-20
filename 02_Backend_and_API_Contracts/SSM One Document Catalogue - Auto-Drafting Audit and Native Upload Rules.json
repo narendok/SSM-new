@@ -10,7 +10,7 @@
     },
     "generation_rule": "Resolve aliases before generation. CRS and PRS identify one canonical record/revision, not duplicate default outputs. Preserve existing IDs, bindings and issued history.",
     "review_rule": "PRS/DVP review drafts may use selected working values; client sign-off, required reviews and authorized baseline lock precede permitted downstream engineering. No automatic approval or release.",
-    "authority": "Customer-baseline blueprint owns flow; catalogue owns document control; Unified ENGG blueprint owns engineering content."
+    "authority": "Customer-baseline workflow owns flow and document control; retained JSON owns stable family/source mappings; Unified ENGG blueprint owns engineering content."
   },
 
   "title": "SSM One Document Catalogue - Auto-Drafting, Audit and Native Upload Rules",
@@ -923,7 +923,7 @@
   "generation_and_role_vault_plan": {
     "updated": "2026-11-10",
     "status": "Consolidated requirements; new source profiles not claimed deployed",
-    "owner_document": "SSM One Document Catalogue - Auto-Drafting Audit and Native Upload Rules.md#consolidated-generation-and-role-docs-vault-plan",
+    "owner_document": "../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md#consolidated-generation-and-role-docs-vault-plan",
     "sources": [
       {
         "path": "References/SCMS Role-Based & Stage-Wise Auto-Drafting Master Specification.docx",
