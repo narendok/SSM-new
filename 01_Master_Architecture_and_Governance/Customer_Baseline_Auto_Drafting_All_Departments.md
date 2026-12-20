@@ -31,7 +31,7 @@ flowchart LR
 
 ---
 
-For the AIS140 path, prepare PRS and DVP planning drafts from the selected working scope, then align them to the client-signed, locked revision. Record architecture and KPA decisions and the tentative BOM for SAR after the existing baseline controls complete. Map schematic, layout and downstream drafts to controlled inputs. Use the [current roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md) for implementation order and acceptance.
+For each applicable project, prepare PRS and DVP planning drafts from the selected working scope, then align them to the client-signed, locked revision. Record architecture and KPA decisions and the tentative BOM for SAR after the existing baseline controls complete. Map schematic, layout and downstream drafts to controlled inputs. Use the [current roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md) for implementation order and acceptance.
 
 ## 2. Departmental drafting candidates and required evidence
 
@@ -41,7 +41,7 @@ For the AIS140 path, prepare PRS and DVP planning drafts from the selected worki
 | `SAL-01` | Enquiry Summary (`INTAKE_SUMMARY`) | Customer info, product category, target volume, timeline | Sales notes | `TG-0` | `SAL` |
 | `SAL-02` | Normalized `CRS` (`DEL-10`) | Selected and applicable parameters, agreed values, units and source clauses; flag unresolved conflicts before lock | Customer baseline acceptance | `TG-0` | `SAL Lead + CLIENT` |
 | `SAL-03` | Clarification List | Auto-extracted `Unknown` / conflicting baseline params | Client clarification answers | `TG-0` | `SAL` |
-| `SAL-04` | Contract Review Record | Scope, standards (`AIS-140`, `IP67`), delivery & warranty clauses | Dept feasibility sign-offs | `TG-0` | `SAL Lead + PM` |
+| `SAL-04` | Contract Review Record | Scope, applicable approved standards and editions, delivery & warranty clauses | Dept feasibility sign-offs | `TG-0` | `SAL Lead + PM` |
 | `SAL-05` | Commercial Quote & Costing (`DEL-15`) | Volume tiers, NRE/lab scope, BOM target rollup | Margin %, selling price (`CLIENT`-hidden) | `TG-0` | `SAL Lead + FIN Lead` |
 | `SAL-06` | Order Monitoring Tracker | PO ref, milestone dispatch schedule | Signed Client PO (`Native Upload`) | `TG-0` | `SAL Lead` |
 
@@ -110,7 +110,7 @@ For the AIS140 path, prepare PRS and DVP planning drafts from the selected worki
 | **Gate 3: Detailed Engineering & Prototype Tooling** | `EHW`, `MMF`, `FW`, `SW`, `SCM` | `KPA`, `DFMEA`, Schematic/Layout, Final `BOM`, `SW FMEA`, `PR`/`PO` for proto | `DEL-09` (`BOM`), `DEL-11` (`Key Part`), `SW-04`, `FW-03`, `PUR-01..03`, [Purchase Workflow](./Department_Graphical_Automation_Workflows.md) |
 | **Gate 4: Prototype Integration & Alpha Validation** | `EHW`, `FW`, `SW`, `QA` | Alpha Integration, `HW-FW` Functionality Test, `SW` Testing & Verification | `DEL-03`, `DEL-04`, `SW-05`, [Final Validation Plan Part 4](./Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
 | **Gate 5: Design Verification (DV) & Environmental Stress** | `EHW`, `MMF`, `QA`, `FW` | `DVP&R`, EMC/ESD/Thermal/IP67 Lab Reports, `MECH` Leak/Tolerance | `DEL-06` (`DVP&R`), `MECH-02`, [Final Validation Plan Part 4](./Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
-| **Gate 6: Field Validation, Homologation & Pilot Sign-Off** | `QA`, `EHW`, `FW`, `PM` | Field Trials, Homologation / `AIS-140` / `AIS-004` Dossier, Pilot Sign-Off | `DEL-06`, `ADM-02` (`Audit Dossier`) |
+| **Gate 6: Field Validation, Homologation & Pilot Sign-Off** | `QA`, `EHW`, `FW`, `PM` | Field Trials, Applicable Certification / Homologation Dossier, Pilot Sign-Off | `DEL-06`, `ADM-02` (`Audit Dossier`) |
 | **Gate 7: Pre-Production Pilot & Controlled Launch** | `EMF`, `QA`, `MMF`, `SCM` | `Control Plan`, `PFMEA`, `EOL` Test Jig Specs, Startup Checklist, `FAI` | `DEL-05` (`Jig Pkg`), `QA-02..03`, `MECH-03`, [EOL Jig Specs Part 3](./Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
 | **Gate 8: Industrialization, Part Approval (PPAP) & Ramp-Up** | `QA`, `EMF`, `SCM`, `OPS` | `PPAP`/`PSW`, `MSA`/`SPC`/Calibration, `EOL` Unit Records, `FQC`, `NCR`/`SCAR` | `DEL-07` (`EOL Unit`), `DEL-08` (`NCR/8D`), `QA-04..05`, `PUR-04`, [QA/Mfg Workflow](./Department_Graphical_Automation_Workflows.md) |
 | **Gate 9: Handover, Audit Compliance & Project Closure** | `PM`, `QA`, `OPS`, `SAL`, `FIN` | `PDI`, Install & User Guide, Project P&L Closure, `3-Way Match`, `RMA` Handoff, `LLR` | `DEL-12` (`User Guide`), `DEL-13` (`P&L`), `DEL-14` (`3-Way Match`), `SIT-01`, `ADM-02` |
