@@ -97,3 +97,15 @@ Yes — this folder now contains everything needed to build the entire SCMS + HR
 - **Sales Intake & Guided 7-Step Wizard:** `04_Customer_Intake_and_Drafting/`
 - **Running-Company Demo & Seed Data:** `05_Testing_and_Sample_Data/`
 - **894-Row Stage & RACI Matrix (`New Hexa Format`):** `07_Exported_Docs_and_References/`
+
+## Document authority — read each rule once
+
+| Subject | Maintained authority |
+|---|---|
+| Company, permissions, lifecycle decisions | [Master plan](01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) |
+| Family IDs, templates, review/release and retention | [Document catalogue](02_Backend_and_API_Contracts/SSM%20One%20Document%20Catalogue%20-%20Auto-Drafting%20Audit%20and%20Native%20Upload%20Rules.md) |
+| Engineering content and handoffs | [Unified ENGG blueprint](01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md) |
+| Selected requirements to departmental drafts | [Customer-baseline workflow](01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md) |
+| AI drafting format for hardware team | Separate Google SSM Auto-Drafting Guide and approved editable template |
+
+Other workflow/source documents reference these authorities. They do not add default documents, automatic approvals or a competing department registry. Historical L0–L3/14-track labels, source numerical interlocks and HW-stage aliases remain mapping inputs, not adopted live rules. Current cleanup is a planning reconciliation; original audit binaries, actual standards applicability, renderer fidelity and runtime migration/role-save-readback acceptance remain separate checks.

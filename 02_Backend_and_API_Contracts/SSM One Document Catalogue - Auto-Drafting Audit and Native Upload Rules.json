@@ -1,4 +1,18 @@
 {
+  "planning_output_policy": {
+    "status": "Planning contract; runtime migration and acceptance not claimed",
+    "primary_requirements_output": "PRS",
+    "aliases": { "CRS": "PRS", "A2": "A5" },
+    "supporting_records": {
+      "INTAKE_SUMMARY": "Portal enquiry view, not a separate mandatory file",
+      "CLARIFICATIONS": "Linked specification-row discussion/change history",
+      "SCOPE_AND_ASSUMPTIONS": "PRS sections, not a separate mandatory file"
+    },
+    "generation_rule": "Resolve aliases before generation. CRS and PRS identify one canonical record/revision, not duplicate default outputs. Preserve existing IDs, bindings and issued history.",
+    "review_rule": "PRS/DVP review drafts may use selected working values; client sign-off, required reviews and authorized baseline lock precede permitted downstream engineering. No automatic approval or release.",
+    "authority": "Customer-baseline blueprint owns flow; catalogue owns document control; Unified ENGG blueprint owns engineering content."
+  },
+
   "title": "SSM One Document Catalogue - Auto-Drafting, Audit and Native Upload Rules",
   "status": "Optimized target/reference, not deployment or a database seed",
   "refined": "2026-10-19",

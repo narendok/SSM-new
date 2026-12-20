@@ -1,7 +1,7 @@
 # HLPL Audit Folder — Official Record Formats, Matrices & SOP Catalogue
 
 > **Source Path:** `H:\My Drive\Workspace_SSM\SSM Audit Docs new`  
-> **Purpose:** Complete reference of every official SOP, record-making format, matrix, KPI sheet, and checklist from the HLPL Audit folder, mapped to the **Locked 14-Track Portal Department Structure** so auto-drafting and record creation never miss an official template.
+> **Purpose:** Complete reference of every official SOP, record-making format, matrix, KPI sheet, and checklist from the HLPL Audit folder, indexed using historical source department labels, subordinate to the current master plan and live canonical department registry so auto-drafting and record creation never miss an official template.
 
 ---
 
@@ -48,3 +48,7 @@
 ## 12. IT & Service (`SIT`)
 - **IT / Cybersecurity:** `Standard Operating Procedure - Cyber Security.docx`, `Cyber Security Policy.docx`, `Hexense Labs Private Limited – Corporate Cybersecurity & Zero Trust  Architecture Policy.docx`
 - **Service / RMA:** `Standard Operating Procedure - Service & Support.docx`, `Escalation Matrix - Service & Support.docx`, `Service Warranty Policy.docx`, `Service_Support_Annual_KPI.xlsx`
+
+## Authority boundary
+
+This is an audit-source inventory, not a new department registry, mandatory-output count or completeness certification. Historical source labels and counts do not authorize RBAC changes. The master plan governs current configurable internal departments; source-to-canonical mapping remains explicit. Use the document catalogue for document-control rules and the Unified ENGG blueprint for engineering output classification. Intake, clarifications and PRS sections are not separate mandatory documents.

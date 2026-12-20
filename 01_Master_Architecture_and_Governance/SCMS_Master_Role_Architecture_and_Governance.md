@@ -1,10 +1,14 @@
 # SCMS Master Role Architecture & Operational Governance Specification
 
+## Current authority and unresolved source mappings
+
+This reference does not override SSM_ONE_MASTER_PLAN.md or the live canonical department IDs and L1-L4 permissions. L0-L3, separate EOL, merged MECH/MMF, in-house SMT and historical department groupings below are source proposals/aliases, not approved migrations. Do not seed, rename, merge or split departments or grant gate overrides from this reference. Follow the master plan pending explicit mapping and approval. Gate changes retain independent authorization and history.
+
 > **Scope:** Enterprise-wide RBAC role taxonomy, organizational hierarchy (`L0`–`L3`), and granular shop-floor & facility role definitions (`FAC`, `EMF`, `MMF`, `EOL`).  
 > **Companion HR Document:** For the **Role-Wise Asset & ESD/PPE Matrix (`HLPL-AST-REG-01`)**, **Standardized JDs/KPIs**, **Question Bank**, and **1-Click Onboarding (`HR_HIRE_08`)**, see [`HR_Automation_Flow_and_Job_Profiles.md`](../03_HR_and_People_Operations/HR_Automation_Flow_and_Job_Profiles.md).  
 > **Sample / Test Data Policy:** No demo or sample records are stored in this specification. All test/sample data is maintained separately in [`Sample Data and Test Plan.md`](../05_Testing_and_Sample_Data/Sample%20Data%20and%20Test%20Plan.md).
 
-## Locked Portal Department Structure (Aligned with `SSM Audit Docs new`)
+## Historical source department structure — requires canonical mapping
 
 - **0:** `ADMIN` — Senior / Admin Management (Executive governance, gate overrides, CapEx)
 - **1:** `SAL` — Sales & Business Development

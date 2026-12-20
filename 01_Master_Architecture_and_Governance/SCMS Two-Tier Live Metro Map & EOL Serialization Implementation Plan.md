@@ -1,11 +1,17 @@
 # SCMS End-to-End Implementation Plan — Full Project Lifecycle (`TG-0` to `TG-9`), 3-Way Manufacturing (`EMF` + `MMF` $\rightarrow$ `EOL`), Shipping & Client Warranty/RMA
 
+## Authority and engineering-flow alignment
+
+This Metro document is a source implementation proposal. Fixed TG-0–TG-9 phase names, canonical department IDs, approval authority and explicit project start come from the current master and multi-track lifecycle, not the source labels or proposed schema below. Numerical risks, mandatory NDA, AEC rules, gate numbering and hardcoded interlocks below require applicable controlled policy and approved configuration; do not implement them as universal defaults. The detailed source table is not an adopted database migration.
+
+Follow the customer-baseline drafting workflow: configurable graphical wizard -> selected PRS and DVP review drafts -> row-by-row client specification-sheet sign-off and required reviews -> authorized baseline lock -> permitted SAR architecture, key-part selection/KPA and tentative BOM -> DFMEA, schematic/PCB and later applicable work. Intake and clarification history are portal records/PRS sections; CRS is the same requirements record, not another required document. Dates, tests, sourcing and releases retain their independent gates.
+
 ## 1. Executive Objective & End-to-End Coverage Confirmation
 
 This plan covers **both** operational tracks in a single unified system architecture—from initial **Sales Inquiry (`TG-0`)** through **R&D Engineering (`TG-1`–`TG-6`)**, **Design Freeze (`TG-7`)**, **3-Way Shop-Floor Manufacturing (`EMF` + `MMF` $\rightarrow$ `EOL`)**, **Final Shipping & Delivery (`TG-8` / `DSP`)**, and **Post-Delivery Client Handover, Warranty & Field RMA (`TG-9` / `SIT`)**:
 
 1. **Track A — Full New Product Development (NPD) Lifecycle (`TG-0` to `TG-9`):** Complete engineering, prototyping, homologation, tooling, pilot run, mass production, dispatch, and post-sales warranty/RMA pipeline for new or modified projects.
-2. **Track B — Repeat-Order Fast-Track (`SAL` $\rightarrow$ `PUR`/`STR` $\rightarrow$ `EMF` + `MMF` $\rightarrow$ `EOL` $\rightarrow$ `DSP` $\rightarrow$ `CLIENT`):** Automatically bypasses `TG-0`–`TG-6` R&D gates when Sales logs a repeat purchase order for an already released/frozen baseline (`TG-7`/`TG-9`), routing directly into material delta-check, shop-floor execution, shipping, and warranty activation.
+2. **Track B — Repeat-Order Fast-Track (`SAL` $\rightarrow$ `PUR`/`STR` $\rightarrow$ `EMF` + `MMF` $\rightarrow$ `EOL` $\rightarrow$ `DSP` $\rightarrow$ `CLIENT`):** Proposes reuse of an already released configuration after explicit authorized repeat-order applicability and delta review. A repeat PO alone never bypasses a gate or starts work. Record the configured not-applicable decisions, preserved baseline/revisions and approvals before eligible manufacturing, shipping or warranty actions.
 3. **Client-Side Portal & Post-Delivery Lifecycle (`CLIENT` + `SIT` + `SAL`):** Extends beyond factory gate dispatch to cover customer milestone sign-offs, live shipment tracking (AWB / e-Way Bill / POD), serialized warranty registration (`HLPL-[PROJ]-SAL-WAR-01`), and 7-step field RMA service tickets (`HLPL-[PROJ]-SIT-RMA-XXXX`).
 
 ---

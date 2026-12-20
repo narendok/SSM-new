@@ -1,5 +1,11 @@
 # Customer data auto drafting pack
 
+## Current output classification — one main PRS
+
+The profile examples in this pack describe available content bindings, not one mandatory standalone file per profile. PRS is the main requirements document; CRS is an alias/review view of that same record and revision. INTAKE_SUMMARY is an enquiry view, CLARIFICATIONS is linked specification-row discussion/change history, and scope/assumptions/targets are PRS sections. Retain legacy profile IDs and issued history for compatibility; resolve aliases before generating outputs so selecting CRS and PRS does not produce duplicates. Optional exports require an explicit applicable request. DVP is a separate verification plan. This classification is a planning rule, not a claim that runtime profile migration is deployed.
+
+PRS and DVP review drafts may use the selected working revision before sign-off. Discuss the selected rows with the client, record revision-linked sign-off and required reviews, then apply authorized baseline lock. The frozen revision remains required for accepted controlled snapshots and downstream engineering. Use the company-wide customer-baseline blueprint for the shared sequence.
+
 Scope: customer-intake content only. Uses the current generic intake bank and supplied Autodrafted template header/footer. Stage/task and later engineering automation remain in SSM-new.
 
 Template reference: Templates/Autodrafted Template (Header Footer Reference).docx. Use it for branding where applicable. The AIS140 reference pack governs the layout of corresponding technical drafts. Populate body content from approved project inputs and relevant controlled sources.
@@ -37,7 +43,7 @@ All templates use the supplied header/footer layout. Bind issuer company/logo, d
 
 ## Customer Enquiry Summary
 
-Template profile: `INTAKE_SUMMARY`. Default output: draft for review.
+Template profile: `INTAKE_SUMMARY`. Default: portal enquiry view; not a separate mandatory document.
 
 ### Customer and enquiry
 
@@ -59,7 +65,7 @@ Completion boundary: Creates a customer enquiry draft; no project activation, fe
 
 ## Normalized Customer Requirement Specification
 
-Template profile: `CRS`. Default output: draft for review.
+Template profile: `CRS`. Default: alias/review view of the main PRS record; not a second requirements document.
 
 ### Purpose and application
 
@@ -85,7 +91,7 @@ Completion boundary: Normalizes customer requirements. Does not establish design
 
 ## Customer Requirement Clarification List
 
-Template profile: `CLARIFICATIONS`. Default output: draft for review.
+Template profile: `CLARIFICATIONS`. Default: linked specification-sheet discussion/change records, not a separate mandatory document.
 
 ### Open questions
 
