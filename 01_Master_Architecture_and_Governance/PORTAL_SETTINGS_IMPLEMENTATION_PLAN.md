@@ -28,6 +28,8 @@ Use one Settings entry in Web. Show categories available to the signed-in person
 
 ## Scope, precedence and history
 
+Where an organization value is missing, use an evidenced industry practice as a configurable suggested default when one is applicable. Record its source, scope and rationale. Company-approved policy and contract requirements take precedence. Review and publish the setting through its configured authority before it governs decisions. Keep mandatory safety, regulatory and approval limits tied to their applicable approved source; if no defensible default is available, flag the setting for review.
+
 - Resolve policy by domain. Finance uses approved transaction terms, then applicable party terms, then organization defaults. Lifecycle uses the project-pinned published revision until an approved change. Access applies all organization, department, project, folder and record restrictions together. Travel overrides must stay within company policy. Show the effective source and revision. Route equal-scope conflicts to review.
 - Distinguish editable master data, published configuration, draft policy and issued record. A saved document draft pins its profile, template and source revisions at creation. On issue or decision, record the exact presented document revision and the policy used for the decision. A change affects future records unless explicitly approved for an in-flight record.
 - Use the existing versioned Draft → Review → Approve → Publish flow where available. Validate references, conflicts, date windows and authorization on the server. Reject stale saves and publishes. Store reason, actors, changed values, effective date, scope and impact. Reverting uses a new reviewed revision.
