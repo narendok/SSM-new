@@ -330,4 +330,4 @@ flowchart TD
 
 ## Shared requirement-to-engineering flow
 
-Follow the [canonical customer-baseline drafting flow](Customer_Baseline_Auto_Drafting_All_Departments.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
+Follow the [canonical customer-baseline drafting flow](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.

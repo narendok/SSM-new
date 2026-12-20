@@ -28,7 +28,7 @@
 
 ## 3. Auto-Drafting vs. Human-Entered Matrix (Audit Formats)
 
-Per `../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md`, **generated drafts must never fabricate test results, measurements, commercial prices, or approvals**:
+Per `../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md`, **generated drafts must never fabricate test results, measurements, commercial prices, or approvals**:
 
 ### A. Auto-Draftable (Pre-filled from Project Inputs, BOM, Stage & RACI)
 - **Engineering & Software (`EHW` / `FW` / `SW`):** `PRD`, `SRS`, `02_ESW_SDP`, `03_ESW_SADD`, `05_ESW_SWRS`, `APQP Checklist.xlsx`, `Hardware Checklist.xlsx` (metadata + requirement parameters + RACI owners).

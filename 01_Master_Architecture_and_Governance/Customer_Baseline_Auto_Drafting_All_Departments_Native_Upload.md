@@ -113,7 +113,7 @@ Rows are record/profile references, not a requirement to export one file each. S
 This table is a source-reference crosswalk, not a competing execution sequence or an adopted stage registry. Section 1 governs the approved drafting order and the master/lifecycle plan governs actual configured stages. Initial architecture/KPA/tentative BOM precede schematic/PCB; later rows may refine them, not postpone their first creation. Source role numbers and HW/Gate aliases do not seed departments or grant permissions. Resolve outstanding source-stage discrepancies before activation.
 
 
-> **Linking Convention:** Relying on filenames alone is fragile. Instead, link documents by **Stable IDs** in document metadata (`New Hexa Gate & Stage Code` + `Matrix/Doc ID`, e.g., `Gate 1 / G1 -> DEL-02 HSI`) plus this source crosswalk, pending verification against the configured lifecycle, from [New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx](../07_Exported_Docs_and_References/New%20Hexa%20Format%20-%20Master%20Lifecycle%20Stages%20%26%20RACI%20Matrix%20(894%20Rows).xlsx) (`HW+FW+SW` sheet, `Stage Code`, `Gate Exit Deliverable`).
+> **Linking Convention:** Relying on filenames alone is fragile. Instead, link documents by **Stable IDs** in document metadata (`New Hexa Gate & Stage Code` + `Matrix/Doc ID`, e.g., `Gate 1 / G1 -> DEL-02 HSI`) plus this source crosswalk, pending verification against the configured lifecycle, from [New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx](../07_Exported_Docs_and_References/New%20Hexa%20Format%20-%20Master%20Lifecycle%20Stages%20%26%20RACI%20Matrix%20%28894%20Rows%29.xlsx) (`HW+FW+SW` sheet, `Stage Code`, `Gate Exit Deliverable`).
 
 | New Hexa Gate (`HW+FW+SW`) | Active Tracks | New Hexa `Gate Exit Deliverable` Scope | Linked Auto-Draft Deliverable / Workflow |
 | :--- | :--- | :--- | :--- |
@@ -139,7 +139,7 @@ For an automotive tracking project, AIS-140 may be an applicable certification r
 <a id="source-31-ssm-one-document-catalogue--auto-drafting-audit-and-native-upload-rules"></a>
 ### Consolidated generation and role Docs Vault plan
 
-This merged workflow owns generation, document control, native upload and Vault rules. The [master plan](SSM_ONE_MASTER_PLAN.md) owns organization, permissions and lifecycle policy; the [multi-track roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) owns stage/dependency definitions. The retained JSON registry and reference appendix preserve D01–D38 family IDs. Add versioned document profiles within those families for distinct formats, roles and deliverables; do not create duplicate plans or one mandatory file per family. This is a planning update; source files do not establish deployed template support.
+This merged workflow owns generation, document control, native upload and Vault rules. The [master plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) owns organization, permissions and lifecycle policy; the [multi-track roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) owns stage/dependency definitions. The retained JSON registry and reference appendix preserve D01–D38 family IDs. Add versioned document profiles within those families for distinct formats, roles and deliverables; do not create duplicate plans or one mandatory file per family. This is a planning update; source files do not establish deployed template support.
 
 ### Current draft sequence and Vault loading
 

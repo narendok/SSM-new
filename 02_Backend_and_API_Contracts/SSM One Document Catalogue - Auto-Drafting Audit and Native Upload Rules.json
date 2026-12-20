@@ -923,7 +923,7 @@
   "generation_and_role_vault_plan": {
     "updated": "2026-11-10",
     "status": "Consolidated requirements; new source profiles not claimed deployed",
-    "owner_document": "../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md#consolidated-generation-and-role-docs-vault-plan",
+    "owner_document": "../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#consolidated-generation-and-role-docs-vault-plan",
     "sources": [
       {
         "path": "References/SCMS Role-Based & Stage-Wise Auto-Drafting Master Specification.docx",
@@ -1091,7 +1091,7 @@
     "authority": "../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md",
     "sources": [
       {
-        "path": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "path": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "sha256": "a11ee062c63462164c44c2bec842cac3b29adf6d886b7d01877b9692679988a8",
         "status": "Current local text; may include uncommitted edits; not live implementation proof"
       },
@@ -1219,235 +1219,235 @@
     "counting_rule": "Keep canonical D01-D38. 89 historical annexure blocks, 90 links; profiles, workflow records, native artifacts and renditions are different counts. Historical other-repository 54-family expansion is not this canonical family registry.",
     "coded_profile_candidate_rows": [
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 33,
         "section": "A. Sales & Commercial (`1 SAL`)",
         "row": "| `SAL-01` | Enquiry Summary (`INTAKE_SUMMARY`) | Customer info, product category, target volume, timeline | Sales notes | `TG-0` | `SAL` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 34,
         "section": "A. Sales & Commercial (`1 SAL`)",
         "row": "| `SAL-02` | Normalized `CRS` (`DEL-10`) | Selected and applicable parameters, agreed values, units and source clauses; flag unresolved conflicts before lock | Customer baseline acceptance | `TG-0` | `SAL Lead + CLIENT` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 35,
         "section": "A. Sales & Commercial (`1 SAL`)",
         "row": "| `SAL-03` | Clarification List | Auto-extracted `Unknown` / conflicting baseline params | Client clarification answers | `TG-0` | `SAL` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 36,
         "section": "A. Sales & Commercial (`1 SAL`)",
         "row": "| `SAL-04` | Contract Review Record | Scope, standards (`AIS-140`, `IP67`), delivery & warranty clauses | Dept feasibility sign-offs | `TG-0` | `SAL Lead + PM` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 37,
         "section": "A. Sales & Commercial (`1 SAL`)",
         "row": "| `SAL-05` | Commercial Quote & Costing (`DEL-15`) | Volume tiers, NRE/lab scope, BOM target rollup | Margin %, selling price (`CLIENT`-hidden) | `TG-0` | `SAL Lead + FIN Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 38,
         "section": "A. Sales & Commercial (`1 SAL`)",
         "row": "| `SAL-06` | Order Monitoring Tracker | PO ref, milestone dispatch schedule | Signed Client PO (`Native Upload`) | `TG-0` | `SAL Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 43,
         "section": "B. Software (`4 SW`) & Firmware (`3 FW`)",
         "row": "| `SW-01` | Product Requirements Doc (`PRD`) | User personas, functional scope, SLA, telemetry/cloud specs | UX wireframes, business sign-off | `TG-1` | `SW Lead + PM` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 44,
         "section": "B. Software (`4 SW`) & Firmware (`3 FW`)",
         "row": "| `SW-02` | Software Requirements Spec (`SRS`) | API contracts, auth, data retention, alert thresholds from `CRS` | Edge-case acceptance criteria | `TG-1` | `SW Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 45,
         "section": "B. Software (`4 SW`) & Firmware (`3 FW`)",
         "row": "| `SW-03` | Functional & API Design Doc | Endpoint list, payload schemas, DB entity map | Sequence diagrams / UI mocks | `TG-1/3` | `SW Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 46,
         "section": "B. Software (`4 SW`) & Firmware (`3 FW`)",
         "row": "| `SW-04` | Software FMEA | Module list & failure-mode skeleton from `SRS` | `S/O/D (RPN)` & mitigation actions | `TG-3` | `SW Lead + QA` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 47,
         "section": "B. Software (`4 SW`) & Firmware (`3 FW`)",
         "row": "| `SW-05` | Testing & Verification Plan/Report | Test case matrix mapped 1:1 to `SRS` requirements | Actual test pass/fail & screenshots | `TG-4/5` | `QA + SW Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 48,
         "section": "B. Software (`4 SW`) & Firmware (`3 FW`)",
         "row": "| `FW-01` | `02_ESW_SDP` (Dev Plan) | MCU/modem targets, milestones, RACI from `CRS` + `PRS` | Resource hours & risk notes | `TG-1` | `FW Lead + PM` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 49,
         "section": "B. Software (`4 SW`) & Firmware (`3 FW`)",
         "row": "| `FW-02` | `03_ESW_SADD` (Architecture) | Peripheral interfaces, CAN/UART/BLE/GNSS blocks from `HSI` | State-machine & memory map | `TG-1/3` | `FW Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 50,
         "section": "B. Software (`4 SW`) & Firmware (`3 FW`)",
         "row": "| `FW-03` | `05_ESW_SWRS` + `04_ESW_DRC` / `06_ESW_CRC` | Firmware requirements & review checklist headers | Code review findings & static analysis | `TG-3/4` | `FW Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 55,
         "section": "C. Mechanical (`5 MECH` / `MMF`)",
         "row": "| `MECH-01` | Enclosure & Mounting Spec | `IP67`/IK rating, max dimensions, weight, connector cutouts from `CRS` | Native 3D CAD (`STEP`/`IGES`) | `TG-1/3` | `MECH Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 56,
         "section": "C. Mechanical (`5 MECH` / `MMF`)",
         "row": "| `MECH-02` | Tolerance, Thermal & Leak Test Plan | Environmental temp/vibration/IP targets from `CRS` | Actual CMM / IP67 chamber readings | `TG-5` | `MECH + QA` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 57,
         "section": "C. Mechanical (`5 MECH` / `MMF`)",
         "row": "| `MECH-03` | Tooling & FAI Dossier | Part rev, cavity/material spec from `BOM` | Vendor mold trial & FAI report (`Native Upload`) | `TG-7/8` | `MECH + QA` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 62,
         "section": "D. Purchase & Stores (`9 PUR`)",
         "row": "| `PUR-01` | Purchase Requisition (`PR`) | Part #, MPN, Qty, Target Cost from `BOM` (`DEL-09`) | Requester justification (if deviation) | `HW_07` / Min-Stock | `PUR + FIN` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 63,
         "section": "D. Purchase & Stores (`9 PUR`)",
         "row": "| `PUR-02` | RFQ & Quote Comparison | Technical specs & required delivery dates from `PR` | Vendor Quotes (`Native Upload`) | `PR Approved` | `PUR Lead + FIN` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 64,
         "section": "D. Purchase & Stores (`9 PUR`)",
         "row": "| `PUR-03` | Controlled Purchase Order (`PO`) | Approved vendor, line items, locked unit price, T&Cs | `PUR Lead` release signature | `Quote Approved` | `PUR Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 65,
         "section": "D. Purchase & Stores (`9 PUR`)",
         "row": "| `PUR-04` | `SCAR` (Supplier Corrective Action) | Supplier, PO #, Part #, defect summary from `NCR` | Vendor 8D root cause (`Native Upload`) | `IQC FAIL` | `QA + PUR Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 70,
         "section": "E. Finance (`10 FIN`)",
         "row": "| `FIN-01` | Project Budget & P&L (`DEL-13`) | Quoted Revenue (`DEL-15`), Feasibility Cost, Live `PO`+Expense rollup | Budget revision approval | `TG-0` / Live | `FIN Lead + ADMIN` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 71,
         "section": "E. Finance (`10 FIN`)",
         "row": "| `FIN-02` | 3-Way Match AP (`DEL-14`) | Locked `PO` + `GRN` (`IQC PASS`) lines & variance check | Vendor Tax Invoice (`Native Upload`), UTR | `GRN + Invoice` | `FIN Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 72,
         "section": "E. Finance (`10 FIN`)",
         "row": "| `FIN-03` | Advance Pay & Expense Voucher | Employee, project code, travel cap & 15/30-day aging status | Original bills/receipts (`Native Upload`) | `Request` | `Manager + FIN` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 77,
         "section": "F. Quality Assurance & Manufacturing (`8 QA` / `6 EMF` / `7 EOL`)",
         "row": "| `QA-01` | `APQP` Checklist | Phase gates (`TG-0..9`), owners & baseline deliverable list | Gate completion evidence & remarks | `TG-0..9` | `QA Lead + PM` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 78,
         "section": "F. Quality Assurance & Manufacturing (`8 QA` / `6 EMF` / `7 EOL`)",
         "row": "| `QA-02` | `Control Plan_.xlsx` | Characteristics, tolerances & sample rules from `CRS`/`PRS` | Actual station inspection records | `TG-7` | `QA + EMF Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 79,
         "section": "F. Quality Assurance & Manufacturing (`8 QA` / `6 EMF` / `7 EOL`)",
         "row": "| `QA-03` | `PFMEA` / `DFMEA` Skeleton | BOM parts & Process Flow (`PFD`) steps | `Severity Ã— Occurrence Ã— Detection (RPN)` | `TG-3/7` | `EHW/EMF + QA` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 80,
         "section": "F. Quality Assurance & Manufacturing (`8 QA` / `6 EMF` / `7 EOL`)",
         "row": "| `QA-04` | `FQC` & `PDI` Checklists | Customer part #, PO #, serial range, label/packing rules from `CRS` | Actual measured values & inspector sign-off | `TG-8/9` | `QA Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 81,
         "section": "F. Quality Assurance & Manufacturing (`8 QA` / `6 EMF` / `7 EOL`)",
         "row": "| `QA-05` | `PPAP` / `PSW` Index | Manifest of released `BOM`, `DVP&R`, `Control Plan`, `MSA`, `SPC` | External lab certs & customer `PSW` sign-off | `TG-8` | `QA Lead + CLIENT` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 86,
         "section": "G. HR, Operations, Service, IT & Senior Management (`11 HR` / `12 SIT` / `0 ADMIN`)",
         "row": "| `HR-01` | `Employee_MRF`, Offer & Asset Sheet | Role, dept, skill matrix & `HR_HIRE_08` Asset/ESD kit | Candidate BGV, signed contract (`Native Upload`) | `Vacancy / Hire` | `HR Lead + ADMIN` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 87,
         "section": "G. HR, Operations, Service, IT & Senior Management (`11 HR` / `12 SIT` / `0 ADMIN`)",
         "row": "| `SIT-01` | Warranty & `RMA` Authorization | Serial/IMEI as-built `FW/HW` rev (`DEL-07`) + dispatch warranty | Field diagnosis, replaced parts, repair sign-off | `Service Ticket` | `SIT Lead` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 99,
         "section": "3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables",
         "row": "| **Gate 0: Kickoff, Technical Feasibility & System Sizing** | `PM`, `EHW`, `MMF`, `FW`, `SW`, `SCM`, `QA`, `OPS` | Project Charter, Feasibility & Prelim Costing (`G0_01`–`G0_05+`), `CRS`, Quote/Contract Review | `DEL-10` (`CRS`), `DEL-13` (`Fin Budget`), `DEL-15` (`Sales Quote`), `SAL-01..06`, [Sales Workflow](./Department_Graphical_Automation_Workflows.md) |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 100,
         "section": "3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables",
         "row": "| **Gate 1: Concept, Architecture & Interface Freeze** | `EHW`, `FW`, `SW`, `MMF`, `QA` | `PRS`, `SAR`, `HSI`, `PRD`/`SRS`, `02_ESW_SDP`, `03_ESW_SADD`, Enclosure Spec | `DEL-01` (`PRS`), `DEL-02` (`HSI`), `SW-01..03`, `FW-01..02`, `MECH-01` |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 102,
         "section": "3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables",
         "row": "| **Gate 3: Detailed Engineering & Prototype Tooling** | `EHW`, `MMF`, `FW`, `SW`, `SCM` | `KPA`, `DFMEA`, Schematic/Layout, Final `BOM`, `SW FMEA`, `PR`/`PO` for proto | `DEL-09` (`BOM`), `DEL-11` (`Key Part`), `SW-04`, `FW-03`, `PUR-01..03`, [Purchase Workflow](./Department_Graphical_Automation_Workflows.md) |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 103,
         "section": "3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables",
         "row": "| **Gate 4: Prototype Integration & Alpha Validation** | `EHW`, `FW`, `SW`, `QA` | Alpha Integration, `HW-FW` Functionality Test, `SW` Testing & Verification | `DEL-03`, `DEL-04`, `SW-05`, [Final Validation Plan Part 4](./Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 104,
         "section": "3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables",
         "row": "| **Gate 5: Design Verification (DV) & Environmental Stress** | `EHW`, `MMF`, `QA`, `FW` | `DVP&R`, EMC/ESD/Thermal/IP67 Lab Reports, `MECH` Leak/Tolerance | `DEL-06` (`DVP&R`), `MECH-02`, [Final Validation Plan Part 4](./Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 106,
         "section": "3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables",
         "row": "| **Gate 7: Pre-Production Pilot & Controlled Launch** | `EMF`, `QA`, `MMF`, `SCM` | `Control Plan`, `PFMEA`, `EOL` Test Jig Specs, Startup Checklist, `FAI` | `DEL-05` (`Jig Pkg`), `QA-02..03`, `MECH-03`, [EOL Jig Specs Part 3](./Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 107,
         "section": "3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables",
         "row": "| **Gate 8: Industrialization, Part Approval (PPAP) & Ramp-Up** | `QA`, `EMF`, `SCM`, `OPS` | `PPAP`/`PSW`, `MSA`/`SPC`/Calibration, `EOL` Unit Records, `FQC`, `NCR`/`SCAR` | `DEL-07` (`EOL Unit`), `DEL-08` (`NCR/8D`), `QA-04..05`, `PUR-04`, [QA/Mfg Workflow](./Department_Graphical_Automation_Workflows.md) |"
       },
       {
-        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md",
+        "source": "01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md",
         "line": 108,
         "section": "3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables",
         "row": "| **Gate 9: Handover, Audit Compliance & Project Closure** | `PM`, `QA`, `OPS`, `SAL`, `FIN` | `PDI`, Install & User Guide, Project P&L Closure, `3-Way Match`, `RMA` Handoff, `LLR` | `DEL-12` (`User Guide`), `DEL-13` (`P&L`), `DEL-14` (`3-Way Match`), `SIT-01`, `ADM-02` |"
