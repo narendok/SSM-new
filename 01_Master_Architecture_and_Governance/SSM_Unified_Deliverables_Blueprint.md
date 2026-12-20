@@ -52,19 +52,35 @@ PRS review drafts may start from saved selected working requirements; the accept
 
 ## 3. Master Deliverable Templates Catalogue (All Domains)
 
-### Domain A: Customer & Project Definition
-| ID | Deliverable | Purpose | Required TOC / Sections | Key Source Parameters |
-| :--- | :--- | :--- | :--- | :--- |
-| **A1** | **Intake Summary** | One-page view of request & open decisions | Customer/project; product/variants; requested functions; interfaces & operating conditions; quantities/timing; constraints; missing/conflicting inputs; next decisions | Customer, application, vehicle/system, variant, voltage/env, I/O, compliance, quantity, schedule, response state |
-| **A2** | **Customer Requirement Specification (CRS)** | Controlled list of customer asks | Scope; definitions; requirement table; assumptions/exclusions; open clarifications; approval/change history | Req ID, original customer wording, value/range/unit, conditions, variant, priority, source location, owner, acceptance intent |
-| **A3** | **Clarification Log** | Close ambiguity & preserve answers | Question register; response/evidence; impact; disposition; linked requirement changes | Clarification ID, req ID, question, reason, response, responder/date, evidence, status, owner, baseline impact |
-| **A4** | **Scope & Assumptions** | Define included/excluded boundaries | Objective; included functions/variants; excluded items; interfaces/responsibilities; assumptions/dependencies; acceptance boundary; open items | Functions, variant applicability, interfaces, customer/supplier roles, exclusions, timing, dependencies |
-| **A5** | **Product Requirement Specification (PRS)** | Engineering baseline for behavior & constraints | Purpose/scope; use case; compliance; functional; electrical; interfaces; mechanical/env; diagnostics/reliability/service; verification; traceability | Approved CRS IDs, values/units/ranges, conditions, voltage, I/O, comm, performance, environment, verification method |
-| **A6** | **Functional Requirements / Target Spec** | Break needs into functions & targets | Functional decomposition; operating modes; I/O; sequence/timing; fault behavior; target-value table; variant deltas; verification links | Function ID, parent req, I/O, state, timing, threshold, unit, tolerance, fault response, variant, priority, status |
-| **A7** | **Feasibility Review Input** | Prepare technical/capacity review | Request summary; capability by discipline; supplier/tooling/capacity; risks; evidence needed; open items; disposition/sign-off | Requirement, tech, component availability, capacity, tooling, cost/schedule inputs, risk, evidence, owner |
-| **A8** | **Quotation Input / Contract Review** | Organize approved scope & commercial inputs | Customer/scope; quantity & schedule; assumptions/exclusions; cost-input references; delivery/warranty/validity; risk & approvals | Customer, product/variant, quantity, target dates, included/excluded work, cost source, currency, terms, approval state |
+### Domain A: One main PRS, with supporting portal records
+
+**Output rule:** PRS is the single main requirements document in this flow. CRS / Customer Requirement Sheet are legacy labels or review views of the same canonical requirements record and revision, not a second mandatory document. The row-by-row specification sheet is its client discussion/sign-off view. Preserve original customer wording, normalized values, sources and history distinctly within that record. Sign-off applies to the exact reviewed revision; subsequent changes require review.
+
+The table below inventories content and record types, not eight mandatory files or process steps:
+
+| Existing ID | Output classification | Destination |
+|---|---|---|
+| A1 | Portal enquiry/intake summary | Enquiry record; PRS context where needed. No separate required document. |
+| A2 | CRS alias of A5 | Same PRS requirements and revision; no duplicate CRS output. |
+| A3 | Portal clarification/discussion/change log | Linked to specification-sheet rows, with relevant open items/history included in PRS. No separate required log document. |
+| A4 | PRS scope/assumptions sections | Notes within PRS, not a separate default file. |
+| A5 | Main signed requirements document: PRS | Includes selected requirements, scope, assumptions, clarifications, source traceability and revision-linked acceptance. |
+| A6 | PRS functional/target sections | Functions, modes, timing and target rows inside PRS unless a separately adopted customer requirement needs another output. |
+| A7 | Internal feasibility review record | Linked portal evidence and decisions; existing review gates remain, without an extra mandatory document. |
+| A8 | Commercial inputs/review record | Existing authorized quotation/contract workflow remains separate; not another requirements document. |
+
+DVP remains the separate linked verification-planning document in Domain D. Flow: graphical intake -> PRS and DVP review drafts -> selected PRS/specification rows discussed and signed off -> required reviews and baseline lock of PRS requirements and DVP planning revision -> SAR architecture and key-part selection -> tentative BOM -> schematic/PCB and later engineering under existing gates. Preserve old IDs as aliases and existing issued records; do not delete history or generate duplicate default files.
 
 ### Domain B: Hardware Engineering
+
+**Engineering sequence:** Domain B starts after the selected PRS requirements and DVP planning revision have completed client sign-off, required reviews and authorized baseline lock, and the existing explicit project-start gate permits engineering. This locks the reviewed requirements and verification plan, not future test results or a production release.
+
+1. Start **SAR / system architecture** with the recorded design or reuse decision.
+2. Perform **key-part selection / KPA** and build the linked **tentative BOM** for that architecture; keep unconfirmed selections and sourcing/costing items visible.
+3. Develop **DFMEA** alongside these design decisions, feeding identified risks and actions back into architecture, parts and verification planning.
+4. Continue **schematic and PCB design**, then their checks and controlled release packages, using those reviewed inputs and existing stage prerequisites. HSI is refined with controlled interface/schematic evidence. Purchasing costing, sourcing and part approvals retain their existing gates; a tentative BOM is not released for purchasing or production.
+
+The B identifiers below are stable profile references, not a mandatory execution order or one mandatory file per row. DFMEA is maintained as design matures; changes to the signed requirements or accepted DVP follow controlled revision/review rather than silently changing the baseline.
 | ID | Deliverable | Purpose | Required TOC / Sections | Key Source Parameters |
 | :--- | :--- | :--- | :--- | :--- |
 | **B1** | **System Architecture / Block Diagram** | Show subsystems & boundaries | System context; blocks; power/data/control paths; interfaces; variant differences; assumptions & references | Functions, power rails, MCU/SoC, sensors/actuators, comm buses, connectors, variant, source revision |
@@ -130,7 +146,7 @@ Use this single prompt with any project source pack (Customer Master Data Table,
 **Role:** Act as a Principal Automotive Electronics Systems, Validation, and Manufacturing Test Engineer.
 **Task:** Using ONLY the supplied approved project inputs (Customer Master Data Table, schematics, BOM, pinouts, PRS, and controlled records), generate the requested deliverables plan and filled templates for `[PROJECT / PRODUCT / CUSTOMER / VARIANT / REVISION / STAGE]`.
 
-**Target Scope:** `[ALL DELIVERABLES (A1–F4) | OR LIST SPECIFIC IDs, e.g., A2, A5, B2, C2, D1, D2, E3, E4]`
+**Target Scope:** `[APPLICABLE DOCUMENT OUTPUTS | OR LIST SPECIFIC IDs, e.g., A5, B2, C2, D1, D2, E3, E4]`. Domain A supporting records are inputs or PRS sections, not separate default outputs. A2 resolves to A5; selecting both produces one PRS, not duplicate files.
 
 #### Mandatory Rules:
 1. **Strict Source Traceability:** For every populated technical, electrical, or commercial value, preserve the parameter/requirement ID, original wording, normalized value and unit, operating condition, variant, and exact source file/tab/cell/page.
