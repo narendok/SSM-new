@@ -197,7 +197,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
-| 78 / G9_01 | G9_01 Project Wrap-up Checklist & Audit Readiness | TG-9 | QA | HW, FW, SW, HW+FW, FW+SW, Full, Ready | All-track closure remains scoped; exclude inapplicable HW, FW, SW or production evidence prerequisites. Track applicability review for prerequisite(s): G8_04, SW_11, FW_13. |
+| 78 / G9_01 | G9_01 Project Wrap-up Checklist & Audit Readiness | TG-9 | QA | HW, FW, SW, HW+FW, FW+SW, Full, Ready | Confirmed planning rule: keep the authorized closure approval on every track and review the evidence required by its approved scope. Software-only uses approved release and acceptance evidence. Ready-made uses delivery and installation acceptance where applicable. For G8_04, SW_11 or FW_13 outside approved scope, record a reviewed Not Applicable decision with its reason. Apply the same rule to other closure evidence. Verify server behavior before activation. |
 | 79 / G9_02 | G9_02 Final Budget Reconciliation & Cost Variance Analysis | TG-9 | HR | HW, FW, SW, HW+FW, FW+SW, Full, Ready | HR seed owner conflicts with Finance ownership of budget reconciliation and cost variance. |
 | 80 / G9_03 | G9_03 Post-Launch Risk Scoring & Residual Risk Assessment | TG-9 | QA | HW, FW, SW, HW+FW, FW+SW, Full, Ready | Registry match. Apply project-specific conditions. |
 | 81 / G9_04 | G9_04 Cross-Functional Retrospective & Lessons Learned | TG-9 | HR | HW, FW, SW, HW+FW, FW+SW, Full, Ready | HR seed may coordinate. Project lead and applicable department owners own F2 engineering lessons and actions. |
