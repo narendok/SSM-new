@@ -177,7 +177,7 @@ Verify configured task generation, cross-department access, handoff/review decis
 
 ### Stage, task and output source inventory
 
-[Stage, owner and track reconciliation](Lifecycle_Stage_Owner_and_Track_Mapping.md) records the checked-in matches, phase differences and approval or applicability conflicts. Use the current published Settings revision for live routing.
+[Stage, owner and track reconciliation](Lifecycle_Stage_Owner_and_Track_Mapping.md) records the checked-in matches, phase differences and approval or applicability conflicts. Use the current published Settings revision for live routing. The [recommended configurable defaults](Lifecycle_Stage_Owner_and_Track_Mapping.md#recommended-configurable-defaults) cover ownership splits, dependencies and controlled evidence reuse.
 
 Review inventories preserve 82 source stages, 410 task entries and 163 outputs. Carry confirmed applicability, configured stage ID and owner into the published track. The [review crosswalk](New_Hexa_Stage_Review_Crosswalk.xlsx) tracks unresolved mappings. [Portal settings](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) govern activation.
 

@@ -14,6 +14,29 @@ All 82 source rows have a checked-in registry match, including the identifier al
 - Engineering deliverables: select by their content, revision and applicable approval. The shared HW numbering cannot equate fixture readiness with firmware release, bench validation with QA qualification, or fabrication files with dispatch and installation.
 - Track dependencies: compare the prerequisite against the selected track and configured lifecycle. If a prerequisite is inapplicable, require an explicit approved resolution before advancing where the server contract requires it. Do not infer that the application already filters all such dependencies.
 
+## Recommended configurable defaults
+
+These are planning defaults for the next reviewed Settings revision. This document preserves the observed registry values in the comparison tables. Configure one accountable owner per stage, separate task owners and reviewers, and an explicit authorized approver where a gate requires one. The defaults reflect the Master Plan and ENGG responsibilities.
+
+| Work | Default routing and approval |
+|---|---|
+| Kickoff, joint feasibility and closure (G0_01, G0_06, G9_06) | Project coordinator routes the work. Sales coordinates customer inputs, each assigned lead owns their feasibility decision, and the configured gate approver authorizes start or closure. HR/Operations may coordinate when assigned. |
+| Mechanical feasibility and enclosure sizing (G0_03) | MECH owns design and fit decisions. MMF owns manufacturing feasibility and reviews process, tooling and capacity where applicable. A lead may assign both departments distinct tasks in the same stage. |
+| Budget reconciliation (G9_02) | FIN owns cost and reconciliation. Sales supplies the approved quote baseline, Purchasing supplies commitments/receipt references, and the project coordinator collects context. |
+| Production line audit and ramp-up (G8_02, G8_04) | EMF owns electronics line execution and production handoff. MMF owns its manufacturing work. QA reviews applicable evidence and disposition. HR may coordinate training. |
+| Lessons learned and archival (G9_04, G9_05) | Project coordinator owns closure coordination. Each applicable artifact owner supplies its controlled revisions and owns its assigned follow-up. |
+| Software rollout and monitoring (SW_11) | SW owns the release and rollout decision. SIT owns operational monitoring and incident intake where assigned. |
+| Regulatory and qualification outputs (HW_27, HW_32, HW_37, G8_01) | QA owns applicable methods, qualification evidence and disposition. EHW supplies engineering and bench evidence. Certification and PPAP level follow approved project applicability. |
+
+### Track prerequisites and evidence reuse
+
+- Use the registry phase as the portal baseline for source phase differences. Maintain the signed PRS/DVP baseline and explicit project-start gate separately. A later stage can refine an existing controlled output without changing where its first draft belongs.
+- Resolve each prerequisite using the project's published track and pinned Settings revision. An applicable predecessor must meet its required decision and evidence. For an inapplicable predecessor, require a documented exclusion or an approved substitute dependency before closing a gate that references it.
+- Hardware-only pilot requires hardware and production evidence. Firmware validation is required when firmware is in scope or the approved baseline depends on an identified existing firmware revision. Software-only and ready-made tracks require their applicable release, deployment and acceptance evidence. Physical EOL, PPAP and manufacturing tasks apply only where the approved scope requires them.
+- Reuse deliverables by exact controlled record and revision. Record variant, compatibility, applicability, evidence owner and any remaining gap. Route reuse to the responsible lead and required QA or gate approver. Create a revision or new output only for a documented delta. Preserve the original approval and evidence history.
+- Resolve colliding hardware references by source namespace and deliverable meaning. Fixture readiness uses E3, test-mode firmware uses C5, bench validation supplies evidence to the applicable test record, and QA qualification uses D1. Dispatch and installation use their own outputs. Use the [deliverable ID alignment](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment) to select the maintained record.
+- Configure durations, sample sizes, tolerances and limits only from approved policy or project evidence. A workbook example remains a candidate until reviewed.
+
 ## Source phase TG-0
 
 [Source tasks and outputs](Lifecycle_Source_Coverage/TG_0_New_Hexa_Source.md)
