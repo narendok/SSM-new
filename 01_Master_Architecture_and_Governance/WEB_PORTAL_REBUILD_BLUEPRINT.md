@@ -55,6 +55,8 @@ See the [lifecycle roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%2
 
 **Requirements and handoffs.** Link customers and all other masters by exact authorized ID; ambiguous aliases remain unresolved. A Client baseline needs agreed values, confirmed department reviews and a customer evidence reference before an independent authorized Admin locks it. A controlled change request records impacts and affected revisions; reopening requirements creates a Draft revision and invalidates prior confirmations. For each project handoff, reference the exact donor fields and revisions, and record receiver acknowledgments, clarifications and due dates. Count only applicable mandatory fields; affected source revisions stale the corresponding acknowledgments.
 
+See the [Client Portal and Service Handoff](../08_Client_and_Service/Client_Portal_and_Service_Handoff.md) for client screens, feedback triggers, Scan / Verify, visits and support.
+
 ## Operational workflows
 
 | Area | Required workflow and controls |

@@ -11,12 +11,14 @@ Start a fresh portal from the [Rebuild Blueprint](../01_Master_Architecture_and_
 | Finance gap analysis and interaction prototypes | [Source material](Post_Plan_Gap_Analysis/) and the active [Finance and Expense plan](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md). |
 | Google source shortcuts | [Local shortcut inventory](Google_Links/README.md). |
 
-## Areas needing an explicit implementation home
+## Where to read the implementation rules
 
-- Client and Service: the company flow names registration, delivery, service and visit reports. Connect the customer approval route, project-stage visibility, Scan/Verify, visit/MOM notification, manual subject/body copy and ticket routing to one concise feature handoff. Point both platform plans to it.
-- People operations: connect training, policy acknowledgement, monthly reviews, feedback and reminders to the existing HR workspace and admin timing rules. Record triggers and configurable timing in one place.
-- Equipment and calibration: connect equipment identity, calibration status, evidence and retest/release checks across Asset, QA, Manufacturing and Engineering. Resolve contract and live status before rollout.
-- Document control: connect each remaining retention/access rule and audit disposition to its authorized owner, configurable policy and verification scenario.
-- Finance: resolve source thresholds through configurable Finance settings and retain separate purchasing, invoice matching and payment approval.
+- [Client and Service](../08_Client_and_Service/Client_Portal_and_Service_Handoff.md) owns customer registration, project visibility, Scan / Verify, visit/MOM and ticket routing.
+- [People forms, reviews and reminders](../03_HR_and_People_Operations/HR_Automation_Flow_and_Job_Profiles.md#people-forms-reviews-and-reminders) owns timing and review flows.
+- [Equipment calibration and maintenance](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#equipment-calibration-and-maintenance-handoff) owns the shared asset and release evidence handoff.
+- [Retention, access and disposition](../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#retention-access-and-disposition) owns lifecycle rules for controlled records.
+- [Master Settings](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) owns configurable defaults, including Finance thresholds.
+
+Use references when exact source wording, evidence, field mappings or revision history affect a decision. Carry confirmed behavior, ownership, approval conditions and acceptance into the owning plan. A source-only rule with unresolved applicability stays a review item.
 
 Source inventory and content scans cover the checked-in non-archive text, spreadsheets and DOCX files. Live Google source revisions and the controlled Hardware SOP revision need separate verification. A source heading or link establishes provenance, not feature acceptance.

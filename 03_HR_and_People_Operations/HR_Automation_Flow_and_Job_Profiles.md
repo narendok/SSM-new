@@ -119,3 +119,11 @@ Detailed Level 1 job profiles are maintained in [`Job Profiles _ Requirement Lev
 
 - **Excel Workbook (280 Questions — 35 per role + `Roles & Responsibilities` + `=RAND()` Shuffle Key):** [`HLPL_SSM_Question_Bank_Level1.xlsx`](./HLPL_SSM_Question_Bank_Level1.xlsx)
 - **Markdown Index:** [Level 1 question bank workbook](./HLPL_SSM_Question_Bank_Level1.xlsx)
+
+## People forms, reviews and reminders
+
+Use People → Forms & Surveys for training records, policy acknowledgement, monthly reviews and employee feedback. The mobile inbox shows assigned forms, due dates and status. A reminder opens the assigned form directly. Save a draft, submit it once, and show reviewer status. Assigned reviewers can accept or return it with comments. Keep each submission tied to the applicable form or policy version.
+
+Use the [Master Settings](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) for admin-owned cadence, due windows, reminder intervals and reviewers. Monthly review and newsletter can start with a monthly cadence. Training follow-up and policy acknowledgement follow the approved assignment trigger and window. No fixed IATF interval is assumed. Use published settings for future assignments and preserve in-flight due dates unless changed explicitly.
+
+At the configured cadence, create an editable newsletter draft from approved project summaries and completed stages. Route the draft to the assigned reviewer. Keep a link to the source projects and approved milestones. Release remains an explicit action.

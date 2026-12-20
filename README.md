@@ -71,6 +71,10 @@ Post-plan gap analysis comparing portal specs against `SSM Audit Docs new`:
 
 - [Finance and Expense implementation plan](06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md) and [screen prototype](06_Finance_and_Expense/Finance_Expense_Portal_Prototype.html).
 
+### [Client and Service](08_Client_and_Service/Client_Portal_and_Service_Handoff.md)
+
+Customer registration, project visibility, Scan / Verify, visits, feedback and support.
+
 ### [Source authority and audit coverage](Reference/README.md)
 
 Use this index to locate controlling plan sections, review remaining source differences and find the local Google shortcuts.

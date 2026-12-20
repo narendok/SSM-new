@@ -147,6 +147,11 @@ Show project economics from linked, traceable inputs: feasibility estimates and 
 
 ## 5. Records, documents and reusable assets
 
+### Equipment calibration and maintenance handoff
+
+Use the canonical Asset ID across Equipment, QA, Engineering and Manufacturing. Register fixture/instrument revision, custody, current maintenance/calibration state, certificate revision and due date. Asset owner maintains the record; QA owns calibration acceptance and disposition of affected evidence. Capture the asset and calibration revision at the time of a measurement. When calibration or maintenance is due or invalid, show the affected work and require the configured disposition before evidence is used for release. Preserve original run and retest history. Settings own approved recurrence and reminder values. Connect the shared asset contract and verify role-based readback and evidence links in TEST before rollout.
+
+
 The customer-baseline workflow and its retained JSON registry own the 38 document families and their mappings. Generate editable drafts from verified project, stage, people and settings data; show provenance and leave unknown/conflicting values for authorized review. An auto-draft is not an approved document.
 
 The [consolidated generation and role Docs Vault plan](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#consolidated-generation-and-role-docs-vault-plan) owns role-wise profiles, TG-0–TG-9 deliverables, customer intake bindings, output formats and audit coverage. Each role's Docs Vault and the central index show the same canonical documents with scoped access. Company, role, policy, template and source-record changes refresh live indexes and flag affected drafts for reviewed regeneration; issued documents keep their original revisions until superseded. Lead/member assignments, RACI, document signers and workspace grouping remain separate configurable relationships. The supplied drafting specification is reconciled to the configured departments and stage IDs; its 25-role count, sample limits and illustrative data do not override Settings. Completion requires profile-by-role/stage coverage and saved-state verification, not a document count.
