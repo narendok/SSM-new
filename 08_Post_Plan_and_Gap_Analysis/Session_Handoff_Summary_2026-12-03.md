@@ -11,7 +11,7 @@
 - **Master Index:** [`README.md`](../README.md)
 - **Role Architecture & TCU-03 Handoff:**
   - [`01_Master_Architecture_and_Governance/SCMS_Master_Role_Architecture_and_Governance.md`](../01_Master_Architecture_and_Governance/SCMS_Master_Role_Architecture_and_Governance.md)
-  - [`01_Master_Architecture_and_Governance/TCU-03_Deliverables_Handoff.md`](../01_Master_Architecture_and_Governance/TCU-03_Deliverables_Handoff.md) (reconciled with `SOP_HLPL_QMSP_HW_001.docx`)
+  - [Unified Deliverables Blueprint](../01_Master_Architecture_and_Governance/SSM_Unified_Deliverables_Blueprint.md) (former TCU-03 handoff consolidated) (reconciled with `SOP_HLPL_QMSP_HW_001.docx`)
   - [`01_Master_Architecture_and_Governance/Android_and_App_Plans_Shortcut.md`](../01_Master_Architecture_and_Governance/Android_and_App_Plans_Shortcut.md)
 - **Auto-Drafting Matrix (13 Tabs, 699 Parameters + Key Part Selection `HW_05`):**
   - [`02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix.xlsx`](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix.xlsx)
