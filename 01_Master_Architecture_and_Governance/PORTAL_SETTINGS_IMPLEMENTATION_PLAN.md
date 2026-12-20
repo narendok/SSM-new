@@ -4,6 +4,9 @@
 
 ## Settings workspace
 
+Use SSM-new Web source as the Settings UI reference. Start from its Organization/Department Configuration, Lifecycle Settings Editor, Expense Settings and Travel Policy screens. Reuse their navigation, form controls, scoped action visibility and draft/publish interaction patterns where applicable. The Planning folder and owning plans define the intended behavior. Review source locally for this UI planning work.
+
+
 Use one Settings entry in Web. Show categories available to the signed-in person, searchable by capability and setting name. In a category show current effective value, inherited source, editable scope, draft value, revision and publication status. Detail shows applicability, owner, audit history and links to the records affected. An authorized editor can preview a draft against a selected project or transaction without changing it. A reviewer sees the diff and rationale. A publisher sees the effective date and affected scope. Settings changes and ordinary operational record actions use their own approval paths.
 
 | Category | What the portal must let authorized users configure | Owner and primary plan |
