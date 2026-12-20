@@ -196,6 +196,13 @@ flowchart TD
 
 ## Published Finance policy and source examples
 
-Read budget utilization alerts, advance aging bands, cost and margin alerts and invoice-match tolerances from [Master Settings](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates). Finance proposes the values and configured approvers review the policy revision. Workbook examples such as 80/100 percent utilization, 15/30 days aging and 10 percent BOM overrun stay as source examples until approved. A missing rule is a configuration review item.
+Read budget utilization alerts, advance aging bands, cost and margin alerts and invoice-match tolerances from [Master Settings](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates). Finance proposes the values and configured approvers review the policy revision. The initial configurable values below are SSM starting points. The budget and aging values use the workbook examples. Before activation, publish the policy through the configured Finance review route. A missing rule is a configuration review item.
+
+| Setting | Initial value and effect |
+|---|---|
+| Budget utilization | 80% warning and 100% critical alert against the approved budget baseline. Count commitments and actuals on a reconciled basis to avoid double-counting a PO and its invoice. The alert does not change the existing spending approval route. |
+| Unsettled advance aging | 15 calendar days for the first aging alert, 30 for escalation, measured after the configured settlement due date. The due date itself follows approved travel and expense policy. |
+| Cost and margin alerts | Flag BOM cost more than 10% above the approved baseline and a negative projected margin. Alerts open a review; commercial decisions use the existing approval route. |
+| Three-way invoice match | Start with zero additional tolerance on billed quantity above the eligible approved and accepted balance, and zero positive unit-price variance from the approved PO. Compare cumulative bills to the remaining eligible quantity. Matched partial bills may proceed through ordinary approval. Apply currency rounding according to configured document precision. Exceptions require an authorized decision and audit reason. |
 
 For invoice settlement, link the approved purchase order, eligible receipt or acceptance evidence and verified supplier invoice. Evaluate configured quantity and price tolerances against the recorded policy revision. Place unresolved mismatches on hold. Any permitted exception requires its reason and an authorized decision before payment.
