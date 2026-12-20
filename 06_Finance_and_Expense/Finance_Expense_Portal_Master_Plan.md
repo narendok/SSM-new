@@ -196,7 +196,7 @@ flowchart TD
 
 ## Finance policy revision 1
 
-**Status:** Draft for Finance review. **Owner:** Finance. **Effective date:** set on publication. **Scope:** budget alerts, advance aging, cost and margin alerts, and three-way invoice matching. This draft supplies initial values for a new policy. If an organization already has a published policy, compare it before proposing a new revision and preserve its current settings until the change is approved.
+**Status:** Draft for Finance review. **Owner:** Finance. **Effective date:** set on publication. **Scope:** budget alerts, advance aging, cost and margin alerts, three-way invoice matching and commercial terms. This draft supplies initial values for a new policy. If an organization already has a published policy, compare it before proposing a new revision and preserve its current settings until the change is approved.
 
 ### Initial settings
 
@@ -210,6 +210,21 @@ Read budget utilization alerts, advance aging bands, cost and margin alerts and 
 | Three-way invoice match | Start with zero additional tolerance on billed quantity above the eligible approved and accepted balance, and zero positive unit-price variance from the approved PO. Compare cumulative bills to the remaining eligible quantity. Matched partial bills may proceed through ordinary approval. Apply currency rounding according to configured document precision. Exceptions require an authorized decision and audit reason. |
 
 For invoice settlement, link the approved purchase order, eligible receipt or acceptance evidence and verified supplier invoice. Evaluate configured quantity and price tolerances against the recorded policy revision. Place unresolved mismatches on hold. Any permitted exception requires its reason and an authorized decision before payment.
+
+### Configurable credit, delivery and supplier advances
+
+Use configurable payment presets and party defaults, following the organization, contact and transaction model documented in [Zoho Books payment terms](https://www.zoho.com/in/books/help/settings/payment-terms.html). Use a separate expected delivery date on the PO, as illustrated by [Zoho Books purchase orders](https://www.zoho.com/us/books/help/purchase-order/basic-functions.html).
+
+| Setting | Starting value and options |
+|---|---|
+| Customer and supplier credit | Net 30 calendar days is the organization starting suggestion. Enable separate Sales and Purchasing defaults. Offer Due on Receipt, Net 15/30/45/60/90, end of month, end of next month and custom terms. Define the base date by policy and contract. Default to invoice date for customer credit and supplier invoice date for supplier credit if the approved terms specify no other base. |
+| PO delivery | Suggest 30 calendar days from PO issue for a new draft. Supplier quotation, contract or approved PO delivery date can replace the suggestion. Keep planned date, committed date and actual receipt distinct; permit applicable line or shipment schedules. |
+| Supplier advance | Start with no automatic advance suggestion where verified terms are absent. Configure none, fixed amount, percentage or milestone instalments by supplier or transaction. Record currency, calculation base, trigger, approval and how the advance is applied to the remaining invoice balance. |
+| Scope and override | Use the approved transaction terms first, then the approved customer or supplier terms, then the organization suggestion. Allow category or sector presets only where configured. Show the source on the draft and route exceptions through the existing approval matrix. |
+
+Save the credit rule, lead time, advance terms, resolved dates and source revision with the approved transaction. A change to a preset applies to future drafts. An approved PO, invoice or contract changes only through the existing amendment process.
+
+Finance SOP reference: Customer billing verifies the customer PO or contract, credit term and delivery evidence before invoice issuance and accounting entry. Supplier payment follows separate verification, authorized approval and accounting review. A configured preset fills draft values and leaves those decisions in their existing route.
 
 ### Review, publication and audit
 
