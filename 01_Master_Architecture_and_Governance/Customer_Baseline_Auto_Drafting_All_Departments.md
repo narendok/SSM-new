@@ -1,21 +1,29 @@
 # Customer Baseline Auto-Drafting Blueprint Across Departments
 
-> **Purpose:** Complete architectural breakdown of **how auto-drafting works** once the **Customer Requirements Baseline (`CRS`)** is locked, covering **all non-hardware and remaining departmental documents** (`SW`, `FW`, `MECH`, `SAL`, `PUR`, `FIN`, `QA/EMF/EOL`, `HR/OPS`, `SIT`, `ADMIN`) alongside the 17-tab hardware/financial matrix ([HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx)).
+> **Purpose:** Complete architectural breakdown of **how auto-drafting works** from graphical requirement capture and client review through the locked **Customer Requirements Baseline (`CRS`)**, covering **all non-hardware and remaining departmental documents** (`SW`, `FW`, `MECH`, `SAL`, `PUR`, `FIN`, `QA/EMF/EOL`, `HR/OPS`, `SIT`, `ADMIN`) alongside the 17-tab hardware/financial matrix ([HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx)).
 
 ---
 
-## 1. How Auto-Drafting Works (Deterministic 5-Step Pipeline)
+## 1. Requirement capture, client sign-off and engineering drafting
+
+The graphical wizard captures the selected requirements and agreed working values; its steps are configurable rather than permanently fixed at seven. Prepare PRS and DVP planning drafts from those saved values and controlled sources. These drafts support review and are not an approved baseline, executed test result or release.
+
+Show only the selected requirements in the canonical specification sheet, row by row, with values, units, conditions, sources and open items. Discuss them with the client and record sign-off against the exact sheet revision. Apply the existing department-review and authorized baseline-lock controls. If review changes a selected value, refresh the affected PRS/DVP draft and preserve revision traceability before treating it as aligned with the signed baseline.
+
+After sign-off and baseline lock, work on SAR by recording the system architecture or reuse decision, key-part selection/KPA and the resulting tentative BOM. Use those engineering decisions as sources rather than inventing them from intake. Continue to schematic, PCB and later engineering through their existing prerequisites, including the applicable Purchasing costing, sourcing and part checks. A tentative BOM is not a purchase or released production BOM.
 
 ```mermaid
 flowchart LR
-    S1["1. Customer Baseline Lock<br/>(Selected and agreed parameters in CRS / DEL-10)"] --> S2["2. Parameter & Revision Binding<br/>(Exact approved baseline + controlled sources; label tentative BOM)"]
-    S2 --> S3["3. Content-Type Guardrails<br/>(Never Fabricate Prices, Readings, Sign-offs)"]
-    S3 --> S4["4. Template & Header/Footer Render<br/>(Controlled ID + 'DRAFT / UNISSUED' Stamp)"]
-    S4 --> S5["5. Human Review & Release<br/>(Prep -> Review -> Approve -> Immutable Rev)"]
+    W["Graphical wizard<br/>Selected requirements and working values"] --> P["PRS + DVP planning drafts"]
+    P --> C["Specification sheet<br/>Selected rows discussed with client"]
+    C --> L["Client sign-off<br/>Existing reviews and baseline lock"]
+    L --> A["SAR work<br/>Architecture and key-part selection"]
+    A --> B["Tentative BOM<br/>Linked to selected parts and requirements"]
+    B --> E["Schematic, PCB and downstream engineering<br/>Existing prerequisite and Purchasing checks"]
 ```
 
 ### Strict Content-Type Guardrails (Audit-Safe)
-1. **`Auto-Draft`:** Deterministically populated from selected, locked `CRS` parameters and controlled project, BOM, role and settings sources appropriate to each document. The 699-entry catalogue supplies candidates. Unselected entries are outside the active review and drafting scope.
+1. **`Auto-Draft`:** Review-only PRS/DVP planning drafts may use the saved selected working revision before client sign-off and must be marked Draft / Unissued. Baseline-controlled downstream drafts use the selected, locked `CRS` revision and controlled project, BOM, role and settings sources appropriate to each document. The 699-entry catalogue supplies candidates. Unselected entries are outside the active review and drafting scope.
 2. **`Human Entry`:** Editable engineering judgment, RPN scores, root-cause 5W, or commercial margin decisions â€” left **explicitly blank/pending** in the initial auto-draft.
 3. **`Native Upload`:** Vendor quotes, vendor tax invoices, NABL calibration certificates, signed customer POs, legal/e-waste manifests â€” **never generated or mocked**.
 4. **`Station Telemetry`:** Live `EOL`, `IPQC`, `DSO`/`PPK2` readings â€” injected only from actual station/instrument logs.
@@ -23,7 +31,7 @@ flowchart LR
 
 ---
 
-For the AIS140 path, generate PRS and DVP from the locked scope. Record architecture and KPA decisions and the tentative BOM for SAR. Map schematic, layout and downstream drafts to controlled inputs. Use the [current roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md) for implementation order and acceptance.
+For the AIS140 path, prepare PRS and DVP planning drafts from the selected working scope, then align them to the client-signed, locked revision. Record architecture and KPA decisions and the tentative BOM for SAR after the existing baseline controls complete. Map schematic, layout and downstream drafts to controlled inputs. Use the [current roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md) for implementation order and acceptance.
 
 ## 2. Departmental drafting candidates and required evidence
 
