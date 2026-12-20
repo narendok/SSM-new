@@ -203,6 +203,22 @@ Do not hide, replace or downgrade an established feature through a role-, enviro
 
 Android implements the same authorized feature behavior using mobile-appropriate layouts; visual structure need not match web. Keep mobile screens focused and avoid duplicating web configuration editors. Read the same saved settings, role profiles, stable IDs and project-pinned revisions through the shared backend contract. The Android plan owns only its mobile interaction and verification details and links back to the shared decisions here and in the lifecycle roadmap.
 
+### Configurable settings and reference updates
+
+Settings is the portal entry point for the published configuration. Each authorised owner edits only the settings in their scope. Treat source identifiers and example values as candidates until reviewed.
+
+| Settings area | Configurable values | Governing plan |
+|---|---|---|
+| Lifecycle & task templates | Published track applicability, stages beneath company phases, dependencies, owner routing, task templates, planned windows and required outputs | [Lifecycle roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) |
+| Customer requirements | Wizard steps, question selection and branching, parameter/unit options and reviewer routing | [Intake handoff](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) |
+| Documents & approvals | Department profiles, template revisions, draft/upload availability and approval routing within the approved authority model | [Document workflow](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md) |
+| Finance & Procurement | Budget utilization alerts, advance aging bands, cost/margin alerts, invoice match tolerances and permitted exceptions | [Finance Expense plan](../08_Post_Plan_and_Gap_Analysis/Finance_Expense_Portal_Master_Plan.md) and approved Finance policy |
+| People & Service | Approved form and assessment cadence, reminder timing, service escalation, and applicable review routes | Department feature plans and approved policy |
+
+Version published settings and audit changes. Show impacted stages, task templates, profiles or sources before applying a change. Pin in-flight work to its existing configuration unless a reviewed change explicitly revises it. Existing sign-offs, actual results, issued revisions and audit history remain immutable. Settings cannot bypass required access checks, baseline sign-off, project start, evidence, independent approval or release gates. Product limits use approved requirement and test revisions.
+
+For each reference update, record the source version and exact row/tab or stable ID, review its applicability and map it to the owning Markdown section. Resolve discrepancies with the accountable owner before publishing. For an approved planning change, update the owning rule and affected maintained workbook bindings in the same change. Preserve the original source export and the previous controlled revision. Unknown stage mappings or limits remain open for review.
+
 ## 7. Security, test data and rollout
 
 RACI is separate from access and signer authority. Enforce organization membership, department/project scope, capability, record/file visibility and signer authority on the server. Use private storage and verified file metadata. Validate role denials and avoid exposing restricted HR, Finance, client or IT details through summaries and cross-department ticket requests.

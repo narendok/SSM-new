@@ -135,6 +135,30 @@ This table is a source-reference crosswalk, not a competing execution sequence o
 
 For an automotive tracking project, AIS-140 may be an applicable certification reference when the approved project scope, market and controlled standard edition require it. Another project uses its own applicable standards or an authorized not-applicable decision. This example does not fix the project name, impose certification on every project, supply test limits, or establish compliance.
 
+### Deliverable ID alignment
+
+Source IDs resolve to the maintained output below. Apply the listed owner specification for content and the published workflow for applicability, routing and revision. Source aliases, tabs and mixed bundles do not create additional default documents.
+
+| Source ID | Maintained output or reference |
+|---|---|
+| DEL-01 | ENGG Domain A, the main PRS |
+| DEL-02 | ENGG B2, HSI |
+| DEL-03 | ENGG D2, combined bring-up and EOL test workbook |
+| DEL-04 | ENGG C2/C5, firmware release and applicable test-mode handoff |
+| DEL-05 | ENGG E3, production station and fixture package |
+| DEL-06 | ENGG D1, DVP plan and evidence-backed verification results. Drafting fills only the plan. |
+| DEL-07 | ENGG E4, unit test record and evidence |
+| DEL-08 | ENGG E4, linked NCR and retest history retaining original failure |
+| DEL-09 | ENGG B6, controlled BOM and variant data. Costing and Purchasing status use approved linked records. |
+| DEL-10 | Review view of DEL-01/PRS. CRS is a legacy alias, linked clarifications are portal history. |
+| DEL-11 | ENGG B4, key-part analysis feeding the tentative BOM |
+| DEL-12 | ENGG E6, installation and user manual. E5 remains the separate Quick-Start output. |
+| DEL-13 | Finance Project P&L. Reuse quote, feasibility estimate and actual spend sources. |
+| DEL-14 | Finance/Purchasing invoice match and payment voucher. Use approved quantity and price policies and retain the vendor original. |
+| DEL-15 | Sales/Finance quotation and costing input. Use approved commercial terms and restrict internal costing. |
+
+See the [ENGG Blueprint](SSM_Unified_ENGG_Deliverables_Blueprint.md#3-master-deliverable-templates-catalogue-all-domains), [Finance Expense plan](../08_Post_Plan_and_Gap_Analysis/Finance_Expense_Portal_Master_Plan.md), [Finance source gap record](../08_Post_Plan_and_Gap_Analysis/Financial_Project_Analysis_and_Audit_Gap_Plan.md) and [workbook field binding reference](../02_Backend_and_API_Contracts/Drafting_Workbook_Field_Bindings.md). The [master settings section](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) owns configurable limits.
+
 ## 4. Document control, native upload, audit and Shared Vault
 
 <a id="source-31"></a>

@@ -175,6 +175,21 @@ QA confirms certification applicability and genuine component/product evidence f
 
 Verify configured task generation, cross-department access, handoff/review decisions, draft/upload and revision reuse through the sample test plan. Platform implementation and deployment status belong in the web and Android plans; historical test counts are not current acceptance claims.
 
+### Stage, task and output source inventory
+
+Review inventories preserve 82 source stages, 410 task entries and 163 outputs. Carry confirmed applicability, configured stage ID and owner into the published track. The [review crosswalk](New_Hexa_Stage_Review_Crosswalk.xlsx) tracks unresolved mappings. [Portal settings](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) govern activation.
+
+- [TG-0 source inventory](Lifecycle_Source_Coverage/TG_0_New_Hexa_Source.md)
+- [TG-1 source inventory](Lifecycle_Source_Coverage/TG_1_New_Hexa_Source.md)
+- [TG-2 source inventory](Lifecycle_Source_Coverage/TG_2_New_Hexa_Source.md)
+- [TG-3 source inventory](Lifecycle_Source_Coverage/TG_3_New_Hexa_Source.md)
+- [TG-4 source inventory](Lifecycle_Source_Coverage/TG_4_New_Hexa_Source.md)
+- [TG-5 source inventory](Lifecycle_Source_Coverage/TG_5_New_Hexa_Source.md)
+- [TG-6 source inventory](Lifecycle_Source_Coverage/TG_6_New_Hexa_Source.md)
+- [TG-7 source inventory](Lifecycle_Source_Coverage/TG_7_New_Hexa_Source.md)
+- [TG-8 source inventory](Lifecycle_Source_Coverage/TG_8_New_Hexa_Source.md)
+- [TG-9 source inventory](Lifecycle_Source_Coverage/TG_9_New_Hexa_Source.md)
+
 ## Companion references
 
 - [Cross-platform master plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md)

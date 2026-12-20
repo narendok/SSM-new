@@ -86,6 +86,8 @@ Historical logs, superseded implementation plans, and workspace restore scripts 
 3. Follow the [drafting, native upload and Vault workflow](01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md) for document behavior. Use the [ENGG blueprint](01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md) for engineering content.
 4. Verify in isolated TEST with the [sample and acceptance plan](05_Testing_and_Sample_Data/Sample%20Data%20and%20Test%20Plan.md). Use the platform implementation plans for current acceptance evidence. The source workbooks, exports, and dated reconciliation are reference material.
 
+For implementation coverage, use the [lifecycle source inventory](01_Master_Architecture_and_Governance/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md#stage-task-and-output-source-inventory), [deliverable alignment table](01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment) and [configurable settings](01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates).
+
 ## Document authority — read each rule once
 
 | Subject | Maintained authority |

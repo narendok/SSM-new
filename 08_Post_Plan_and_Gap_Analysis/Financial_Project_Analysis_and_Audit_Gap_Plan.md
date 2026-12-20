@@ -9,10 +9,10 @@
 
 | Area | Current State (`ssm-new-web` & Plans) | Audit Folder Reference | Remaining Gap & Solution Plan |
 | :--- | :--- | :--- | :--- |
-| **Department Budgets & Travel Caps** | `DepartmentBudgetsWorkspace.tsx` tracks allocations, expense requests, travel caps & settlements. | `Standard Operating Procedure - Fianance.docx` | Add **budget burn-rate alerts** (80% / 100% threshold) and **FY/Quarterly rollover** rules. |
-| **Advance Pay & Expense Claims** | Direct expense reimbursement & settlement flow exists. | `Expenses Claim and advance pay request format template.xlsx` | Add **Advance Pay Request → Settlement Reconciliation** (track unadjusted advance aging > 15/30 days and block duplicate advances). |
+| **Department Budgets & Travel Caps** | `DepartmentBudgetsWorkspace.tsx` tracks allocations, expense requests, travel caps & settlements. | `Standard Operating Procedure - Fianance.docx` | Add **budget burn-rate alerts** with approved configurable thresholds and **FY/Quarterly rollover** rules. |
+| **Advance Pay & Expense Claims** | Direct expense reimbursement & settlement flow exists. | `Expenses Claim and advance pay request format template.xlsx` | Add **Advance Pay Request → Settlement Reconciliation** (track unadjusted advance aging by approved configurable bands and block duplicate advances). |
 | **Project Financial Roll-Up (P&L)** | `DepartmentFeasibilityEstimate` captures preliminary BOM, tooling CapEx, consumables, and lab fees; `DualLifecycleSmartBOMWorkspace` tracks BOM cost. | `HLPL_Company_KPIs_2026.xlsx`, `Process KPIs - HLPL.xlsx` | Build a **Project Financial Analysis** panel: **Quoted Value (`SAL`) vs. Estimated Cost (Feasibility) vs. Actual Cost (`PO`s + Approved Expenses + Lab/Tooling)** → Gross Margin % & Cost Variance alerts. |
-| **3-Way Match AP (`PO ↔ GRN ↔ Invoice`)** | Specified in Master Role Architecture, partial procurement flows exist. | `Purchase-Requisition-Form.docx.pdf`, `Supplier Performance & Rating Scorecard.xlsx` | Enforce **3-Way Match Variance Gate** (`FIN` cannot settle invoice if Qty/Price deviates from `PO` + `GRN` beyond tolerance). |
+| **3-Way Match AP (`PO ↔ GRN ↔ Invoice`)** | Specified in Master Role Architecture, partial procurement flows exist. | `Purchase-Requisition-Form.docx.pdf`, `Supplier Performance & Rating Scorecard.xlsx` | Enforce **3-Way Match Variance Gate** (`FIN` cannot settle invoice if Qty/Price deviates from `PO` + `GRN` beyond the approved configurable invoice-match tolerance). |
 
 ---
 

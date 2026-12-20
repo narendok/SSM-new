@@ -17,6 +17,8 @@ The company master plan governs departments, permissions and approval authority.
 
 PRS review drafts may start from saved selected working requirements; the accepted PRS is aligned to the client-signed and authorized locked baseline. DVP planning links applicable requirements to sourced verification methods and acceptance criteria, separately from actual results. SAR/architecture, key-part selection and tentative BOM use recorded engineering decisions and controlled sources. Intake alone must not fabricate later-stage pinouts, design decisions, part selections, results or release evidence.
 
+The [deliverable ID alignment](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment) resolves workbook IDs to the outputs defined here. Source aliases and example technical limits, including qualification or margin examples, require the approved project requirement, method and revision before use.
+
 ## 1. How to Use This Unified Plan
 
 1. **Identify Project & Scope:** Specify `Product`, `Customer`, `Variant`, `Hardware/PCB/FW Revision`, and `Target Deliverables` (full suite or selected subset).
