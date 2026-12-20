@@ -50,7 +50,7 @@ The controlled Hardware SOP is the primary source for hardware work meaning, eng
 | HW_32, qualification report | D1 qualification evidence | HW_32 bench functional validation. QA reviews its applicability before using bench evidence for qualification. |
 | HW_35, hardware release and handover | B8 release record and applicable E4/E7 handover evidence; E6 manual separately | HW_35 final fabrication and panel package, B7. |
 
-Store the source document and revision with each SOP clause or stage reference. Use the stable portal stage ID for workflow state and the correct ENGG deliverable ID for the output. This preserves traceability when the same number appears in more than one source.
+Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) using a reviewed revision. Store the source document and revision with each SOP clause or stage reference. Use the stable portal stage ID for workflow state and the correct ENGG deliverable ID for the output. This preserves traceability when the same number appears in more than one source.
 
 ## Source phase TG-0
 
