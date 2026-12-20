@@ -33,6 +33,8 @@ This repository contains the SSM One portal plans, backend contracts, build refe
 
 ## Portal build order
 
+Start the full rebuild with the [company management coverage map](01_Master_Architecture_and_Governance/WEB_PORTAL_REBUILD_BLUEPRINT.md#company-management-coverage). It links each department to the plan governing its work, requests, approvals, timing and dashboard evidence.
+
 Use the [Portal Settings Implementation Plan](01_Master_Architecture_and_Governance/PORTAL_SETTINGS_IMPLEMENTATION_PLAN.md) to find each setting and its owning feature plan.
 
 1. Start with the [Web Portal Rebuild Blueprint](01_Master_Architecture_and_Governance/WEB_PORTAL_REBUILD_BLUEPRINT.md). Use the [master plan](01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#document-map--one-owner-per-topic) for shared product decisions.

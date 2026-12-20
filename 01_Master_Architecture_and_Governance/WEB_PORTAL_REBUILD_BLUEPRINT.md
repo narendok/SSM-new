@@ -88,6 +88,35 @@ Use Settings for template, department, authorization and approved service/expens
 4. Use the document-specific AIS140 reference layout with editable content, consistent fonts, margins and tables, and configurable header/footer metadata. Populate ID, author, revision, dates and approval from actual records.
 5. Keep the canonical D01–D38 families and one versioned profile registry for role Vaults, manual uploads and draft choosers. Leads manage their permitted department profiles; new common or cross-department types need governance review. Preserve issued revisions and exact reuse lineage. Flag impacted drafts for reviewed regeneration when their sources change.
 
+## Company management coverage
+
+Provide the shared work, request and approval records below in the appropriate department workspace. Link detailed rules to their owning plan. A dashboard is a scoped view of those records and uses the same permissions as the underlying action.
+
+| Department or audience | Work and handoff | Owning plan |
+|---|---|---|
+| Admin and management | Organization, roles, configurable policies and the company-wide FY view. Show intake, active projects, budget, billed, collected, committed and actual amounts with links to the underlying records. | [Master governance](SSM_ONE_MASTER_PLAN.md), [Settings](PORTAL_SETTINGS_IMPLEMENTATION_PLAN.md), [Finance](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md) |
+| Sales and client | Customer registration and approvals, enquiry, requirement intake and review, client sign-off, order/delivery updates and support. | [Intake](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md), [Client and Service](../08_Client_and_Service/Client_Portal_and_Service_Handoff.md) |
+| EHW, FW, SW and MECH | Applicable stage work, peer/lead review, cross-team handoffs, controlled engineering deliverables and evidence. Create purchase or expense requests from the relevant project or task. | [Lifecycle](../07_Lifecycle_and_Engineering/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md), [Engineering](../07_Lifecycle_and_Engineering/SSM_Unified_ENGG_Deliverables_Blueprint.md) |
+| PUR | Request, quotation/source comparison, approvals, PO, receiving and invoice-match handoff. Link project and budget context where applicable. | [Department workflows](Department_Graphical_Automation_Workflows.md), [Finance](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md) |
+| EMF, MMF and QA | Work from the released design, BOM and firmware. Record applicable material/lot, production and test evidence, independent QA disposition and dispatch handoff. EOL is in EMF. | [Lifecycle](../07_Lifecycle_and_Engineering/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md), [Validation](../07_Lifecycle_and_Engineering/Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
+| HR/Operations | Employee directory, recruitment through onboarding, policy/training/forms, reviews and custody. Department expense requests enter the same Finance workflow as other departments. | [People](../03_HR_and_People_Operations/HR_Automation_Flow_and_Job_Profiles.md) |
+| SIT/Service | Installation, visits, tickets, return/service history and applicable warranty. Link shipment, unit and approved visit evidence. | [Client and Service](../08_Client_and_Service/Client_Portal_and_Service_Handoff.md) |
+| Finance | Review budget, requests, advances, approved actuals, supplier match and customer billing. Keep invoice issuance, payment, settlement and receipt collection distinct. | [Finance and Expense](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md) |
+
+### Task defaults and timing
+
+Use the published track and department task templates to assign applicable stages, dependencies, owner role, reviewer, due-window basis and required evidence. Feasibility establishes approved project estimates. Apply configured working-day calendars and retain the pinned schedule revision. Each assignee sees today's work, overdue items and blockers; leads also see department queues, pending reviews and bottlenecks. Unassigned work stays visible for lead resolution. Policy timing, project estimates and actual elapsed time are separate fields. Use agreed defaults and review sourced proposals under [Settings](PORTAL_SETTINGS_IMPLEMENTATION_PLAN.md). Unknown timing stays open until an authorized owner sets it.
+
+### Requests, expenses, review and audit
+
+Keep one traceable chain from request to approval, fulfillment and financial posting. Start a request from its owning task, department or project where applicable. Route purchase requests to Procurement and direct expenses or advances through Finance. Calculate budget and project totals from authorized commitments, verified actuals and settlement events; link a PO and its invoice so they do not count twice. A task or draft does not itself create an accounting actual.
+
+Review work and deliverables using the source record and exact revision. Generate editable drafts only from available evidence and route them for review. Keep approved outputs, originals and audit references discoverable in the [Shared Vault](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#6-shared-vault-organization-and-client-sharing). An audit export lists the applicable records, gaps and revisions. Preserve normal visibility restrictions in search, download and export.
+
+### Dashboard readback
+
+Employee home shows assigned work, timers and the status of submitted requests. Lead home adds department workload, exceptions and pending reviews. Finance and authorized Admin see company FY totals, with project/department filters and drill-through. Reconcile quoted, billed, collected, committed and posted amounts to their own sources. A dashboard must show missing inputs as unavailable and enforce the same scope as the register.
+
 ## Build and accept in order
 
 Follow the [Portal Settings Implementation Plan](PORTAL_SETTINGS_IMPLEMENTATION_PLAN.md) for configuration scope, publishing, and platform acceptance.

@@ -3,6 +3,12 @@
 The [active workspace master plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) and actual authenticated backend govern the shared contract. [Machine-readable baseline](../Implementation_Data/Mobile%20Backend%20Contract.json) is preserved byte-for-byte. Sections below retain earlier verified snapshots and planned requirements; do not redeploy obsolete SQL or infer live availability from a snapshot. Account/organization/RLS and independent runtime acceptance remain required.
 
 
+## Rebuild contract reading order
+
+Start with the [company coverage map](../01_Master_Architecture_and_Governance/WEB_PORTAL_REBUILD_BLUEPRINT.md#company-management-coverage) and [Settings plan](../01_Master_Architecture_and_Governance/PORTAL_SETTINGS_IMPLEMENTATION_PLAN.md). Use the [mobile contract data](../Implementation_Data/Mobile%20Backend%20Contract.json) and [Shared Vault handoff](#planned-shared-vault-webandroid-and-external-client-handoff) for shared platform behavior. The dated contract snapshots below preserve prior schema and verification context. Check a snapshot against the owning plan and stable record IDs before adopting it.
+
+For each implementation slice identify the canonical record, authorized reader/writer, source links, revision, write and readback behavior. Keep role dashboards and Web/Android views on the same contract. Mark an unsupported action unavailable until its shared contract exists.
+
 ## Current connection authority — 11 November 2026
 
 The active web local configuration (`.env` and `.env.staging.local`) points to **https://jiqbxcqlywvvmhbgirzl.supabase.co**, the newer project named `ssm-one-staging`. Supabase management reports it ACTIVE_HEALTHY. Android now defaults to the same project through its existing staging configuration and publishable-key properties. `rzskhndweihuczbdhoxk` is the older explicitly selectable configuration; older environment-mapping paragraphs below are historical snapshots, not the current web target.
