@@ -84,3 +84,7 @@ The [template bindings JSON](../Implementation_Data/SCMS_Customer_Data_Drafting_
 | QUOTATION_INPUT | Commercial review input | Customer identity and requested supply, volume/schedule, price targets, estimate placeholders and open sales terms. BOM/labor/engineering/tooling/service costs, taxes and commitments require authorized source evidence. |
 
 PRS rows retain requirement ID, wording, value, unit, comparator, condition, variant, priority, state and source. Before lock, PRS and DVP are review drafts. Recalculate only affected editable sections, show the diff and preserve manual edits and approved history. Use the frozen revision for controlled snapshots and the existing explicit project-start gate for engineering. Keep later SAR, HSI, KPA, DFMEA, executed qualification, PPAP, release, change, audit and lessons-learned evidence with the owning engineering or operational workflow.
+
+## Safe intake retry and source identity
+
+Keep the same reviewed import run and saved record IDs after a partial original-file upload failure. Retrying the source link must not duplicate the Opportunity, requirement sheet, review assignments or draft. Keep document ID, source revision, page/clause and extraction provenance on the candidate values. Explicitly map or ignore unmatched values before applying. Use the canonical Customer link and require a valid customer master before project start.

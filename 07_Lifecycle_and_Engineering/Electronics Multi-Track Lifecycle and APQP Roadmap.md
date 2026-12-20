@@ -214,3 +214,7 @@ The user-approved Shared TEST refresh scope is fictional demo projects only. The
 ## Shared requirement-to-engineering flow
 
 Follow the [canonical customer-baseline drafting flow](../09_Documents_and_Vault/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
+
+## BOM and model reuse gates
+
+Prepare the tentative BOM from approved locked requirements and manually selected canonical inventory parts. Route an unmatched part to the existing Purchasing review with the exact project and requirement trace. Preserve the saved tentative BOM and its identity on return. Release requires the applicable lifecycle/task completion, approved baseline and Purchasing approval/costing on each applicable line. The UI shows blockers and the server enforces them. BOM drafts pin the exact saved BOM and its project and baseline; an unsaved editor or a different project cannot substitute. Use approved reusable revisions and keep all release decisions attributable.

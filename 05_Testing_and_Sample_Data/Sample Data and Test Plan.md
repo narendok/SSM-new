@@ -97,3 +97,5 @@ For each track retain the ten-phase overview, calculate applicable configured st
 ---
 
 > **Historical Reference:** Pre-November 2026 9-stage narrative examples have been archived to [99_Archive/Sample_Data_Historical_9Stage_Reference.md](../99_Archive/Sample_Data_Historical_9Stage_Reference.md).
+
+Demo refresh replaces only a validated manifest-tagged fictional sample pack atomically. Verify saved-state readback before retiring preceding fixtures. Keep credentials private and browser-local demo evidence separate from authenticated shared acceptance.

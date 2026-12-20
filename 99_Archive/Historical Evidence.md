@@ -4455,3 +4455,7 @@ The active master is present at [SSM_ONE_MASTER_PLAN.md](../01_Master_Architectu
 **Counting authority:** retain this catalogue’s 38 stable family IDs, 89 historical annexure blocks and 90 source-family links. New deliverables are versioned profiles/subtypes, not automatically new families. The 54-family expansion in the older SSM-one-web repository is a separate historical inventory and must not replace this registry. The user confirmed the DOCX references already covered; no repeat DOCX review is required. The current text-plan reconciliation is complete. The 70 itemized coded source rows are profile candidates, not a certified unique-template/output count.
 
 Current reconciliation includes lifecycle/role governance, baseline auto-drafting, HR, intake, audit formats, Finance/budget gaps, web implementation and Android delivery sources. Their reported TEST outcomes are source claims, not fresh verification. Preserve local edits and explicit applicability, native-original versus generated-draft boundaries, confidential scope and review/release gates.
+
+## Master Plan checkpoint collection
+
+[Dated Master Plan verification evidence](Master_Plan_Dated_Verification_Evidence.md) preserves the checkpoints moved during plan consolidation.

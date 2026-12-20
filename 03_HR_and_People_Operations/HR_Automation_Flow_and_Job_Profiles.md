@@ -127,3 +127,7 @@ Use People → Forms & Surveys for training records, policy acknowledgement, mon
 Use the [Master Settings](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) for admin-owned cadence, due windows, reminder intervals and reviewers. Monthly review and newsletter can start with a monthly cadence. Training follow-up and policy acknowledgement follow the approved assignment trigger and window. No fixed IATF interval is assumed. Use published settings for future assignments and preserve in-flight due dates unless changed explicitly.
 
 At the configured cadence, create an editable newsletter draft from approved project summaries and completed stages. Route the draft to the assigned reviewer. Keep a link to the source projects and approved milestones. Release remains an explicit action.
+
+## HR workspace and assignment rules
+
+Keep Directory, Policies & Compliance, Training Matrix, and Forms & Surveys as distinct entries in HR Management. Letters and asset custody start from the selected employee. Bulk assignment uses canonical membership IDs, initially selects the authorized loaded audience, and retains explicit changes on refetch. Recruitment, offers, certificates and activity use the existing HR hub and scoped server authority; Careers and approved certificate verification remain separate public routes. Keep email credentials server-side and expose only permitted non-secret status. Use shared Finance workspace links for HR expenses.

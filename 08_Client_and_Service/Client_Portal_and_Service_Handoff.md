@@ -18,3 +18,7 @@ Web and Android use the same role checks, project scope and revision IDs. Androi
 ## Acceptance
 
 Verify company and individual scope, pending customer approval, client sign-off bound to the correct revision, dispatch-to-device trace, code lookup with and without access, feedback trigger timing, approved MOM readback and manual copy, and ticket creation/routing. Verify each platform against the shared backend before marking the feature ready.
+
+### Department assistance and assigned assets
+
+Service/IT retains ticket ownership and closure. Send the selected department only the permitted question summary and ticket reference; its designated lead responds in the same handoff. Link client assets through the canonical recorded assignment and valid scope. Missing assignment evidence stays unresolved.

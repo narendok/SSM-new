@@ -69,3 +69,7 @@ These implementation checkpoints are for a later build and acceptance pass. The 
 - Verify server handling of reviewed Not Applicable prerequisites and of changes to existing project pins. Confirm which global Settings editors Android currently exposes.
 - Confirm the real approval matrix, retention periods, audit holds, regulatory applicability and engineering evidence per organization/project before publication. Example numbers and historical sources are reference inputs.
 - Confirm accounting integration field mappings and credentials separately before rollover. This plan requires an approved handoff; it does not imply a new connector or a live migration.
+
+### Registry safety
+
+Retire or restore only eligible non-core stages without dependencies for future defaults. Keep fixed phases, stable IDs and pinned projects intact. Keep inventory issue, receive, hold and release-hold explicit opt-in capabilities; stock adjustment remains Admin-only. Use exact role and scope checks on the server.
