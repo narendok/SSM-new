@@ -91,6 +91,8 @@ Historical logs, superseded implementation plans, and workspace restore scripts 
 
 ## Portal build order
 
+Use the [Portal Settings Implementation Plan](01_Master_Architecture_and_Governance/PORTAL_SETTINGS_IMPLEMENTATION_PLAN.md) to find each setting and its owning feature plan.
+
 1. Start with the [Web Portal Rebuild Blueprint](01_Master_Architecture_and_Governance/WEB_PORTAL_REBUILD_BLUEPRINT.md). Use the [master plan](01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#document-map--one-owner-per-topic) for shared product decisions.
 2. Implement records, permissions and integration against the [backend contracts](02_Backend_and_API_Contracts/Backend%20Contracts.md). Use the Web and Android implementation plans above for platform work.
 3. Follow the [drafting, native upload and Vault workflow](01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md) for document behavior. Use the [ENGG blueprint](01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md) for engineering content.

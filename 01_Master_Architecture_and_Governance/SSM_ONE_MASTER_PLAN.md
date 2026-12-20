@@ -210,6 +210,8 @@ Android implements the same authorized feature behavior using mobile-appropriate
 
 ### Configurable settings and reference updates
 
+Use the [Portal Settings Implementation Plan](PORTAL_SETTINGS_IMPLEMENTATION_PLAN.md) as the configuration index for owners, scope, Web/Android handoff and acceptance.
+
 Settings is the portal entry point for the published configuration. Each authorised owner edits only the settings in their scope. Treat source identifiers and example values as candidates until reviewed.
 
 | Settings area | Configurable values | Governing plan |

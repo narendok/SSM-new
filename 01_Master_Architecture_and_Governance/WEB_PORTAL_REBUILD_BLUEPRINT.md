@@ -80,6 +80,8 @@ Use Settings for template, department, authorization and approved service/expens
 
 ## Build and accept in order
 
+Follow the [Portal Settings Implementation Plan](PORTAL_SETTINGS_IMPLEMENTATION_PLAN.md) for configuration scope, publishing, and platform acceptance.
+
 | Build slice | Confirm before proceeding |
 | --- | --- |
 | Shared foundation and portal shell | Verify Admin, Sales/Operations, multi-department Lead, Member and Client boundaries, including independent approval and denied cross-scope file access. Check project context, save/reload, loading and empty states. |
