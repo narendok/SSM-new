@@ -1,4 +1,4 @@
-﻿# 06 â€” Customer-Baseline Auto-Drafting Blueprint Across All Departments
+# Customer Baseline Auto-Drafting Blueprint Across Departments
 
 > **Purpose:** Complete architectural breakdown of **how auto-drafting works** once the **Customer Requirements Baseline (`CRS`)** is locked, covering **all non-hardware and remaining departmental documents** (`SW`, `FW`, `MECH`, `SAL`, `PUR`, `FIN`, `QA/EMF/EOL`, `HR/OPS`, `SIT`, `ADMIN`) alongside the 17-tab hardware/financial matrix ([HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx)).
 
@@ -8,14 +8,14 @@
 
 ```mermaid
 flowchart LR
-    S1["1. Customer Baseline Lock<br/>(699 Params in CRS / DEL-10)"] --> S2["2. Parameter & Revision Binding<br/>(Only Approved Baseline + BOM + RACI)"]
+    S1["1. Customer Baseline Lock<br/>(Selected and agreed parameters in CRS / DEL-10)"] --> S2["2. Parameter & Revision Binding<br/>(Exact approved baseline + controlled sources; label tentative BOM)"]
     S2 --> S3["3. Content-Type Guardrails<br/>(Never Fabricate Prices, Readings, Sign-offs)"]
     S3 --> S4["4. Template & Header/Footer Render<br/>(Controlled ID + 'DRAFT / UNISSUED' Stamp)"]
     S4 --> S5["5. Human Review & Release<br/>(Prep -> Review -> Approve -> Immutable Rev)"]
 ```
 
 ### Strict Content-Type Guardrails (Audit-Safe)
-1. **`Auto-Draft`:** Deterministically populated from `CRS` (`699` parameters), `BOM`, `Project Metadata`, `RACI`, and `Company Settings`.
+1. **`Auto-Draft`:** Deterministically populated from selected, locked `CRS` parameters and controlled project, BOM, role and settings sources appropriate to each document. The 699-entry catalogue supplies candidates. Unselected entries are outside the active review and drafting scope.
 2. **`Human Entry`:** Editable engineering judgment, RPN scores, root-cause 5W, or commercial margin decisions â€” left **explicitly blank/pending** in the initial auto-draft.
 3. **`Native Upload`:** Vendor quotes, vendor tax invoices, NABL calibration certificates, signed customer POs, legal/e-waste manifests â€” **never generated or mocked**.
 4. **`Station Telemetry`:** Live `EOL`, `IPQC`, `DSO`/`PPK2` readings â€” injected only from actual station/instrument logs.
@@ -23,13 +23,15 @@ flowchart LR
 
 ---
 
-## 2. All Remaining Departmental Documents Auto-Drafted from Customer Baseline
+For the AIS140 path, generate PRS and DVP from the locked scope. Record architecture and KPA decisions and the tentative BOM for SAR. Map schematic, layout and downstream drafts to controlled inputs. Use the [current roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md) for implementation order and acceptance.
+
+## 2. Departmental drafting candidates and required evidence
 
 ### A. Sales & Commercial (`1 SAL`)
 | Doc ID | Document | Auto-Drafted from Customer Baseline | Blank / Human / Native Upload | Trigger | Approver |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `SAL-01` | Enquiry Summary (`INTAKE_SUMMARY`) | Customer info, product category, target volume, timeline | Sales notes | `TG-0` | `SAL` |
-| `SAL-02` | Normalized `CRS` (`DEL-10`) | All `699` intake params, units, clause refs, conflict flags | Customer baseline acceptance | `TG-0` | `SAL Lead + CLIENT` |
+| `SAL-02` | Normalized `CRS` (`DEL-10`) | Selected and applicable parameters, agreed values, units and source clauses; flag unresolved conflicts before lock | Customer baseline acceptance | `TG-0` | `SAL Lead + CLIENT` |
 | `SAL-03` | Clarification List | Auto-extracted `Unknown` / conflicting baseline params | Client clarification answers | `TG-0` | `SAL` |
 | `SAL-04` | Contract Review Record | Scope, standards (`AIS-140`, `IP67`), delivery & warranty clauses | Dept feasibility sign-offs | `TG-0` | `SAL Lead + PM` |
 | `SAL-05` | Commercial Quote & Costing (`DEL-15`) | Volume tiers, NRE/lab scope, BOM target rollup | Margin %, selling price (`CLIENT`-hidden) | `TG-0` | `SAL Lead + FIN Lead` |

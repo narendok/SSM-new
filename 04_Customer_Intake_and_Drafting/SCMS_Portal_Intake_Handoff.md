@@ -1,10 +1,10 @@
 # SCMS generic customer intake handoff
 
-Status: review and integration input. The portal has not been modified or released by this work.
+Status: intake source and mapping reference. The current Web flow and live verification status are tracked in the [Project Lifecycle Roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md).
 
 ## Use these latest files
 
-- SCMS_Expanded_Customer_Intake_Question_Bank.xlsx: latest expanded question-bank workbook; it contains intake questions, not completed customer responses. Earlier generic/master workbooks are background material, not the current question-bank authority.
+- SCMS_Expanded_Customer_Intake_Question_Bank.xlsx: reference workbook for human review of intake questions and units. The portal's versioned catalogue and stable ID mappings govern the live selection.
 - SCMS_Customer_Data_Drafting_Templates.json: document draft profiles and field-to-document bindings; this is not a question-bank export.
 - Templates/Autodrafted Template (Header Footer Reference).docx: header/footer and branding reference only; the sample procedure body is excluded.
 
@@ -13,6 +13,12 @@ Status: review and integration input. The portal has not been modified or releas
 Sales shares a scoped enquiry/client link. Reuse the authenticated customer's company/contact profile and ask for missing details. Allow the customer to create a new device/project enquiry, upload SOR/reference documents, fill applicable fields, and save/resume. A submitted enquiry is not automatic project activation.
 
 Ask application and capability questions first. Activate only relevant branches. Do not display the entire library to every customer. Existing SOR answers prefill candidates with source clause/page; review uncertain/conflicting mappings. Ask only relevant missing or unclear questions, retain the clarification answer, and obtain requirement-baseline acceptance before locking a version.
+
+## Active portal handoff
+
+The documented customer workbook is a source for mapping and review. Sales' portal entry is Enquiries & Opportunities, with the SOR linked to the same source record. Use one in-portal seven-step graphical wizard, one portal theme, and contextual help for full questions. The shortlist shows concise parameter names and stable catalogue IDs.
+
+Send the final selected list to the canonical Requirements sheet. Keep original SOR references, draft suggestions, normalized values, reviewer comments and signed evidence tied to that record. Active scope comes from selected catalogue rows and explicitly retained project-specific requirements. Review and sign off in the shared sheet. Carry project context into reuse comparison, Project Analysis and Vault; require documented reusable revision values and show missing evidence where applicable.
 
 ## Field and unit behavior
 

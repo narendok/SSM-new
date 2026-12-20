@@ -1,22 +1,30 @@
 ﻿# SSM-Planning — Master Documentation & Portal Rebuild Index
 
-This directory is the single source of truth for designing, rebuilding, and governing the **Smart Company Management System (SCMS / SSM One)** and **HLPL / SSM One HR Automation** from scratch. All specifications are organized by function, with live Google Docs links, exported `.docx`/`.xlsx` files, test/sample data, and historical archives cleanly separated.
+This directory holds the active planning index and supporting references for **SSM One** and **HLPL / SSM One HR Automation**. All specifications are organized by function, with live Google Docs links, exported `.docx`/`.xlsx` files, test/sample data, and historical archives cleanly separated.
 
 ---
+
+## Active plans
+
+- [Web Portal Rebuild Blueprint](01_Master_Architecture_and_Governance/WEB_PORTAL_REBUILD_BLUEPRINT.md) is the starting point for a fresh Web portal.
+
+- [Master plan](01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md) owns shared product and governance decisions.
+- [Project lifecycle roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md) summarizes the agreed workflow, draft dependencies and current TEST acceptance gates.
+- [Web implementation plan](https://github.com/narendok/ssm-new-web/blob/main/SSM_ONE_WEB_IMPLEMENTATION_PLAN.md) records detailed implementation and dated verification evidence.
 
 ## Folder Structure
 
 ### [`01_Master_Architecture_and_Governance/`](./01_Master_Architecture_and_Governance/)
 Core system architecture, RBAC, department boundaries, and product lifecycle roadmaps:
 - `SSM_ONE_MASTER_PLAN.md` — Master blueprint for the entire SCMS portal.
-- `SCMS_Master_Role_Architecture_and_Governance.md` — 11 SOP Departments, `L0`–`L3` hierarchy, 34+ RBAC codes, `FAC`/`EMF`/`MMF`/`EOL` role definitions, and workstation interlocks.
+- `SCMS_Master_Role_Architecture_and_Governance.md` — SOP and responsibility reference. The master plan governs the configurable 12 internal departments and L1–L4 role model.
 - `Electronics Multi-Track Lifecycle and APQP Roadmap.md` — Multi-track engineering & APQP lifecycle.
 - `SCMS Two-Tier Live Metro Map & EOL Serialization Implementation Plan.md` — Two-tier Metro Map & 8-stage EOL serialization plan.
 - `TCU-03_Deliverables_Handoff.md` — TCU-03 Hardware bring-up & production test deliverables handoff (`Gate 0–6`, workbook tabs, NCR/retest rules, reconciled with `SOP_HLPL_QMSP_HW_001`).
 - `Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md` — Detailed Board Bring-Up Procedure, Tentative HSI Hardware Criticality Checklist (`T-01`–`T-11` before test code), EOL Jig Specs & Automated Flow, and Final Validation Plan Checklist.
 - `Department_Graphical_Automation_Workflows.md` — Consolidated department-wise graphical Mermaid workflows & 214-file Audit Compliance Map (`PUR`, `SAL`, `FIN`, `QA/EMF/EOL`, `SIT`).
 - `Customer_Baseline_Auto_Drafting_All_Departments.md` — 5-step deterministic auto-drafting pipeline and full document matrix across all remaining departments (`SAL`, `SW`, `FW`, `MECH`, `PUR`, `FIN`, `QA`, `HR`, `SIT`, `ADMIN`).
-- `Android_and_App_Plans_Shortcut.md` (+ `.lnk` shortcuts) — Direct links to `SSM-new-app/docs/planning/SSM_ONE_ANDROID_BUILD_PLAN.md` and `Mobile Backend Contract.json`.
+- [Android implementation plan](https://github.com/narendok/SSM-new-app/blob/main/docs/planning/SSM_ONE_ANDROID_BUILD_PLAN.md) and [Android backend contract](https://github.com/narendok/SSM-new-app/blob/main/docs/backend-handoff/mobile_backend_contract.json).
 
 ### [`02_Backend_and_API_Contracts/`](./02_Backend_and_API_Contracts/)
 Database, RPC, mobile API contracts, and controlled document rules:
