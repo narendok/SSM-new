@@ -15,7 +15,7 @@ This is the active universal engineering-deliverables entry point, including har
 
 The company master plan governs departments, permissions and approval authority. The canonical catalogue retains D01–D38 family IDs; A1–F4 here are blueprint profile identifiers, not replacement families. Map them explicitly. Source-derived numeric limits and standards require the applicable controlled edition, product scope and authorized owner review; they are not universal default pass criteria.
 
-PRS holds approved engineering requirements. DVP planning links applicable requirements to sourced verification methods and acceptance criteria, separately from actual results. SAR/architecture, key-part selection and tentative BOM use recorded engineering decisions and controlled sources. Intake alone must not fabricate later-stage pinouts, design decisions, part selections, results or release evidence.
+PRS review drafts may start from saved selected working requirements; the accepted PRS is aligned to the client-signed and authorized locked baseline. DVP planning links applicable requirements to sourced verification methods and acceptance criteria, separately from actual results. SAR/architecture, key-part selection and tentative BOM use recorded engineering decisions and controlled sources. Intake alone must not fabricate later-stage pinouts, design decisions, part selections, results or release evidence.
 
 ## 1. How to Use This Unified Plan
 
@@ -254,3 +254,7 @@ Former-source SHA-256 (provenance; separate file removed): `77E96678B2DAE7061009
 | Source revision history | Former-source identity retained; separate file removed |
 
 This records content reconciliation, not live engineering acceptance or certification. The standalone handoff and its archive copy were removed as requested after consolidation.
+
+## Shared requirement-to-engineering flow
+
+Use the [customer-baseline drafting flow](Customer_Baseline_Auto_Drafting_All_Departments.md#1-requirement-capture-client-sign-off-and-engineering-drafting) for this sequence: configurable graphical wizard -> selected working requirements -> PRS and DVP planning drafts -> row-by-row client discussion/sign-off in the canonical specification sheet -> required department reviews and authorized baseline lock -> recorded SAR architecture/reuse decision and key-part selection/KPA -> linked tentative BOM -> schematic/PCB and downstream engineering under existing prerequisites. A changed selected value updates the affected draft and requires revision-aligned review. Drafts are not client acceptance, test results or release. Purchasing costing, sourcing and part checks retain their existing authority; tentative BOM does not authorize buying, stock movement or production release. Tracks without new hardware skip inapplicable hardware work only through the configured applicability decision. Wizard steps are configurable; TG-0–TG-9 company phases and explicit project-start/approval gates are unchanged.

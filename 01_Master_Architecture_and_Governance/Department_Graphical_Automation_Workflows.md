@@ -1,7 +1,7 @@
-﻿# Department-Wise Graphical Automation Workflows & Audit Compliance Map
+# Department-Wise Graphical Automation Workflows & Audit Compliance Map
 
-> **Location:** `SSM-Planning/01_Master_Architecture_and_Governance/Department_Automation_Workflows/`  
-> **Purpose:** Separates **graphical, step-by-step operational automation workflows** (department by department) from the 17-tab deliverable content matrix ([HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx)).  
+> **Location:** `SSM-Planning/01_Master_Architecture_and_Governance/Department_Automation_Workflows/`
+> **Purpose:** Separates **graphical, step-by-step operational automation workflows** (department by department) from the 17-tab deliverable content matrix ([HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx)).
 > **Audit Baseline:** Cross-checked against all **13 folders + 8 root files (214 files total)** in `H:\My Drive\Workspace_SSM\SSM Audit Docs new`.
 
 ---
@@ -63,7 +63,7 @@ Cross-checking `H:\My Drive\Workspace_SSM\SSM Audit Docs new` against the **17-t
 
 # 01 â€” Purchase, Stores & Supplier Automation Workflow (`PUR`)
 
-> **Department:** `9 PUR` (Product Delivery / Purchase / Stores / Dispatch)  
+> **Department:** `9 PUR` (Product Delivery / Purchase / Stores / Dispatch)
 > **Audit Baseline:** `H:\My Drive\Workspace_SSM\SSM Audit Docs new\Product Delivery\` (`Supplier Selection.docx`, `Supplier Evaluation Electronics Semiconductors.xlsx`, `Supplier Audit Plan Checklist.xlsx`, `Supplier Audit Procedure.docx`, `Supplier Capacity Assessment Procedure.docx`, `Supplier PPAP Procedure.docx`, `Supplier Performance & Rating Scorecard.xlsx`, `Supplier Claim Corrective Action SCAR.docx`, `purchaseformats.zip` / `Purchase-Requisition-Form.docx.pdf`).
 
 ---
@@ -126,8 +126,8 @@ flowchart TD
 
 # 02 â€” Sales to Project Kickoff Automation Workflow (`SAL`)
 
-> **Department:** `1 SAL` (Sales & Business Development)  
-> **Audit Baseline:** `H:\My Drive\Workspace_SSM\SSM Audit Docs new\Sales\` (`Standard Operating Procedure - Sales.docx`, `HLPL Contract Review Record_Sales.xlsx`, `HLPL Order Monitoring Tracker.xlsx`, `HLPL Sales_Risk Register & Review Evidence.xlsx`, `HLPL Role Responsibilities Template_Sales.docx`, `HLPL- Process KPIs.xlsx`).  
+> **Department:** `1 SAL` (Sales & Business Development)
+> **Audit Baseline:** `H:\My Drive\Workspace_SSM\SSM Audit Docs new\Sales\` (`Standard Operating Procedure - Sales.docx`, `HLPL Contract Review Record_Sales.xlsx`, `HLPL Order Monitoring Tracker.xlsx`, `HLPL Sales_Risk Register & Review Evidence.xlsx`, `HLPL Role Responsibilities Template_Sales.docx`, `HLPL- Process KPIs.xlsx`).
 > **Matrix Deliverables:** `DEL-10` (`10_CRS_Customer_Req`), `DEL-15` (`15_Sales_Quote_Costing`).
 
 ---
@@ -137,31 +137,34 @@ flowchart TD
 ```mermaid
 flowchart TD
     A["Trigger: New Client Enquiry / RFQ<br/>(Portal Intake or Uploaded SOR/Email)"] --> B["Portal Auto-Drafts Intake Summary<br/>& Opportunity ID (OPP-YYYY-XXXX)"]
-    B --> C["Customer Completes / SAL Imports<br/>Expanded Intake Bank (699 Params)"]
-    C --> D["Auto-Draft CRS (DEL-10)<br/>+ Auto-Detect Missing / Conflicting Params"]
+    B --> C["Customer Completes / SAL Imports<br/>Configurable Graphical Wizard<br/>Selected Applicable Parameters"]
+    C --> D["Selected Scope + PRS/DVP Review Drafts<br/>Canonical Spec Sheet; Flag Gaps"]
     D -->|"Gaps Found"| D1["Auto-Draft Clarification List<br/>-> Route to CLIENT / SAL"]
     D1 --> C
-    D -->|"Baseline Complete"| E["Auto-Trigger Multi-Dept Feasibility<br/>(EHW, FW, SW, MECH, QA, PUR, FIN)"]
-    E --> F["Auto-Draft Contract Review Record<br/>(Technical + Delivery + Regulatory Check)"]
+    D -->|"Selected Rows Ready"| CR["Row-by-Row Client Review and Sign-Off<br/>Exact Specification Sheet Revision"]
+    CR --> E["Required Department Feasibility Reviews<br/>(Applicable EHW, FW, SW, MECH, QA, PUR, FIN)"]
+    E --> BL["Authorized Baseline Lock<br/>Refresh PRS/DVP if Selected Values Changed"]
+    L --> EN["SAR Architecture + Key-Part Selection<br/>Linked Tentative BOM; Existing Engineering Gates"]
+    BL --> F["Auto-Draft Contract Review Record<br/>(Technical + Delivery + Regulatory Check)"]
     F --> G{"Feasibility & Risk Gate<br/>(SAL Lead + Tech Leads)"}
     G -->|"No-Go"| X1["Opportunity Archived with Rationale"]
     G -->|"Go"| H["Auto-Draft Commercial Costing (DEL-15)<br/>(BOM + NRE + Lab + Margin - Hidden from CLIENT)"]
     H --> I["FIN Lead + SAL Lead Approve Quote"]
     I --> J["Auto-Draft Commercial Offer / NDA<br/>(Client-Safe View Only)"]
     J --> K["Client Uploads Signed PO / Acceptance<br/>(Native Upload - Never Fabricated)"]
-    K --> L["Auto-Convert Opportunity -> Active Project<br/>+ Seed TG-0 Kickoff + Order Monitoring Tracker"]
+    K --> L["Authorized Explicit Project Start<br/>Then Eligible Kickoff Tasks + Order Monitoring"]
 ```
 
 ---
 
 ## 2. Customer-Baseline Auto-Drafting Scope (`SAL`)
 
-Once the **Customer Requirements Baseline (`CRS`)** is locked, the portal can automatically draft:
+Intake/clarification records and review-only PRS/DVP drafts can precede sign-off. Baseline-controlled outputs use the client-signed, reviewed and locked revision; a draft never locks a baseline. Departmental candidates below use their applicable controlled sources:
 
 | Doc ID | Document Name | Content Source from Baseline | Strictly Human / Native Upload |
 | :--- | :--- | :--- | :--- |
 | `SAL-01` | **Enquiry Summary** (`INTAKE_SUMMARY`) | Customer profile, product family, target volume, timeline | â€” |
-| `SAL-02` | **Normalized CRS (`DEL-10`)** | 699 intake parameters, units, comparators, clause refs | Customer baseline sign-off |
+| `SAL-02` | **Normalized CRS (`DEL-10`)** | Selected applicable parameters, values, units, comparators and source clauses | Customer baseline sign-off |
 | `SAL-03` | **Clarification List** (`CLARIFICATIONS`) | Auto-flagged `Unknown` / conflicting intake answers | Customer responses |
 | `SAL-04` | **Contract Review Record** | Scope, standards (`AIS-140`, `IP67`, `IATF`), delivery & warranty terms | Dept feasibility sign-offs |
 | `SAL-05` | **Commercial Quote & Costing (`DEL-15`)** | Volume tiers, NRE, BOM estimate, lab/cert fees | Margin %, final selling price (`FIN + SAL`) |
@@ -179,8 +182,8 @@ Once the **Customer Requirements Baseline (`CRS`)** is locked, the portal can au
 
 # 03 â€” Finance, Budget Burn-Down & 3-Way Match AP Workflow (`FIN`)
 
-> **Department:** `10 FIN` (Finance & Accounts)  
-> **Audit Baseline:** `H:\My Drive\Workspace_SSM\SSM Audit Docs new\Finance\` (`Standard Operating Procedure - Fianance.docx`, `Expenses Claim and advance pay request format template.xlsx`) + `HLPL_Company_KPIs_2026.xlsx`.  
+> **Department:** `10 FIN` (Finance & Accounts)
+> **Audit Baseline:** `H:\My Drive\Workspace_SSM\SSM Audit Docs new\Finance\` (`Standard Operating Procedure - Fianance.docx`, `Expenses Claim and advance pay request format template.xlsx`) + `HLPL_Company_KPIs_2026.xlsx`.
 > **Matrix Deliverables:** `DEL-13` (`13_Fin_Budget_PnL`), `DEL-14` (`14_Fin_3Way_Match_AP`), `DEL-15` (`15_Sales_Quote_Costing`).
 
 ---
@@ -229,8 +232,8 @@ flowchart TD
 
 # 04 â€” QA, Manufacturing & Audit Compliance Automation Workflow (`QA` / `EMF` / `EOL` / `ADMIN`)
 
-> **Departments:** `6 EMF`, `7 EOL`, `8 QA`, `0 ADMIN` (4M Change & Risk)  
-> **Audit Baseline:** `Electronics & Mechanical Common (Quality)/` (16 files), `Electronics Manufacturing/` (8 files), `0.Senior Management/Business record/Change Management/` (`4M-01..03`).  
+> **Departments:** `6 EMF`, `7 EOL`, `8 QA`, `0 ADMIN` (4M Change & Risk)
+> **Audit Baseline:** `Electronics & Mechanical Common (Quality)/` (16 files), `Electronics Manufacturing/` (8 files), `0.Senior Management/Business record/Change Management/` (`4M-01..03`).
 > **Matrix Deliverables:** `DEL-06` (`06_DVPR_HW28_32`), `DEL-07` (`07_EOL_Unit_Record`), `DEL-08` (`08_NCR_8D_CAPA`).
 
 ---
@@ -283,7 +286,7 @@ flowchart TD
 
 # 05 â€” Service/RMA, IT Cybersecurity & EHS Operations Workflow (`SIT` / `OPS`)
 
-> **Departments:** `12 SIT` (IT & Service/RMA) + `11 HR/OPS` (Facility, Legal & EHS)  
+> **Departments:** `12 SIT` (IT & Service/RMA) + `11 HR/OPS` (Facility, Legal & EHS)
 > **Audit Baseline:** `Service/` (4 files), `IT/` (3 files), `Operations, facility e-waste/` (30 files).
 
 ---
@@ -324,3 +327,7 @@ flowchart TD
 
 ---
 
+
+## Shared requirement-to-engineering flow
+
+Use the [customer-baseline drafting flow](Customer_Baseline_Auto_Drafting_All_Departments.md#1-requirement-capture-client-sign-off-and-engineering-drafting) for this sequence: configurable graphical wizard -> selected working requirements -> PRS and DVP planning drafts -> row-by-row client discussion/sign-off in the canonical specification sheet -> required department reviews and authorized baseline lock -> recorded SAR architecture/reuse decision and key-part selection/KPA -> linked tentative BOM -> schematic/PCB and downstream engineering under existing prerequisites. A changed selected value updates the affected draft and requires revision-aligned review. Drafts are not client acceptance, test results or release. Purchasing costing, sourcing and part checks retain their existing authority; tentative BOM does not authorize buying, stock movement or production release. Tracks without new hardware skip inapplicable hardware work only through the configured applicability decision. Wizard steps are configurable; TG-0–TG-9 company phases and explicit project-start/approval gates are unchanged.
