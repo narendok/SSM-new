@@ -115,3 +115,7 @@ For each applicable project, prepare PRS and DVP planning drafts from the select
 | **Gate 8: Industrialization, Part Approval (PPAP) & Ramp-Up** | `QA`, `EMF`, `SCM`, `OPS` | `PPAP`/`PSW`, `MSA`/`SPC`/Calibration, `EOL` Unit Records, `FQC`, `NCR`/`SCAR` | `DEL-07` (`EOL Unit`), `DEL-08` (`NCR/8D`), `QA-04..05`, `PUR-04`, [QA/Mfg Workflow](./Department_Graphical_Automation_Workflows.md) |
 | **Gate 9: Handover, Audit Compliance & Project Closure** | `PM`, `QA`, `OPS`, `SAL`, `FIN` | `PDI`, Install & User Guide, Project P&L Closure, `3-Way Match`, `RMA` Handoff, `LLR` | `DEL-12` (`User Guide`), `DEL-13` (`P&L`), `DEL-14` (`3-Way Match`), `SIT-01`, `ADM-02` |
 
+
+## Optional example — not a default project requirement
+
+For an automotive tracking project, AIS-140 may be an applicable certification reference when the approved project scope, market and controlled standard edition require it. Another project uses its own applicable standards or an authorized not-applicable decision. This example does not fix the project name, impose certification on every project, supply test limits, or establish compliance.
