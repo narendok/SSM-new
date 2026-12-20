@@ -1,6 +1,6 @@
 # Portal Settings Implementation Plan
 
-**Status:** planning baseline for review. Existing published settings and signed records remain authoritative in their environments. The [Master Plan](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) owns governance. This document is the entry point for configuration, precedence, platform behavior and rollout. Each linked plan owns its business rules and detailed defaults.
+**Status:** planning baseline for SSM-new, based on the Planning repository and its agreed references. Existing-portal comparison and server access are outside this planning review. Existing published settings and signed records remain authoritative in their environments. The [Master Plan](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) owns governance. This document is the entry point for configuration, precedence, platform behavior and rollout. Each linked plan owns its business rules and detailed defaults.
 
 ## Settings workspace
 
@@ -56,7 +56,7 @@ Each date rule identifies its base event, applicable timezone and whether it use
 | Vault | Controlled document access and revision workflow. | Verify the Admin and Operations Lead capability split for atomic bulk move/tag, including source/destination scope and preservation of visibility. |
 | Android | Scoped shared Travel Policy editor and existing operational workspaces. | Verify readback and role-denial against the same TEST revisions as Web. |
 
-Environment readback remains pending. The configured TEST endpoint did not accept the available read credentials during this check. Resume with authorized TEST access before publishing settings or claiming shared acceptance.
+These implementation checkpoints are for a later build and acceptance pass. The Planning folder is the source for the current documentation review. Server readback and configuration publication are separate implementation work.
 
 ## Open implementation checks
 
