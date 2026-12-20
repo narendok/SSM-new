@@ -4,7 +4,7 @@
 
 ## Settings workspace
 
-Use SSM-new Web source as the Settings UI reference. Start from its Organization/Department Configuration, Lifecycle Settings Editor, Expense Settings and Travel Policy screens. Reuse their navigation, form controls, scoped action visibility and draft/publish interaction patterns where applicable. The Planning folder and owning plans define the intended behavior. Review source locally for this UI planning work.
+Use SSM-new Web as a limited reference for information hierarchy, sidebar menu grouping, modern light/dark theme direction, and Settings assignment visibility: which roles can view, edit, review or publish each category. The owning plans define behavior and permissions. A separate UI alignment review will resolve layout, components, navigation details and visual conflicts before a design is selected.
 
 
 Use one Settings entry in Web. Show categories available to the signed-in person, searchable by capability and setting name. In a category show current effective value, inherited source, editable scope, draft value, revision and publication status. Detail shows applicability, owner, audit history and links to the records affected. An authorized editor can preview a draft against a selected project or transaction without changing it. A reviewer sees the diff and rationale. A publisher sees the effective date and affected scope. Settings changes and ordinary operational record actions use their own approval paths.
@@ -36,7 +36,7 @@ Use one Settings entry in Web. Show categories available to the signed-in person
 
 ## Web, Android and shared contract
 
-- Web is the primary editor for organization-wide policies, template structure, graphical workflow and lifecycle mapping. Reuse the checked-in Organization, Lifecycle, Expense and Travel editors and their versioned save paths. Keep existing scoped mobile Travel Policy editing where supported by the shared capability; other advanced setup can open the corresponding authorized Web view.
+- Web is the primary editor for organization-wide policies, template structure, graphical workflow and lifecycle mapping. Review the checked-in Organization, Lifecycle, Expense and Travel screens for role assignment and available actions. Preserve compatible versioned server contracts where applicable. Screen design is handled in the separate UI alignment review. Keep existing scoped mobile Travel Policy editing where supported by the shared capability; other advanced setup can open the corresponding authorized Web view.
 - Android reads the same published revisions, action permissions and feature flags. Operational forms, document preview, Scan / Verify, tickets and approval actions use shared records. Refresh the effective configuration when it changes, and block stale or offline changes that require server validation. Resume authorized drafts and links with their project context.
 - Extend existing server contracts by area instead of creating a second independent settings store. Define permitted scopes, effective policy view, draft/version handling, publish, audit and impact preview before connecting a new screen. Use stable setting identifiers and record references. A button, unpersisted local state or seed row alone is insufficient evidence of completion.
 
