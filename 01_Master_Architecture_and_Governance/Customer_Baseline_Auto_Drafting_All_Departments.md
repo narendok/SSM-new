@@ -1,4 +1,4 @@
-# Customer Baseline Auto-Drafting Blueprint Across Departments
+# SSM Company-Wide Auto-Drafting Workflow — Customer Baseline & Department Handoffs
 
 > **Purpose:** Complete architectural breakdown of **how auto-drafting works** from graphical requirement capture and client review through the locked **Customer Requirements Baseline (`CRS`)**, covering **all non-hardware and remaining departmental documents** (`SW`, `FW`, `MECH`, `SAL`, `PUR`, `FIN`, `QA/EMF/EOL`, `HR/OPS`, `SIT`, `ADMIN`) alongside the 17-tab hardware/financial matrix ([HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx)).
 
