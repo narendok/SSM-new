@@ -39,10 +39,13 @@ These are planning defaults for the next reviewed Settings revision. This docume
 
 ### Hardware SOP reference rule
 
-The controlled Hardware SOP is the primary source for hardware work meaning, engineering evidence and technical handoff requirements. The ENGG Blueprint carries those requirements into the deliverable definitions. Master Plan and published Settings govern portal phases, routing, access and approvals. Use the SOP revision applicable to the project. The mappings below reflect the SOP references recorded in the plans and require confirmation against the controlled revision before activation.
+The controlled Hardware SOP is the primary source for hardware work meaning, engineering evidence and technical handoff requirements. The ENGG Blueprint carries those requirements into the deliverable definitions. Master Plan and published Settings govern portal phases, routing, access and approvals. Use the SOP revision applicable to the project. The agreed Hardware Department SOP supplied for this planning review is the source for the mappings below. Record its controlled revision in project Settings when publishing the mapping.
 
 | Hardware SOP reference | ENGG output | Same-number portal record |
 |---|---|---|
+| HW_03, Sales validation of the PRS | Main PRS revision and linked Sales validation evidence. Client sign-off and baseline lock retain their separate decisions. | HW_03 component feasibility and alternatives, ENGG B4. |
+| HW_14, baselined DVP | ENGG D1, the controlled verification plan incorporating applicable DFMEA mitigations. Link the initial review draft and later refinements by revision. | HW_14 verification planning evidence. Keep the early review draft available before baseline lock. |
+| HW_30, production build and inspection | ENGG E2/E4, traceable build and inspection evidence. The active outsourced PCBA route links supplier evidence and internal receipt and box-build checks. | HW_30 outsourced PCBA receipt and prototype box-build. In-house assembly requires explicit approved scope. |
 | HW_05, key-part selection | B4 key-part analysis | HW_05 initial technical feasibility; the key-component work is recorded under portal HW_03. |
 | HW_22, worst-case analysis | B10 WCCA | HW_22 board marking/fabrication prep. Attach WCCA evidence to the applicable stage by project configuration. |
 | HW_26, stencil/panel package | B7 PCB release package | HW_26 prototype enclosure and kitting. |
