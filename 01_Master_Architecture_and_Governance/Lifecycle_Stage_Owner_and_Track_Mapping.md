@@ -37,6 +37,21 @@ These are planning defaults for the next reviewed Settings revision. This docume
 - Resolve colliding hardware references by source namespace and deliverable meaning. Fixture readiness uses E3, test-mode firmware uses C5, bench validation supplies evidence to the applicable test record, and QA qualification uses D1. Dispatch and installation use their own outputs. Use the [deliverable ID alignment](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment) to select the maintained record.
 - Configure durations, sample sizes, tolerances and limits only from approved policy or project evidence. A workbook example remains a candidate until reviewed.
 
+### Hardware SOP reference rule
+
+The controlled Hardware SOP is the primary source for hardware work meaning, engineering evidence and technical handoff requirements. The ENGG Blueprint carries those requirements into the deliverable definitions. Master Plan and published Settings govern portal phases, routing, access and approvals. Use the SOP revision applicable to the project. The mappings below reflect the SOP references recorded in the plans and require confirmation against the controlled revision before activation.
+
+| Hardware SOP reference | ENGG output | Same-number portal record |
+|---|---|---|
+| HW_05, key-part selection | B4 key-part analysis | HW_05 initial technical feasibility; the key-component work is recorded under portal HW_03. |
+| HW_22, worst-case analysis | B10 WCCA | HW_22 board marking/fabrication prep. Attach WCCA evidence to the applicable stage by project configuration. |
+| HW_26, stencil/panel package | B7 PCB release package | HW_26 prototype enclosure and kitting. |
+| HW_29, test firmware | C5 test-mode firmware with C2 release details as applicable | HW_29 fixture readiness, E3. The fixture record references the compatible approved firmware revision when required. |
+| HW_32, qualification report | D1 qualification evidence | HW_32 bench functional validation. QA reviews its applicability before using bench evidence for qualification. |
+| HW_35, hardware release and handover | B8 release record and applicable E4/E7 handover evidence; E6 manual separately | HW_35 final fabrication and panel package, B7. |
+
+Store the source document and revision with each SOP clause or stage reference. Use the stable portal stage ID for workflow state and the correct ENGG deliverable ID for the output. This preserves traceability when the same number appears in more than one source.
+
 ## Source phase TG-0
 
 [Source tasks and outputs](Lifecycle_Source_Coverage/TG_0_New_Hexa_Source.md)

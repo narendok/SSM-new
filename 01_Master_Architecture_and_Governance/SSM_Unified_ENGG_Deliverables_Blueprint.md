@@ -19,6 +19,8 @@ PRS review drafts may start from saved selected working requirements; the accept
 
 The [deliverable ID alignment](Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#deliverable-id-alignment) resolves workbook IDs to the outputs defined here. Source aliases and example technical limits, including qualification or margin examples, require the approved project requirement, method and revision before use.
 
+See the [Hardware SOP reference rule](Lifecycle_Stage_Owner_and_Track_Mapping.md#hardware-sop-reference-rule) when SOP and portal stage numbers overlap. Read HW codes cited from the SOP in this blueprint as references to that controlled source.
+
 ## 1. How to Use This Unified Plan
 
 1. **Identify Project & Scope:** Specify `Product`, `Customer`, `Variant`, `Hardware/PCB/FW Revision`, and `Target Deliverables` (full suite or selected subset).
