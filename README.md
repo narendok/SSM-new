@@ -20,7 +20,7 @@ Core system architecture, RBAC, department boundaries, and product lifecycle roa
 - `SCMS_Master_Role_Architecture_and_Governance.md` — SOP and responsibility reference. The master plan governs the configurable 12 internal departments and L1–L4 role model.
 - `Electronics Multi-Track Lifecycle and APQP Roadmap.md` — Multi-track engineering & APQP lifecycle.
 - `SCMS Two-Tier Live Metro Map & EOL Serialization Implementation Plan.md` — Two-tier Metro Map & 8-stage EOL serialization plan.
-- [Unified Deliverables Blueprint](01_Master_Architecture_and_Governance/SSM_Unified_Deliverables_Blueprint.md) — Active engineering content and cross-team handoff reference, including firmware, ownership and release checks. Standalone TCU-03 handoff consolidated and removed.
+- [Unified Deliverables Blueprint](01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md) — Active engineering content and cross-team handoff reference, including firmware, ownership and release checks. Standalone TCU-03 handoff consolidated and removed.
 - `Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md` — Detailed Board Bring-Up Procedure, Tentative HSI Hardware Criticality Checklist (`T-01`–`T-11` before test code), EOL Jig Specs & Automated Flow, and Final Validation Plan Checklist.
 - `Department_Graphical_Automation_Workflows.md` — Consolidated department-wise graphical Mermaid workflows & 214-file Audit Compliance Map (`PUR`, `SAL`, `FIN`, `QA/EMF/EOL`, `SIT`).
 - `Customer_Baseline_Auto_Drafting_All_Departments.md` — 5-step deterministic auto-drafting pipeline and full document matrix across all remaining departments (`SAL`, `SW`, `FW`, `MECH`, `PUR`, `FIN`, `QA`, `HR`, `SIT`, `ADMIN`).

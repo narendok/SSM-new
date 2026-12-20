@@ -1,4 +1,4 @@
-# SSM Unified Engineering Deliverables Blueprint — ENG (HW, FW, SW)
+# SSM Unified Engineering Deliverables Blueprint — ENGG (HW, FW, SW)
 
 **Document ID:** `SSM_DLV_PLAN_R1_20261211` | **Revision:** 1.1 (Consolidation draft; pending authorized review)
 **Scope:** BCU, TCU-03, TCU-04, and all future Automotive / Embedded Hardware & Telematics Projects

@@ -1,7 +1,7 @@
 # Hardware Bring-Up Procedure, Tentative HSI Test Checklist, EOL Jig Specs & Final Validation Plan
 
 > **Location:** `SSM-Planning/01_Master_Architecture_and_Governance/`
-> **Companion Docs:** [Unified Deliverables Blueprint](./SSM_Unified_Deliverables_Blueprint.md) | [HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx) (`DEL-01`–`DEL-07`)
+> **Companion Docs:** [Unified Deliverables Blueprint](./SSM_Unified_ENGG_Deliverables_Blueprint.md) | [HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx) (`DEL-01`–`DEL-07`)
 > **SOP Alignment:** `SOP_HLPL_QMSP_HW_001.docx` (`HW_28` HSI, `HW_29` Basic Test Code, `HW_31`–`HW_35` Validation & Delivery)
 
 ---

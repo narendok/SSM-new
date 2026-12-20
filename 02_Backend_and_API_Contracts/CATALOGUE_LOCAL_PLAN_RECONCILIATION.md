@@ -344,4 +344,4 @@ Source wording is retained for traceability. Requirements remain subject to mast
 
 ## TCU-03 source disposition
 
-The TCU-03 filename and hash above identify a historical reconciliation input. Its content is consolidated in the [Unified Deliverables Blueprint](../01_Master_Architecture_and_Governance/SSM_Unified_Deliverables_Blueprint.md). The standalone source and archive copy were deleted as requested. Historical inventory rows remain provenance only.
+The TCU-03 filename and hash above identify a historical reconciliation input. Its content is consolidated in the [Unified Deliverables Blueprint](../01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md). The standalone source and archive copy were deleted as requested. Historical inventory rows remain provenance only.
