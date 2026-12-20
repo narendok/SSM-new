@@ -31,14 +31,14 @@ flowchart LR
 
 ### Strict Content-Type Guardrails (Audit-Safe)
 1. **`Auto-Draft`:** Review-only PRS/DVP planning drafts may use the saved selected working revision before client sign-off and must be marked Draft / Unissued. Baseline-controlled downstream drafts use the selected, locked PRS revision and controlled project, BOM, role and settings sources appropriate to each document. The 699-entry catalogue supplies candidates. Unselected entries are outside the active review and drafting scope.
-2. **`Human Entry`:** Editable engineering judgment, RPN scores, root-cause 5W, or commercial margin decisions â€” left **explicitly blank/pending** in the initial auto-draft.
-3. **`Native Upload`:** Vendor quotes, vendor tax invoices, NABL calibration certificates, signed customer POs, legal/e-waste manifests â€” **never generated or mocked**.
-4. **`Station Telemetry`:** Live `EOL`, `IPQC`, `DSO`/`PPK2` readings â€” injected only from actual station/instrument logs.
-5. **`Blank Until Approved`:** Controlled release number, final approver name, timestamp, and `RELEASED` watermark â€” locked until workflow approval completes.
+2. **`Human Entry`:** Editable engineering judgment, RPN scores, root-cause 5W, or commercial margin decisions — left **explicitly blank/pending** in the initial auto-draft.
+3. **`Native Upload`:** Vendor quotes, vendor tax invoices, NABL calibration certificates, signed customer POs, legal/e-waste manifests — **never generated or mocked**.
+4. **`Station Telemetry`:** Live `EOL`, `IPQC`, `DSO`/`PPK2` readings — injected only from actual station/instrument logs.
+5. **`Blank Until Approved`:** Controlled release number, final approver name, timestamp, and `RELEASED` watermark — locked until workflow approval completes.
 
 ---
 
-For each applicable project, prepare PRS and DVP planning drafts from the selected working scope, then align them to the client-signed, locked revision. Record architecture and KPA decisions and the tentative BOM for SAR after the existing baseline controls complete. Map schematic, layout and downstream drafts to controlled inputs. Use the [current roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md) for implementation order and acceptance.
+Use section 1 for the single drafting sequence; platform delivery and acceptance remain in the [current roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md).
 
 ## 2. Departmental drafting candidates and required evidence
 
@@ -62,7 +62,7 @@ Rows are record/profile references, not a requirement to export one file each. S
 | `SW-02` | Software Requirements Spec (`SRS`) | API contracts, auth, data retention, alert thresholds from PRS | Edge-case acceptance criteria | `TG-1` | `SW Lead` |
 | `SW-03` | Functional & API Design Doc | Endpoint list, payload schemas, DB entity map | Sequence diagrams / UI mocks | `TG-1/3` | `SW Lead` |
 | `SW-04` | Software FMEA | Module list & failure-mode skeleton from `SRS` | `S/O/D (RPN)` & mitigation actions | `TG-3` | `SW Lead + QA` |
-| `SW-05` | Testing & Verification Plan/Report | Test case matrix mapped 1:1 to `SRS` requirements | Actual test pass/fail & screenshots | `TG-4/5` | `QA + SW Lead` |
+| `SW-05` | Testing & Verification Plan/Report | Test cases linked to applicable `SRS` requirement IDs; preserve many-to-many traceability where needed | Actual test pass/fail & screenshots | `TG-4/5` | `QA + SW Lead` |
 | `FW-01` | `02_ESW_SDP` (Dev Plan) | MCU/modem targets, milestones, RACI from the single PRS baseline | Resource hours & risk notes | `TG-1` | `FW Lead + PM` |
 | `FW-02` | `03_ESW_SADD` (Architecture) | Peripheral interfaces, CAN/UART/BLE/GNSS blocks from `HSI` | State-machine & memory map | `TG-1/3` | `FW Lead` |
 | `FW-03` | `05_ESW_SWRS` + `04_ESW_DRC` / `06_ESW_CRC` | Firmware requirements & review checklist headers | Code review findings & static analysis | `TG-3/4` | `FW Lead` |
@@ -87,14 +87,14 @@ Rows are record/profile references, not a requirement to export one file each. S
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `FIN-01` | Project Budget & P&L (`DEL-13`) | Quoted Revenue (`DEL-15`), Feasibility Cost, Live `PO`+Expense rollup | Budget revision approval | `TG-0` / Live | `FIN Lead + ADMIN` |
 | `FIN-02` | 3-Way Match AP (`DEL-14`) | Locked `PO` + `GRN` (`IQC PASS`) lines & variance check | Vendor Tax Invoice (`Native Upload`), UTR | `GRN + Invoice` | `FIN Lead` |
-| `FIN-03` | Advance Pay & Expense Voucher | Employee, project code, travel cap & 15/30-day aging status | Original bills/receipts (`Native Upload`) | `Request` | `Manager + FIN` |
+| `FIN-03` | Advance Pay & Expense Voucher | Employee, project code, approved travel cap and configured aging bands | Original bills/receipts (`Native Upload`) | `Request` | `Manager + FIN` |
 
 ### F. Quality Assurance & Manufacturing (`8 QA` / `6 EMF` / `7 EOL`)
 | Doc ID | Document | Auto-Drafted from Customer Baseline | Blank / Human / Native Upload | Trigger | Approver |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `QA-01` | `APQP` Checklist | Phase gates (`TG-0..9`), owners & baseline deliverable list | Gate completion evidence & remarks | `TG-0..9` | `QA Lead + PM` |
-| `QA-02` | `Control Plan_.xlsx` | Characteristics, tolerances & sample rules from PRS/`PRS` | Actual station inspection records | `TG-7` | `QA + EMF Lead` |
-| `QA-03` | `PFMEA` / `DFMEA` Skeleton | BOM parts & Process Flow (`PFD`) steps | `Severity Ã— Occurrence Ã— Detection (RPN)` | `TG-3/7` | `EHW/EMF + QA` |
+| `QA-02` | `Control Plan_.xlsx` | Characteristics, tolerances & approved sample rules from the single PRS baseline | Actual station inspection records | `TG-7` | `QA + EMF Lead` |
+| `QA-03` | `PFMEA` / `DFMEA` Skeleton | BOM parts & Process Flow (`PFD`) steps | `Severity × Occurrence × Detection (RPN)` | `TG-3/7` | `EHW/EMF + QA` |
 | `QA-04` | `FQC` & `PDI` Checklists | Customer part #, PO #, serial range, label/packing rules from PRS | Actual measured values & inspector sign-off | `TG-8/9` | `QA Lead` |
 | `QA-05` | `PPAP` / `PSW` Index | Manifest of released `BOM`, `DVP&R`, `Control Plan`, `MSA`, `SPC` | External lab certs & customer `PSW` sign-off | `TG-8` | `QA Lead + CLIENT` |
 
@@ -110,7 +110,10 @@ Rows are record/profile references, not a requirement to export one file each. S
 
 ## 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
-> **Linking Convention:** Relying on filenames alone is fragile. Instead, link documents by **Stable IDs** in document metadata (`New Hexa Gate & Stage Code` + `Matrix/Doc ID`, e.g., `Gate 1 / G1 -> DEL-02 HSI`) plus this canonical crosswalk against [New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx](../07_Exported_Docs_and_References/New%20Hexa%20Format%20-%20Master%20Lifecycle%20Stages%20%26%20RACI%20Matrix%20(894%20Rows).xlsx) (`HW+FW+SW` sheet, `Stage Code`, `Gate Exit Deliverable`).
+This table is a source-reference crosswalk, not a competing execution sequence or an adopted stage registry. Section 1 governs the approved drafting order and the master/lifecycle plan governs actual configured stages. Initial architecture/KPA/tentative BOM precede schematic/PCB; later rows may refine them, not postpone their first creation. Source role numbers and HW/Gate aliases do not seed departments or grant permissions. Resolve outstanding source-stage discrepancies before activation.
+
+
+> **Linking Convention:** Relying on filenames alone is fragile. Instead, link documents by **Stable IDs** in document metadata (`New Hexa Gate & Stage Code` + `Matrix/Doc ID`, e.g., `Gate 1 / G1 -> DEL-02 HSI`) plus this source crosswalk, pending verification against the configured lifecycle, from [New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx](../07_Exported_Docs_and_References/New%20Hexa%20Format%20-%20Master%20Lifecycle%20Stages%20%26%20RACI%20Matrix%20(894%20Rows).xlsx) (`HW+FW+SW` sheet, `Stage Code`, `Gate Exit Deliverable`).
 
 | New Hexa Gate (`HW+FW+SW`) | Active Tracks | New Hexa `Gate Exit Deliverable` Scope | Linked Auto-Draft Deliverable / Workflow |
 | :--- | :--- | :--- | :--- |
@@ -173,12 +176,12 @@ Admin configures shared company identity, numbering, department registry and aut
 | INTAKE_SUMMARY | D03 | Portal enquiry-summary view; not a separate mandatory document |
 | CRS | D04, D08 | Legacy alias/review view of the same main PRS record/revision; no second requirements output |
 | CLARIFICATIONS | D04 | Linked PRS/specification-row questions, responses and changes; not a separate mandatory log document |
-| SCOPE | D04, D05 | Requested scope and acceptance conditions |
+| SCOPE | D04, D05 | PRS scope/assumptions and acceptance sections; not a separate default file |
 | FEASIBILITY_INPUT | D05 | Department review input packets |
 | QUOTATION_INPUT | D06 | Scope/estimate input; costs and commitments require Finance/Sales evidence |
 | PRS | D08 | Requirements draft awaiting technical/baseline review |
-| FUNCTIONAL_REQ | D08, D09 | Functional/application/SRS draft |
-| TARGET_SPEC | D08 | Customer target specification, distinct from released datasheet |
+| FUNCTIONAL_REQ | D08, D09 | PRS functional sections; a discipline-specific SRS is separate only when applicable |
+| TARGET_SPEC | D08 | Target-value rows within PRS; not a separate default file or a verified product datasheet |
 | DVP_PLAN | D13 | Planned verification rows; actual results remain empty |
 
 Reuse authorized customer/profile data and SOR candidates; ask only applicable missing/conflicting questions. Keep stable question/parameter IDs, original text, clause/page, value, unit, comparator, conditions, variant, source revision and answer state. Zero/false, unknown, not applicable and intentional blank are distinct. Reviewed normalization never silently overwrites original values. Intake supports save/resume, clarification and versioned customer/engineering acceptance. Architecture, final pin maps, stress conclusions, FMEA assessments, actual tests, change decisions, PPAP and released claims require later-stage sources.
