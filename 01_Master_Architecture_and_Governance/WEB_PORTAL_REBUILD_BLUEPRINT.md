@@ -85,3 +85,11 @@ Use Settings for template, department, authorization and approved service/expens
 ## Shared requirement-to-engineering flow
 
 Follow the [canonical customer-baseline drafting flow](Customer_Baseline_Auto_Drafting_All_Departments.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
+
+## Documents / Shared Vault UI placement
+
+Extend the existing workspace. Desktop: collapsible/resizable folder tree (All, Unfiled, Shared with me, authorized folders), compact search/filter bar, multi-tag filters and summary list. Phone/Android: compact folder picker, list and filter chips rather than a split pane. Do not remove folder access on phones merely because the desktop tree is hidden.
+
+Open a record to inspect its preview, revision/status, source and approval history. Show edit/download/share only when authorized; fetch the full draft only for the opened preview. Share offers a portal link for existing authorized recipients or the scoped client invitation defined by the catalogue. Clearly show recipient, exact revision, permitted action and expiry before an authorized user issues an invitation. Client review pages show only the shared payload and revision-specific decision flow. Copy-link is not a permission grant or approval.
+
+Folder/tag settings and bulk move/tag actions remain capability-controlled, with visibility-impact review and recorded changes. Use the same document IDs from project/department screens. Keep explicit refresh, private originals and existing review/release gates. See the catalogue for control rules and Backend Contracts for Web/Android behavior. Planned UI only; no implementation acceptance is claimed.

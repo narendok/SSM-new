@@ -889,3 +889,7 @@ Web project cards now route the Analysis quick action to the canonical Project A
 ## Shared requirement-to-engineering flow
 
 Follow the [canonical customer-baseline drafting flow](Customer_Baseline_Auto_Drafting_All_Departments.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
+
+## Shared Vault placement
+
+Documents / Shared Vault remains the sole document-management workspace. Folder/tag organization, authorized preview/download, existing-client portal links and scoped external client review/approval follow the [catalogue](../02_Backend_and_API_Contracts/SSM%20One%20Document%20Catalogue%20-%20Auto-Drafting%20Audit%20and%20Native%20Upload%20Rules.md#shared-vault-organization-and-client-sharing), [rebuild UI blueprint](WEB_PORTAL_REBUILD_BLUEPRINT.md#documents--shared-vault-ui-placement) and [shared backend handoff](../02_Backend_and_API_Contracts/Backend%20Contracts.md#planned-shared-vault-webandroid-and-external-client-handoff). No parallel manager, public Vault or automatic approval is introduced.

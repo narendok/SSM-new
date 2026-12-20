@@ -368,3 +368,17 @@ Current reconciliation includes lifecycle/role governance, baseline auto-draftin
 ## Shared requirement-to-engineering flow
 
 Follow the [canonical customer-baseline drafting flow](../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
+
+## Shared Vault organization and client sharing
+
+Use the existing Documents / Shared Vault, not a parallel document manager. Project and department entry points open the same canonical document/revision. Folders/subfolders and tags organize existing records beneath the catalogue contexts; they do not create duplicate originals or replace lifecycle/document approval states.
+
+Folder restrictions intersect existing organization, document, project, department and client permissions; Common never means public. Validate same-organization parents, grants and tag assignments; prevent hierarchy cycles. Restricted ancestor rules apply consistently, including any permitted child-only access without exposing parent/sibling metadata. Moving or deleting folders must never silently widen access or turn protected records into accessible Unfiled records. Govern folder/tag management and bulk changes through configured capabilities; show affected scope and record atomic changes. Retired tags retain history.
+
+Sharing has two routes:
+- Existing authorized staff/client: copy a canonical portal link, rechecking access on open. Copying a link grants no new access.
+- External client review/approval: a scoped recipient invitation/link for one client-safe document revision, with explicit permitted action (view or review/approve), expiry and revocation. This is a planned guest workflow, not a public Vault/folder. Identity assurance and delegated approver authority must be configured and verified before acceptance; possessing/opening the link alone is not approval. Keep internal costing, private remarks, sources and other revisions outside the shared payload. Record the exact presented revision, decision, verified actor and evidence. Revision changes invalidate pending acceptance or require a new invitation. Guest access never grants organization membership or broad document permissions.
+
+The external route requires a reviewed server contract and authenticated/verified-recipient acceptance tests before activation. No live access, public endpoint or anonymous approval is enabled by this plan. General public search/validation remains a separate decision, not implied by client sharing.
+
+Private file delivery is authorized server-side and short-lived. Log access-link issuance accurately; do not label it a completed download. If required audit persistence fails, do not issue access. Existing signed URLs may remain valid until expiry; do not promise instant revocation without an enforcing delivery path. Preserve document history and immutable issued revisions.
