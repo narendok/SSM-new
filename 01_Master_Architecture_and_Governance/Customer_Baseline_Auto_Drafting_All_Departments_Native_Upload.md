@@ -108,6 +108,8 @@ Rows are record/profile references, not a requirement to export one file each. S
 
 ---
 
+[Stage, owner and track reconciliation](Lifecycle_Stage_Owner_and_Track_Mapping.md) identifies where the same source code has a different phase, role or output in the checked-in registry.
+
 ## 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
 [New Hexa stage review crosswalk](New_Hexa_Stage_Review_Crosswalk.xlsx) lists the 82 source stage rows. Candidate company phases are review aids. Confirm each applicable stage ID, owner and track against the configured lifecycle before adopting a mapping.
