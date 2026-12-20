@@ -1,6 +1,6 @@
 # SSM Finance & Expense Portal — Master Implementation Blueprint
 
-> **Location:** `SSM-Planning/08_Post_Plan_and_Gap_Analysis/`
+> **Location:** `SSM-Planning/06_Finance_and_Expense/`
 > **Interactive Visual Model:** [`Finance_Expense_Portal_Prototype.html`](Finance_Expense_Portal_Prototype.html) (open directly in any browser to preview all role views, forms, FY dashboards, Activity Log, and PDF voucher printout without modifying production code)
 > **Goal:** Upgrade the **Budgets & Expenses** module (`SharedBudgetPresentation.tsx` + `SharedBusinessWorkspace.tsx`) with audit-grade traceability, Amatya-inspired dashboards/controls, and clean Zoho Books accounting handoff—while preserving SSM's existing layout, project/supplier links, travel caps, and Android RPC compatibility.
 >
@@ -193,3 +193,9 @@ flowchart TD
 
 * **Phase 1 (Plan A — Core):** Activity Log table + new lifecycle actions (`send_back`, `edit`, `cancel`, `remark`) + `ExpenseDetailDrawer` + `This FY` & `recharts` charts + PDF Voucher & CSV export + `Statutory Payment` category.
 * **Phase 2 (Plan B — Advanced / Scale):** Split `Processing → Disbursed` + partial/instalment re-requests, itemised reimbursement line-items, SQL-aggregated dashboard RPC (for 10k–20k+ rows), Excel `.xlsx` with clickable links, Zoho Books bill sync webhook, and Android `SharedBusinessScreen.kt` parity.
+
+## Published Finance policy and source examples
+
+Read budget utilization alerts, advance aging bands, cost and margin alerts and invoice-match tolerances from [Master Settings](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates). Finance proposes the values and configured approvers review the policy revision. Workbook examples such as 80/100 percent utilization, 15/30 days aging and 10 percent BOM overrun stay as source examples until approved. A missing rule is a configuration review item.
+
+For invoice settlement, link the approved purchase order, eligible receipt or acceptance evidence and verified supplier invoice. Evaluate configured quantity and price tolerances against the recorded policy revision. Place unresolved mismatches on hold. Any permitted exception requires its reason and an authorized decision before payment.

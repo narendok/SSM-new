@@ -116,6 +116,10 @@ Handoffs are persistent, attributable events tied to exact versions. A request, 
 - Task templates are versioned and scoped to a selected lifecycle/track, project type and applicability. Generate them only after an authorized project baseline/configuration decision. Duplicate generation must be prevented; users review scope/owners before tasks become active.
 - Never automatically mark a task/gate done from a generated document, uploaded file, elapsed time, successful build, fixture, demo animation, or external certificate reference alone.
 
+### Resolve backwards dependencies before publishing
+
+In the checked-in registry, concept bench checks (HW_12, TG-2) wait on accepted prototype parts (HW_08), which follows the prototype component request (HW_07). Both parts stages are assigned to TG-4 in that registry. The planning default is to schedule required PoC request and acceptance work in TG-2, or use the applicable reviewed reuse evidence. Keep later supplier fabrication, enclosure build and prototype box-build under their existing applicable phases. Validate in Settings preview that a mandatory predecessor can be satisfied without advancing a later phase first. Also resolve two later cases before publishing: HW_37 production readiness must follow the approved HW_34 production BOM and HW_35 fabrication package. FW_13 trial diagnostics may use the approved trial build, while post-release monitoring requires the production release in FW_12. Validate the selected configuration rather than skipping a required predecessor.
+
 ## Milestone and gate definition checklist
 
 Every reusable milestone/gate definition should specify:

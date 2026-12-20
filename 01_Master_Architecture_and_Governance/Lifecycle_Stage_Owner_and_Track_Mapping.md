@@ -60,10 +60,10 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 |---|---|---|---|---|---|
 | 2 / G0_01 | G0_01 Project Kickoff & Charter Lock | TG-0 | HR | HW, FW, SW, HW+FW, FW+SW, Full, Ready | HR seed is a coordinator default. Project start remains a separate authorized decision; HR does not inherit sign-off. |
 | 3 / G0_02 | G0_02 Hardware Technical Feasibility & Preliminary Costing | TG-0 | EHW | HW, HW+FW, Full | Registry match. Apply project-specific conditions. |
-| 4 / G0_03 | G0_03 Mechanical Feasibility & Enclosure Sizing | TG-0 | MMF | HW, HW+FW, Full | Seed owner MMF conflicts with design sizing ownership in MECH. Keep MMF consultation for manufacturing. |
+| 4 / G0_03 | G0_03 Mechanical Feasibility & Enclosure Sizing | TG-0 | MMF | HW, HW+FW, Full | Planning default: MECH owns enclosure design and fit. MMF owns assigned manufacturing feasibility, tooling and capacity review. Configure the task split in the same stage. |
 | 5 / G0_04 | G0_04 Firmware Architecture Feasibility & Resource Sizing | TG-0 | FW | FW, HW+FW, FW+SW, Full | Registry match. Apply project-specific conditions. |
 | 6 / G0_05 | G0_05 Cloud & Software Architecture Sizing | TG-0 | SW | SW, FW+SW, Full | Registry match. Apply project-specific conditions. |
-| 7 / G0_06 | G0_06 Joint Feasibility Review & Gate 0 Sign-Off | TG-0 | HR | HW, FW, SW, HW+FW, FW+SW, Full, Ready | HR seed owner differs from cross-functional feasibility and authorized sign-off. Some prerequisite stages do not apply on every track. Track applicability review for prerequisite(s): G0_02, G0_03, G0_04, G0_05. |
+| 7 / G0_06 | G0_06 Joint Feasibility Review & Gate 0 Sign-Off | TG-0 | HR | HW, FW, SW, HW+FW, FW+SW, Full, Ready | Project coordinator collects feasibility inputs. Each applicable department lead owns its response, and the authorized gate approver records the joint decision. Determine required reviews from the opportunity scope, since the final track is selected at feasibility. Record reviewed exclusions for G0_02 through G0_05 where appropriate. A final track or earlier HR coordination cannot stand in for the gate approval. |
 
 ## Source phase TG-1
 
@@ -88,13 +88,13 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
 | 17 / HW_06 | HW_06 Evaluation setup or breadboard | TG-2 | EHW | HW, HW+FW, Full | Registry match. Apply project-specific conditions. |
-| 18 / HW_07 | HW_07 Prototype component request | TG-4 | EHW | HW, HW+FW, Full | Phase drift: source TG-2, registry TG-4. Use the published phase. |
+| 18 / HW_07 | HW_07 Prototype component request | TG-4 | EHW | HW, HW+FW, Full | Sequencing conflict: TG-2 bench checks depend on prototype parts through HW_08. Plan the required prototype request in TG-2 when the PoC needs new parts. Keep the stage ID and review the phase change in Settings. |
 | 19 / G2_01 | G2_01 Client PoC Demo & Sign-Off | TG-2 | EHW | HW, HW+FW, Full | PoC acceptance is distinct from PRS sign-off, project start and production release. Apply only where needed. |
-| 20 / HW_08 | HW_08 Prototype procurement and acceptance references | TG-4 | PUR | HW, HW+FW, Full | Phase drift: source TG-2, registry TG-4. Use the published phase. |
+| 20 / HW_08 | HW_08 Prototype procurement and acceptance references | TG-4 | PUR | HW, HW+FW, Full | Sequencing conflict: HW_12 in TG-2 depends on the accepted prototype parts. PUR should complete this evidence in TG-2 when required for the PoC. Where existing parts are reused, link approved inventory and acceptance evidence or record the reviewed dependency resolution. |
 | 21 / HW_09 | HW_09 Pinout and draft hardware-firmware interface | TG-2 | EHW | HW, HW+FW, Full | Registry match. Apply project-specific conditions. |
 | 22 / HW_10 | HW_10 Circuit calculations and simulation | TG-3 | EHW | HW, HW+FW, Full | Phase drift: source TG-2, registry TG-3. Use the published phase. |
 | 23 / HW_11 | HW_11 Symbols footprints and native models | TG-3 | EHW | HW, HW+FW, Full | Phase drift: source TG-2, registry TG-3. Use the published phase. |
-| 24 / HW_12 | HW_12 Concept peripheral and signal checks | TG-2 | EHW | HW, HW+FW, Full | Registry match. Apply project-specific conditions. |
+| 24 / HW_12 | HW_12 Concept peripheral and signal checks | TG-2 | EHW | HW, HW+FW, Full | Bench validation requires a ready evaluation setup and the applicable accepted prototype parts. Verify that HW_06 and HW_08 evidence can be completed before this TG-2 gate. Do not leave a required predecessor in a later phase. |
 | 25 / HW_13 | HW_13 Design risk review | TG-3 | EHW | HW, HW+FW, Full | ENGG B5 DFMEA starts iteratively during concept work. Stage evidence can refine it. Phase drift: source TG-2, registry TG-3. Use the published phase. |
 | 26 / HW_14 | HW_14 Verification planning | TG-3 | QA | HW, HW+FW, Full | DVP review draft precedes baseline lock. Later stage evidence is a review/update of the same plan; D1 test results require actual evidence. Phase drift: source TG-2, registry TG-3. Use the published phase. |
 | 27 / HW_15 | HW_15 Schematic preparation | TG-3 | EHW | HW, HW+FW, Full | Phase drift: source TG-2, registry TG-3. Use the published phase. |
@@ -160,9 +160,9 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
 | 61 / HW_33 | HW_33 Pilot or field evaluation | TG-6 | EHW | HW, HW+FW, Full | Registry field evaluation differs from ENGG/SOP firmware release references. Keep field E7 and firmware C2/C5 separate. |
-| 62 / HW_37 | HW_37 Production handover readiness | TG-6 | EMF | HW, HW+FW, Full | Registry EMF production readiness differs from New Hexa QA regulatory certification. Use ENGG D5/QA for applicable certification. |
-| 63 / FW_12 | FW_12 Controlled firmware release | TG-7 | FW | FW, HW+FW, FW+SW, Full | Registry places controlled release in TG-7; New Hexa puts binary freeze in TG-6. Verify pre-release vs released revision before adopting. Phase drift: source TG-6, registry TG-7. Use the published phase. |
-| 64 / FW_13 | FW_13 Field support and update monitoring | TG-6 | FW | FW, HW+FW, FW+SW, Full | Registry match. Apply project-specific conditions. |
+| 62 / HW_37 | HW_37 Production handover readiness | TG-6 | EMF | HW, HW+FW, Full | Registry EMF production readiness differs from New Hexa QA regulatory certification, which uses ENGG D5/QA. The TG-6 registry stage requires the TG-7 production BOM and fabrication package (HW_34/HW_35). Schedule production handover readiness at or after those approvals in the published configuration. Keep QA certification separate. |
+| 63 / FW_12 | FW_12 Controlled firmware release | TG-7 | FW | FW, HW+FW, FW+SW, Full | Keep controlled firmware release in TG-7. TG-6 may pin an approved field-trial build to its exact revision and permitted use. Trial acceptance does not authorize production deployment. Promote or supersede the trial build through C2 release controls after required reviews. Use C5 separately for diagnostic firmware. |
+| 64 / FW_13 | FW_13 Field support and update monitoring | TG-6 | FW | FW, HW+FW, FW+SW, Full | TG-6 field diagnostics require the exact approved trial build and field evidence. The registry currently requires TG-7 production release (FW_12). Separate trial diagnostics from post-release monitoring in the published profile. Retain FW_12 for work requiring a production release. |
 | 65 / SW_10 | SW_10 Controlled deployment | TG-6 | SW | SW, FW+SW, Full | Registry match. Apply project-specific conditions. |
 
 ## Source phase TG-7
@@ -187,7 +187,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 | 72 / HW_35 | HW_35 Final fabrication and panel package | TG-7 | EHW | HW, HW+FW, Full | Registry fabrication package differs from ENGG/SOP dispatch and installation handover references. Keep ENGG B7, E4/E7 and E6 separate. Phase drift: source TG-8, registry TG-7. Use the published phase. |
 | 73 / HW_36 | HW_36 Relevant design-change closure | TG-7 | EHW | HW, HW+FW, Full | Phase drift: source TG-8, registry TG-7. Use the published phase. |
 | 74 / G8_01 | G8_01 PPAP Level 3 & PSW Submission | TG-8 | QA | HW, HW+FW, Full | PPAP level and required evidence come from customer/QA applicability; no universal Level 3 default. |
-| 75 / G8_02 | G8_02 OEM Line Audit & Run-at-Rate Verification | TG-8 | HR | HW, HW+FW, Full | HR seed owner conflicts with plant/QA line-audit deliverable. Confirm QA approval and EMF execution. |
+| 75 / G8_02 | G8_02 OEM Line Audit & Run-at-Rate Verification | TG-8 | HR | HW, HW+FW, Full | Planning default: EMF executes the electronics line audit and run-at-rate work; MMF owns applicable mechanical line work. QA owns evidence review and quality disposition. HR coordinates training when assigned. |
 | 76 / G8_03 | G8_03 Golden Sample & Master Calibration Archive | TG-8 | QA | HW, HW+FW, Full | Apply the confirmed scope rule to golden sample and calibration evidence. QA reviews the sample and calibration revision when required by approved scope. Require a compatible approved firmware revision when that evidence depends on firmware. Otherwise record a reviewed Not Applicable decision for FW_12. |
 | 77 / — | G8_04 Mass Production Handover & Ramp-Up | TG-8 | HR | HW, HW+FW, Full | Workbook row 77 has no stable ID. Checked-in registry allocates G8_04. HR default may coordinate training; EMF owns manufacturing handoff and QA disposition stays independent. |
 
@@ -198,7 +198,7 @@ Manage these mappings through [Portal Settings](SSM_ONE_MASTER_PLAN.md#configura
 | Source row / code | Registry stage | Registry phase | Default owner | Seed tracks | Review note |
 |---|---|---|---|---|---|
 | 78 / G9_01 | G9_01 Project Wrap-up Checklist & Audit Readiness | TG-9 | QA | HW, FW, SW, HW+FW, FW+SW, Full, Ready | Confirmed planning rule: keep the authorized closure approval on every track and review the evidence required by its approved scope. Software-only uses approved release and acceptance evidence. Ready-made uses delivery and installation acceptance where applicable. For G8_04, SW_11 or FW_13 outside approved scope, record a reviewed Not Applicable decision with its reason. Apply the same rule to other closure evidence. Verify server behavior before activation. |
-| 79 / G9_02 | G9_02 Final Budget Reconciliation & Cost Variance Analysis | TG-9 | HR | HW, FW, SW, HW+FW, FW+SW, Full, Ready | HR seed owner conflicts with Finance ownership of budget reconciliation and cost variance. |
+| 79 / G9_02 | G9_02 Final Budget Reconciliation & Cost Variance Analysis | TG-9 | HR | HW, FW, SW, HW+FW, FW+SW, Full, Ready | Planning default: FIN owns cost reconciliation, variance and approval routing. HR/Operations may coordinate the closure packet. Sales and Purchasing provide approved source records. |
 | 80 / G9_03 | G9_03 Post-Launch Risk Scoring & Residual Risk Assessment | TG-9 | QA | HW, FW, SW, HW+FW, FW+SW, Full, Ready | Registry match. Apply project-specific conditions. |
 | 81 / G9_04 | G9_04 Cross-Functional Retrospective & Lessons Learned | TG-9 | HR | HW, FW, SW, HW+FW, FW+SW, Full, Ready | HR seed may coordinate. Project lead and applicable department owners own F2 engineering lessons and actions. |
 | 82 / G9_05 | G9_05 Design Artifact, Codebase & Test Jig Archival | TG-9 | EHW | HW, FW, SW, HW+FW, FW+SW, Full, Ready | EHW seed cannot cover SW/FW-only or catalog closure by itself. Use applicable artifact owner and released revisions. |

@@ -148,9 +148,9 @@ Source tab: 13_Fin_Budget_PnL.
 |---|---|---|---|---|
 | Quoted Commercial Revenue | Auto-Link (SAL Quote) | Unit price, NRE, Tooling revenue, currency | Yes | Restricted to FIN / SAL / ADMIN |
 | Feasibility & Architecture Cost Estimate | Auto-Draft (HW_04 + Dept Estimates) | Engineering hours, Lab/Cert fees, Tooling CapEx, Consumables | Yes | Pinned baseline before project start |
-| Actual Spend & Burn-Down | System Roll-Up (POs + Approved Expenses) | PO commitments, Vendor Invoices, Travel/Advance claims | Yes | Includes 80% / 100% budget threshold alerts |
-| Advance Pay Aging & Reconciliation | System Roll-Up (Finance Expense Log) | Unadjusted advance age (15/30+ days), settlement ref | Yes | Per Expenses Claim & Advance Pay template |
-| Gross Margin % & Cost Variance | System Computed (Read-Only) | Quoted - Actuals, Variance vs Feasibility Estimate | Yes | Flags negative margin or &gt;10% BOM overrun |
+| Actual Spend & Burn-Down | System Roll-Up (POs + Approved Expenses) | PO commitments, Vendor Invoices, Travel/Advance claims | Yes | Source example: 80% / 100%. Apply approved configured budget alerts. |
+| Advance Pay Aging & Reconciliation | System Roll-Up (Finance Expense Log) | Unadjusted advance age and settlement ref. 15/30+ days is a source example. | Yes | Per Expenses Claim & Advance Pay template |
+| Gross Margin % & Cost Variance | System Computed (Read-Only) | Quoted - Actuals, Variance vs Feasibility Estimate | Yes | Source examples: negative margin and &gt;10% BOM overrun. Apply approved configured limits. |
 
 ## DEL-14 3-Way Match AP & Payment Voucher
 
@@ -160,7 +160,7 @@ Source tab: 14_Fin_3Way_Match_AP.
 |---|---|---|---|---|
 | PO & GRN Reference Match | Auto-Link (PUR PO + STR GRN) | PO No, GRN No, Received Qty, Unit Price | Yes | Blocks settlement if GRN missing |
 | Vendor Invoice & Tax Details | Native Upload + Human Verification | Invoice PDF, GSTIN, Invoice Qty/Total | Yes | Never fabricated; requires actual vendor invoice |
-| Tolerance & Variance Check | System Computed | Qty variance = 0, Price variance within policy | Yes | Discrepancy puts invoice on HOLD |
+| Tolerance & Variance Check | System Computed | Use approved configured quantity and price tolerances. Source example: zero quantity variance. | Yes | Discrepancy puts invoice on HOLD |
 
 ## DEL-15 Commercial Quotation & Costing Input
 
