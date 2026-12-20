@@ -110,6 +110,8 @@ Rows are record/profile references, not a requirement to export one file each. S
 
 ## 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
+[New Hexa stage review crosswalk](New_Hexa_Stage_Review_Crosswalk.xlsx) lists the 82 source stage rows. Candidate company phases are review aids. Confirm each applicable stage ID, owner and track against the configured lifecycle before adopting a mapping.
+
 This table is a source-reference crosswalk, not a competing execution sequence or an adopted stage registry. Section 1 governs the approved drafting order and the master/lifecycle plan governs actual configured stages. Initial architecture/KPA/tentative BOM precede schematic/PCB; later rows may refine them, not postpone their first creation. Source role numbers and HW/Gate aliases do not seed departments or grant permissions. Resolve outstanding source-stage discrepancies before activation.
 
 
@@ -126,7 +128,7 @@ This table is a source-reference crosswalk, not a competing execution sequence o
 | **Gate 6: Field Validation, Homologation & Pilot Sign-Off** | `QA`, `EHW`, `FW`, `PM` | Field Trials, Applicable Certification / Homologation Dossier, Pilot Sign-Off | `DEL-06`, `ADM-02` (`Audit Dossier`) |
 | **Gate 7: Pre-Production Pilot & Controlled Launch** | `EMF`, `QA`, `MMF`, `SCM` | `Control Plan`, `PFMEA`, `EOL` Test Jig Specs, Startup Checklist, `FAI` | `DEL-05` (`Jig Pkg`), `QA-02..03`, `MECH-03`, [EOL Jig Specs Part 3](./Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
 | **Gate 8: Industrialization, Part Approval (PPAP) & Ramp-Up** | `QA`, `EMF`, `SCM`, `OPS` | `PPAP`/`PSW`, `MSA`/`SPC`/Calibration, `EOL` Unit Records, `FQC`, `NCR`/`SCAR` | `DEL-07` (`EOL Unit`), `DEL-08` (`NCR/8D`), `QA-04..05`, `PUR-04`, [QA/Mfg Workflow](./Department_Graphical_Automation_Workflows.md) |
-| **Gate 9: Handover, Audit Compliance & Project Closure** | `PM`, `QA`, `OPS`, `SAL`, `FIN` | `PDI`, Install & User Guide, Project P&L Closure, `3-Way Match`, `RMA` Handoff, `LLR` | `DEL-12` (`User Guide`), `DEL-13` (`P&L`), `DEL-14` (`3-Way Match`), `SIT-01`, `ADM-02` |
+| **Gate 9: Handover, Audit Compliance & Project Closure** | `PM`, `QA`, `OPS`, `SAL`, `FIN` | `PDI`, Install & User Guide, Project P&L Closure, `3-Way Match`, `RMA` Handoff, `LLR` | [`DEL-12` (E6 Installation Manual)](SSM_Unified_ENGG_Deliverables_Blueprint.md#e6-installation-manual-data-bindings), `DEL-13` (`P&L`), `DEL-14` (`3-Way Match`), `SIT-01`, `ADM-02` |
 
 
 ## Optional example — not a default project requirement
@@ -187,6 +189,13 @@ Admin configures shared company identity, numbering, department registry and aut
 Reuse authorized customer/profile data and SOR candidates; ask only applicable missing/conflicting questions. Keep stable question/parameter IDs, original text, clause/page, value, unit, comparator, conditions, variant, source revision and answer state. Zero/false, unknown, not applicable and intentional blank are distinct. Reviewed normalization never silently overwrites original values. Intake supports save/resume, clarification and versioned customer/engineering acceptance. Architecture, final pin maps, stress conclusions, FMEA assessments, actual tests, change decisions, PPAP and released claims require later-stage sources.
 
 ### One contextual creation flow and generation pipeline
+
+| Entry | Trigger | Result |
+|---|---|---|
+| Smart Import | Review extracted values and resolve source matches | Reviewed updates to the authorized target record |
+| Native Upload | Register an original file with its applicable profile and permissions | Controlled original and revision in the Vault |
+| Generated Draft | Select an applicable profile and its available project inputs | Editable, unissued draft linked to the input and template revisions |
+
 
 1. From a role workspace, task, stage or Docs Vault, open one compact dialog. Prefill project/enquiry, applicable stage, role, profile, owner and available verified fields. Common/operational documents can have no project. Show Draft, Upload original and Reuse where supported; explain missing inputs inline.
 2. Resolve bindings using authorized source records and exact revisions. Show the parameters used, their provenance and gaps. AI can suggest editable wording from this context; use validated calculations for numbers and retain deterministic source links. Uploaded files retain original bytes, type, size, checksum and immutable revision metadata.

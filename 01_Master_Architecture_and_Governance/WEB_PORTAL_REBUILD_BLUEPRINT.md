@@ -29,6 +29,18 @@ Keep Overview, Tasks, Projects, Team, Registers, Documents, Approvals, Smart Upl
 - Install from the dependency lockfile. Use the checked-in [staging environment example](https://github.com/narendok/ssm-new-web/blob/main/.env.staging.example) to configure an ignored local TEST environment. Apply the reviewed schema migrations to the new isolated database before loading fictional fixtures or signing in.
 - Use `npm run dev:staging` to run the TEST-connected portal locally. Check the deployed target and database contract separately before promoting a build.
 
+## Company flow and record handoffs
+
+| Handoff | Record and decision |
+|---|---|
+| Customer → Sales → Finance | Enquiry and customer registration. Sales coordinates clarification and Finance reviews the customer registration under the configured approval route. |
+| Sales → Client and feasibility reviewers | Selected wizard inputs feed PRS and DVP review drafts. Client signs the exact PRS revision after row review. Required internal reviews and authorized baseline lock precede the separate project start decision. |
+| Project → Engineering → Purchasing | The locked baseline supplies SAR, key parts and tentative BOM. Purchasing validates part and quote records. Engineering advances schematic and PCB work against applicable dependencies. |
+| Engineering → Production → QA → Dispatch | Released design and firmware revision, BOM and test plan feed production. Record unit/lot identity and QA disposition before controlled dispatch. |
+| Dispatch → Service → Client | Service receives shipment and as-built identity. Client workspace shows authorized project and delivery updates and opens released Vault documents, applicable visit reports or support tickets. |
+
+See the [lifecycle roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) for track applicability and [intake handoff](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) for field mappings.
+
 ## The project path
 
 | Destination | Required behavior |

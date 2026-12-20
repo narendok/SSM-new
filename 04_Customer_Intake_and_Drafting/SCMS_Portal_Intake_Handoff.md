@@ -8,6 +8,10 @@ Status: intake source and mapping reference. The current Web flow and live verif
 - SCMS_Customer_Data_Drafting_Templates.json: document draft profiles and field-to-document bindings; this is not a question-bank export.
 - Templates/Autodrafted Template (Header Footer Reference).docx: header/footer and branding reference only; the sample procedure body is excluded.
 
+## Workbook ownership
+
+The intake question bank is the maintained review register for question wording, choices, units and applicability. The [deliverables workbook](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx) binds the same 699 question IDs to document fields. Its copied question values, automotive presets and source department tags provide traceability. Update intake wording in the question register and use the portal's published catalogue and routing for runtime. Treat qualification limits and compliance applicability as project decisions.
+
 ## Intended client flow
 
 Sales shares a scoped enquiry/client link. Reuse the authenticated customer's company/contact profile and ask for missing details. Allow the customer to create a new device/project enquiry, upload SOR/reference documents, fill applicable fields, and save/resume. A submitted enquiry is not automatic project activation.

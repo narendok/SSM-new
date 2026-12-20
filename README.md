@@ -12,6 +12,8 @@ This repository contains the SSM One portal plans, backend contracts, build refe
 - [Project lifecycle roadmap](https://github.com/narendok/ssm-new-web/blob/main/docs/PROJECT_LIFECYCLE_ROADMAP.md) summarizes the agreed workflow, draft dependencies and current TEST acceptance gates.
 - [Web implementation plan](https://github.com/narendok/ssm-new-web/blob/main/SSM_ONE_WEB_IMPLEMENTATION_PLAN.md) records detailed implementation and dated verification evidence.
 
+- Android references: [project context](https://github.com/narendok/SSM-new-app/blob/main/docs/SSM_ONE_PROJECT_CONTEXT.md), [Web–Android parity evidence](https://github.com/narendok/SSM-new-app/blob/main/docs/evidence/SCMS_MOBILE_WEB_FEATURE_PARITY_REPORT.md) and [planning backend contract snapshot](02_Backend_and_API_Contracts/Mobile%20Backend%20Contract.json).
+
 ## Folder Structure
 
 ### [`01_Master_Architecture_and_Governance/`](./01_Master_Architecture_and_Governance/)
@@ -32,7 +34,7 @@ Database, RPC, mobile API contracts, and controlled document rules:
 - `Mobile Backend Contract.json` — Mobile app JSON API contract.
 - [Customer-baseline workflow](01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#4-document-control-native-upload-audit-and-shared-vault) — merged auto-drafting, audit, native-upload and Vault rules; [family/source JSON registry](02_Backend_and_API_Contracts/SSM%20One%20Document%20Catalogue%20-%20Auto-Drafting%20Audit%20and%20Native%20Upload%20Rules.json) remains companion data.
 - `Audit_Folder_Record_Formats_and_SOP_Catalogue.md` — Complete catalogue of official HLPL SOPs, matrices, KPI sheets, and record-making formats from `H:\My Drive\Workspace_SSM\SSM Audit Docs new`.
-- `HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx` — 17-tab Excel matrix fixing the exact Content Type (`Auto-Draft`, `Human Entry`, `Native Upload`, `Station Telemetry`, `Blank Until Approved`), 699-parameter mappings, and boundaries for each deliverable (`PRS`, `HSI`, `Test Workbook`, `FW Pkg`, `Jig Pkg`, `DVP&R`, `EOL Unit`, `NCR`, `BOM`, `CRS`, `Key Part Selection`, `Installation & User Guide`, `13_Fin_Budget_PnL`, `14_Fin_3Way_Match_AP`, and `15_Sales_Quote_Costing`).
+- `HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx` — maintained 17-tab Excel matrix covering content type (`Auto-Draft`, `Human Entry`, `Native Upload`, `Station Telemetry`, `Blank Until Approved`), 699-parameter mappings, and boundaries for each deliverable (`PRS`, `HSI`, `Test Workbook`, `FW Pkg`, `Jig Pkg`, `DVP&R`, `EOL Unit`, `NCR`, `BOM`, `CRS`, `Key Part Selection`, `Installation & User Guide`, `13_Fin_Budget_PnL`, `14_Fin_3Way_Match_AP`, and `15_Sales_Quote_Costing`).
 
 ### [`03_HR_and_People_Operations/`](./03_HR_and_People_Operations/)
 End-to-end HR automation, onboarding, job profiles, and interview question bank:
@@ -44,7 +46,7 @@ End-to-end HR automation, onboarding, job profiles, and interview question bank:
 Sales intake, guided requirement wizard, customer master sync, and document drafting templates:
 - `Auto_guided_requirement_SSM.html` — 7-step guided requirement wizard.
 - `SCMS_Portal_Intake_Handoff.md` & `SCMS_Customer_Data_Drafting_Pack.md` — Intake handoff & drafting specs.
-- `Device_Installation_and_User_Guide_Index.md` — Complete 8-section auto-draft outline for the On-Premise / Device Installation & User Guide manual (`DEL-12`).
+- [E6 Installation Manual bindings](01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md#e6-installation-manual-data-bindings).
 - `SCMS_Expanded_Customer_Intake_Question_Bank.xlsx` — Customer intake question bank.
 - `CUSTOMER_MASTER_DATA_EXTENDED_SYNC.json` & `SCMS_Customer_Data_Drafting_Templates.json`
 - `Templates/Autodrafted Template (Header Footer Reference).docx`
@@ -53,14 +55,13 @@ Sales intake, guided requirement wizard, customer master sync, and document draf
 Strictly isolated demo/sample data and test plans (kept separate from production specs):
 - `Sample Data and Test Plan.md` — Canonical `DEMO_ONLY` fixture rules & test plan.
 - `SCMS_Full_Lifecycle_Demo_Seed_Pack.json` — Non-redundant seed JSON covering Master Intake (Customers, Suppliers, Parts), Sales Enquiries/Opportunities, Multi-Track Lifecycle Projects (`TG-0`–`TG-9` aligned with `New Hexa Format`), and HR Automation samples.
-- `SCMS_Running_Company_Demo_Walkthrough.md` — Walkthrough of the running-company demo dataset.
 
 ### [`07_Exported_Docs_and_References/`](./07_Exported_Docs_and_References/)
 Exported `.docx` and `.xlsx` reference documents and audit checklists:
 - `Automotive Product Lifecycle & IATF 16949 QMS Master Framework.docx`
 - `Smart Company Management System & Automated Lifecycle Documentation.docx`
 - `Smart Company document management system audit checklist .xlsx`
-- `New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx`
+- `New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx` — source export. Use the [stage review crosswalk](01_Master_Architecture_and_Governance/New_Hexa_Stage_Review_Crosswalk.xlsx) to reconcile its 82 stage entries against the configured lifecycle.
 - Exported `.docx` copies of the 4 core SCMS specifications.
 
 ### [`08_Post_Plan_and_Gap_Analysis/`](./08_Post_Plan_and_Gap_Analysis/)

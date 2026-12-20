@@ -126,6 +126,23 @@ The B identifiers below are stable profile references, not a mandatory execution
 | **E6** | **OEM & Industrial Installation and User Manual** *(DocType: `IUM`)* | Detailed combined installation & user manual for OEMs and industrial integrators | Product overview & architecture; **shared device photos & full system block diagram**; mechanical mounting & IP/env ratings; full connector/harness pinout & electrical limits; detailed installation & wiring; configuration, protocols & diagnostics; troubleshooting; maintenance/service intervals; compliance & support/rev | Product/variant, supply & surge limits, full pinout/harness, mounting/torque, env/IP limits, FW/protocol config, fault codes, diagnostics, service interval, compliance, contacts |
 | **E7** | **Dispatch / Field Trial / RMA** | Deployment & field service traceability | Serial/IMEI/lot; config; packing/dispatch; acceptance; site install; issue/return; triage; repair/retest; closure | Customer/site, unit IDs, HW/FW/BOM, shipment/date, test status, issue code, evidence, disposition, replacement, approver |
 
+#### E6 Installation Manual data bindings
+
+Source deliverable `DEL-12` maps to E6 (`IUM`) for applicable projects. E5 remains the Quick-Start Guide. Use the released variant and applicable approved sources for wiring limits, torque, ingress rating, commissioning and service policy. Flag missing values for review.
+
+| Section | Content | Source binding |
+|---|---|---|
+| 1. Document control and safety | Model, HW/FW revision, safe power-off, ESD, fuse and reverse-polarity limits, exclusions | Approved PRS; supply protection and gap list |
+| 2. Package contents | Unit, harness, antennas, kit, SIM/eSIM and identifier checks | Packaging and EOL records; approved BOM and serialization |
+| 3. Technical specifications | Supply ranges, sleep current, dimensions, mass, environment, ingress and backup battery | Approved baseline and verified variant specifications |
+| 4. Wiring and pinout | Connector, wire colors, power, vehicle bus, serial interfaces, I/O and applicable termination/fuse limits | Released HSI and PRS interfaces |
+| 5. Mounting and sealing | Surface, hardware, torque, seals and antenna clearance | Mechanical work instruction, dimensions and ingress evidence |
+| 6. Field commissioning | Wiring and fuse checks, power-on, LEDs, unit/SIM identity, telemetry and applicable diagnostic checks | Approved firmware and service instructions; cellular and GNSS configuration |
+| 7. Troubleshooting | Indicator meanings and first-level fault isolation | Released HSI and approved service instructions |
+| 8. Maintenance and support | Inspection intervals, warranty, RMA and escalation | Approved service warranty and escalation policies |
+
+Source references: hardware SOP entries HW_02, HW_28 and HW_35; Service & Support SOP and escalation matrix; [deliverables workbook](../02_Backend_and_API_Contracts/HLPL_Auto_Draft_Deliverables_Content_Matrix_v2.xlsx) tab 12_Install_User_Guide.
+
 ### Domain F: Project Control & Learning
 | ID | Deliverable | Purpose | Required TOC / Sections | Key Source Parameters |
 | :--- | :--- | :--- | :--- | :--- |

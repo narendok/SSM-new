@@ -28,6 +28,15 @@ RACI describes work responsibility only. It never grants record access, approval
 
 **Initial implementation checkpoint, 10 November:** the seven-track entry-stage slice is loaded and save/reload verified in browser-local TEST. Its manifest records the actual saved counts and selected Settings revision. Remaining later-phase, document/profile, original-file, supplemental-scenario, shared TEST and Android coverage stays planned. See the web implementation plan for runtime details; loading a fixture does not complete its business walkthrough.
 
+### Running-company walkthrough scenarios
+
+Use the [DEMO_ONLY seed pack](SCMS_Full_Lifecycle_Demo_Seed_Pack.json) to inspect these examples. The current fixture configuration controls department routing and stage applicability.
+
+- Master intake: customers DEMO-CUS-001 and DEMO-CUS-002, suppliers DEMO-SUP-001 and DEMO-SUP-002, and sample inventory with opening balances.
+- Sales: DEMO-ENQ-01 demonstrates guided requirements and a Draft SOR with no final value. DEMO-OPP-01 demonstrates configured feasibility routing.
+- Lifecycle: compare hardware only, hardware plus firmware, full stack with EOL serialization, software only, and ready-made deployment. The track and stage values in the seed are fixture inputs.
+- HR: sample job and internship vacancies link to JP-01 and JP-02. The sample intern pathway connects DEMO-OFF-DEMO-001 to DEMO-INT-DEMO-001.
+
 ### Canonical employee and organization-chart sample roster
 
 This plan owns the reusable fictional employee roster used to exercise profile, department-role, lead-routing and task-assignee behavior. The [master plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#department-ownership-and-multiple-lead-roles) owns the organizational-chart level meanings and Settings rules; this roster assigns fictional people to sample department roles without redefining those rules. Runtime implementations must load the roster from the shared fixture source `ssm-new-web/src/lib/demo-organization-roster.ts`; do not maintain parallel employee lists in profile cards, team views, login previews or directories. A fresh portal build should import this fixture contract and keep its `DEMO_ONLY` marker visible. Browser-local fixtures remain separate from authenticated Shared TEST people and never seed production.
