@@ -1,4 +1,4 @@
-# Customer Baseline Auto-Drafting Blueprint Across All Departments — Company-Wide Workflow & Department Handoffs
+# Customer Baseline Auto-Drafting Blueprint Across All Departments — Native Upload, Document Control & Vault
 
 ## Reading map — two maintained documents
 
