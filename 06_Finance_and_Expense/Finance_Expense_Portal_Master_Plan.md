@@ -194,7 +194,11 @@ flowchart TD
 * **Phase 1 (Plan A — Core):** Activity Log table + new lifecycle actions (`send_back`, `edit`, `cancel`, `remark`) + `ExpenseDetailDrawer` + `This FY` & `recharts` charts + PDF Voucher & CSV export + `Statutory Payment` category.
 * **Phase 2 (Plan B — Advanced / Scale):** Split `Processing → Disbursed` + partial/instalment re-requests, itemised reimbursement line-items, SQL-aggregated dashboard RPC (for 10k–20k+ rows), Excel `.xlsx` with clickable links, Zoho Books bill sync webhook, and Android `SharedBusinessScreen.kt` parity.
 
-## Published Finance policy and source examples
+## Finance policy revision 1
+
+**Status:** Draft for Finance review. **Owner:** Finance. **Effective date:** set on publication. **Scope:** budget alerts, advance aging, cost and margin alerts, and three-way invoice matching. This draft supplies initial values for a new policy. If an organization already has a published policy, compare it before proposing a new revision and preserve its current settings until the change is approved.
+
+### Initial settings
 
 Read budget utilization alerts, advance aging bands, cost and margin alerts and invoice-match tolerances from [Master Settings](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates). Finance proposes the values and configured approvers review the policy revision. The initial configurable values below are SSM starting points. The budget and aging values use the workbook examples. Before activation, publish the policy through the configured Finance review route. A missing rule is a configuration review item.
 
@@ -206,3 +210,17 @@ Read budget utilization alerts, advance aging bands, cost and margin alerts and 
 | Three-way invoice match | Start with zero additional tolerance on billed quantity above the eligible approved and accepted balance, and zero positive unit-price variance from the approved PO. Compare cumulative bills to the remaining eligible quantity. Matched partial bills may proceed through ordinary approval. Apply currency rounding according to configured document precision. Exceptions require an authorized decision and audit reason. |
 
 For invoice settlement, link the approved purchase order, eligible receipt or acceptance evidence and verified supplier invoice. Evaluate configured quantity and price tolerances against the recorded policy revision. Place unresolved mismatches on hold. Any permitted exception requires its reason and an authorized decision before payment.
+
+### Review, publication and audit
+
+Finance prepares the draft and reviews the configuration preview against representative budget, advance and invoice records. Show the change from the currently published revision, affected scopes, and proposed effective date. The configured authorized approver records a decision before publication. Audit author, reviewer, publisher, effective date, rationale and changed settings. A revision is immutable after publication. Follow-up corrections use a new revision with the same review route.
+
+Pin each evaluated transaction to the policy revision used for its decision. Do not silently recalculate approved or settled records. Re-evaluate an open item under a later revision only through an authorized, recorded review. If an organization needs a scoped override, publish its applicability and values explicitly. Missing or ambiguous configuration goes to review.
+
+### Acceptance before activation
+
+- Show warning and critical alerts at the configured budget thresholds, without double-counting a commitment and its invoice.
+- Compute advance aging from the configured settlement due date and stop aging after settlement.
+- Compare cost and margin against the approved baseline and distinguish an alert from an approval or hold.
+- Verify that an eligible partial invoice follows the normal route. Hold overbilling, positive unit-price variance above policy, missing receipt evidence and unmatched items. A hold release requires authorized reason and approval.
+- Read back the published revision and confirm existing evaluated records still show their original policy revision. Verify authorized edit, approve and publish actions in the test environment.
