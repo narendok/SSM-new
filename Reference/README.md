@@ -11,6 +11,8 @@ Start a fresh portal from the [Rebuild Blueprint](../01_Master_Architecture_and_
 | Finance gap analysis and interaction prototypes | [Source material](Post_Plan_Gap_Analysis/) and the active [Finance and Expense plan](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md). |
 | Google source shortcuts | [Local shortcut inventory](Google_Links/README.md). |
 
+The [historical catalogue reconciliation](Post_Plan_Gap_Analysis/CATALOGUE_LOCAL_PLAN_RECONCILIATION.md) preserves the inspected source rows and hashes. Use the active Vault plan for current implementation.
+
 ## Where to read the implementation rules
 
 - [Client and Service](../08_Client_and_Service/Client_Portal_and_Service_Handoff.md) owns customer registration, project visibility, Scan / Verify, visit/MOM and ticket routing.

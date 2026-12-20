@@ -47,6 +47,17 @@ Each date rule identifies its base event, applicable timezone and whether it use
 4. Verify template access, exact revision sharing, customer sign-off and explicit project start, People reminders, Service visit/ticket behavior, and readback from Web and Android. Verify historical projects and issued documents keep their pinned configuration and links.
 5. Review evidence and effective revision readback. Publish only approved revisions through the normal environment-specific authority. Record what was verified and any unsupported platform or scope.
 
+### Settings implementation checkpoints
+
+| Area | Checked-in starting point | Acceptance still required |
+|---|---|---|
+| Finance | Expense catalogue and versioned Travel Policy editors. | Resolve the published TEST baseline. Implement or verify the separate Finance policy for payment terms, budget/aging alerts and matching limits. Test approved overrides and exact revision readback. |
+| Lifecycle | Configurable lifecycle editors and canonical stage templates. | Check the active TEST revision and project pins. Verify scoped prerequisite decisions, publication and unchanged historical projects. |
+| Vault | Controlled document access and revision workflow. | Verify the Admin and Operations Lead capability split for atomic bulk move/tag, including source/destination scope and preservation of visibility. |
+| Android | Scoped shared Travel Policy editor and existing operational workspaces. | Verify readback and role-denial against the same TEST revisions as Web. |
+
+Environment readback remains pending. The configured TEST endpoint did not accept the available read credentials during this check. Resume with authorized TEST access before publishing settings or claiming shared acceptance.
+
 ## Open implementation checks
 
 - Confirm currently published Finance and lifecycle values in TEST and identify any organization override. Checked-in code shows an expense catalogue version and a travel-policy publish path. It does not establish a published revision for all Finance controls.

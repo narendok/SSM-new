@@ -4450,7 +4450,7 @@ The migration `20261202100000_validate_document_requirement_baseline.sql` extend
 
 ## Local latest-plan reconciliation
 
-The active master is present at [SSM_ONE_MASTER_PLAN.md](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md). Its earlier reported missing root path was a relocation issue, not a missing plan. The [reconciliation index](../02_Backend_and_API_Contracts/CATALOGUE_LOCAL_PLAN_RECONCILIATION.md) records local source paths/hashes and coded-profile candidates, including platform subplans.
+The active master is present at [SSM_ONE_MASTER_PLAN.md](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md). Its earlier reported missing root path was a relocation issue, not a missing plan. The [reconciliation index](../Reference/Post_Plan_Gap_Analysis/CATALOGUE_LOCAL_PLAN_RECONCILIATION.md) records local source paths/hashes and coded-profile candidates, including platform subplans.
 
 **Counting authority:** retain this catalogue’s 38 stable family IDs, 89 historical annexure blocks and 90 source-family links. New deliverables are versioned profiles/subtypes, not automatically new families. The 54-family expansion in the older SSM-one-web repository is a separate historical inventory and must not replace this registry. The user confirmed the DOCX references already covered; no repeat DOCX review is required. The current text-plan reconciliation is complete. The 70 itemized coded source rows are profile candidates, not a certified unique-template/output count.
 

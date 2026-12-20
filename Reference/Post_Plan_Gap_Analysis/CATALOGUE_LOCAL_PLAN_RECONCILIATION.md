@@ -1,6 +1,6 @@
 # Catalogue reconciliation with latest local plans
 
-Historical source snapshot. Paths, hashes and quoted rows record the files inspected at the time, including files since renamed or removed. Use the [current drafting and native upload workflow](../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md) for implementation. In source rows, CRS is a legacy PRS alias and clarification is portal history.
+Historical source snapshot. Paths, hashes and quoted rows record the files inspected at the time, including files since renamed or removed. Use the [current drafting and native upload workflow](../../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md) for implementation. In source rows, CRS is a legacy PRS alias and clarification is portal history.
 
 ## Counting rules
 
@@ -172,7 +172,7 @@ Source wording is retained for traceability. Requirements remain subject to mast
 
 - Line 99 · 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
-  | **Gate 0: Kickoff, Technical Feasibility & System Sizing** | `PM`, `EHW`, `MMF`, `FW`, `SW`, `SCM`, `QA`, `OPS` | Project Charter, Feasibility & Prelim Costing (`G0_01`–`G0_05+`), `CRS`, Quote/Contract Review | `DEL-10` (`CRS`), `DEL-13` (`Fin Budget`), `DEL-15` (`Sales Quote`), `SAL-01..06`, [Sales Workflow](../01_Master_Architecture_and_Governance/Department_Graphical_Automation_Workflows.md) |
+  | **Gate 0: Kickoff, Technical Feasibility & System Sizing** | `PM`, `EHW`, `MMF`, `FW`, `SW`, `SCM`, `QA`, `OPS` | Project Charter, Feasibility & Prelim Costing (`G0_01`–`G0_05+`), `CRS`, Quote/Contract Review | `DEL-10` (`CRS`), `DEL-13` (`Fin Budget`), `DEL-15` (`Sales Quote`), `SAL-01..06`, [Sales Workflow](../../01_Master_Architecture_and_Governance/Department_Graphical_Automation_Workflows.md) |
 
 - Line 100 · 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
@@ -180,23 +180,23 @@ Source wording is retained for traceability. Requirements remain subject to mast
 
 - Line 102 · 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
-  | **Gate 3: Detailed Engineering & Prototype Tooling** | `EHW`, `MMF`, `FW`, `SW`, `SCM` | `KPA`, `DFMEA`, Schematic/Layout, Final `BOM`, `SW FMEA`, `PR`/`PO` for proto | `DEL-09` (`BOM`), `DEL-11` (`Key Part`), `SW-04`, `FW-03`, `PUR-01..03`, [Purchase Workflow](../01_Master_Architecture_and_Governance/Department_Graphical_Automation_Workflows.md) |
+  | **Gate 3: Detailed Engineering & Prototype Tooling** | `EHW`, `MMF`, `FW`, `SW`, `SCM` | `KPA`, `DFMEA`, Schematic/Layout, Final `BOM`, `SW FMEA`, `PR`/`PO` for proto | `DEL-09` (`BOM`), `DEL-11` (`Key Part`), `SW-04`, `FW-03`, `PUR-01..03`, [Purchase Workflow](../../01_Master_Architecture_and_Governance/Department_Graphical_Automation_Workflows.md) |
 
 - Line 103 · 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
-  | **Gate 4: Prototype Integration & Alpha Validation** | `EHW`, `FW`, `SW`, `QA` | Alpha Integration, `HW-FW` Functionality Test, `SW` Testing & Verification | `DEL-03`, `DEL-04`, `SW-05`, [Final Validation Plan Part 4](../01_Master_Architecture_and_Governance/Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
+  | **Gate 4: Prototype Integration & Alpha Validation** | `EHW`, `FW`, `SW`, `QA` | Alpha Integration, `HW-FW` Functionality Test, `SW` Testing & Verification | `DEL-03`, `DEL-04`, `SW-05`, [Final Validation Plan Part 4](../../01_Master_Architecture_and_Governance/Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
 
 - Line 104 · 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
-  | **Gate 5: Design Verification (DV) & Environmental Stress** | `EHW`, `MMF`, `QA`, `FW` | `DVP&R`, EMC/ESD/Thermal/IP67 Lab Reports, `MECH` Leak/Tolerance | `DEL-06` (`DVP&R`), `MECH-02`, [Final Validation Plan Part 4](../01_Master_Architecture_and_Governance/Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
+  | **Gate 5: Design Verification (DV) & Environmental Stress** | `EHW`, `MMF`, `QA`, `FW` | `DVP&R`, EMC/ESD/Thermal/IP67 Lab Reports, `MECH` Leak/Tolerance | `DEL-06` (`DVP&R`), `MECH-02`, [Final Validation Plan Part 4](../../01_Master_Architecture_and_Governance/Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
 
 - Line 106 · 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
-  | **Gate 7: Pre-Production Pilot & Controlled Launch** | `EMF`, `QA`, `MMF`, `SCM` | `Control Plan`, `PFMEA`, `EOL` Test Jig Specs, Startup Checklist, `FAI` | `DEL-05` (`Jig Pkg`), `QA-02..03`, `MECH-03`, [EOL Jig Specs Part 3](../01_Master_Architecture_and_Governance/Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
+  | **Gate 7: Pre-Production Pilot & Controlled Launch** | `EMF`, `QA`, `MMF`, `SCM` | `Control Plan`, `PFMEA`, `EOL` Test Jig Specs, Startup Checklist, `FAI` | `DEL-05` (`Jig Pkg`), `QA-02..03`, `MECH-03`, [EOL Jig Specs Part 3](../../01_Master_Architecture_and_Governance/Hardware_Bringup_HSI_EOL_Jig_and_Validation_Specs.md) |
 
 - Line 107 · 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
-  | **Gate 8: Industrialization, Part Approval (PPAP) & Ramp-Up** | `QA`, `EMF`, `SCM`, `OPS` | `PPAP`/`PSW`, `MSA`/`SPC`/Calibration, `EOL` Unit Records, `FQC`, `NCR`/`SCAR` | `DEL-07` (`EOL Unit`), `DEL-08` (`NCR/8D`), `QA-04..05`, `PUR-04`, [QA/Mfg Workflow](../01_Master_Architecture_and_Governance/Department_Graphical_Automation_Workflows.md) |
+  | **Gate 8: Industrialization, Part Approval (PPAP) & Ramp-Up** | `QA`, `EMF`, `SCM`, `OPS` | `PPAP`/`PSW`, `MSA`/`SPC`/Calibration, `EOL` Unit Records, `FQC`, `NCR`/`SCAR` | `DEL-07` (`EOL Unit`), `DEL-08` (`NCR/8D`), `QA-04..05`, `PUR-04`, [QA/Mfg Workflow](../../01_Master_Architecture_and_Governance/Department_Graphical_Automation_Workflows.md) |
 
 - Line 108 · 3. Handoff Crosswalk: `New Hexa Format (894 Rows)` ↔ Auto-Draft Deliverables
 
@@ -207,7 +207,7 @@ Source wording is retained for traceability. Requirements remain subject to mast
 
 - Line 36 · 2. Dedicated Department Workflow Documents
 
-  | **2-5. Engineering (`EHW`/`FW`/`SW`/`MECH`)** | [Electronics Multi-Track Lifecycle and APQP Roadmap.md](../01_Master_Architecture_and_Governance/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) | `TG-0..TG-9` & `HW_01..HW_37` multi-track gates + Auto-Draft Matrix `DEL-01..12` | `EHW/` (9) + `FW/` (20) + `SW/` (25) |
+  | **2-5. Engineering (`EHW`/`FW`/`SW`/`MECH`)** | [Electronics Multi-Track Lifecycle and APQP Roadmap.md](../../01_Master_Architecture_and_Governance/Electronics%20Multi-Track%20Lifecycle%20and%20APQP%20Roadmap.md) | `TG-0..TG-9` & `HW_01..HW_37` multi-track gates + Auto-Draft Matrix `DEL-01..12` | `EHW/` (9) + `FW/` (20) + `SW/` (25) |
 
 - Line 48 · 3. Audit Folder Compliance & Gap Verification (`214` Files Checked)
 
@@ -344,4 +344,4 @@ Source wording is retained for traceability. Requirements remain subject to mast
 
 ## TCU-03 source disposition
 
-The TCU-03 filename and hash above identify a historical reconciliation input. Its content is consolidated in the [Unified Deliverables Blueprint](../01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md). The standalone source and archive copy were deleted as requested. Historical inventory rows remain provenance only.
+The TCU-03 filename and hash above identify a historical reconciliation input. Its content is consolidated in the [Unified Deliverables Blueprint](../../01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md). The standalone source and archive copy were deleted as requested. Historical inventory rows remain provenance only.
