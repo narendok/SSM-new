@@ -117,7 +117,7 @@ Rows are record/profile references, not a requirement to export one file each. S
 This table is a source-reference crosswalk, not a competing execution sequence or an adopted stage registry. Section 1 governs the approved drafting order and the master/lifecycle plan governs actual configured stages. Initial architecture/KPA/tentative BOM precede schematic/PCB; later rows may refine them, not postpone their first creation. Source role numbers and HW/Gate aliases do not seed departments or grant permissions. Resolve outstanding source-stage discrepancies before activation.
 
 
-> **Linking Convention:** Relying on filenames alone is fragile. Instead, link documents by **Stable IDs** in document metadata (`New Hexa Gate & Stage Code` + `Matrix/Doc ID`, e.g., `Gate 1 / G1 -> DEL-02 HSI`) plus this source crosswalk, pending verification against the configured lifecycle, from [New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx](../07_Exported_Docs_and_References/New%20Hexa%20Format%20-%20Master%20Lifecycle%20Stages%20%26%20RACI%20Matrix%20%28894%20Rows%29.xlsx) (`HW+FW+SW` sheet, `Stage Code`, `Gate Exit Deliverable`).
+> **Linking Convention:** Relying on filenames alone is fragile. Instead, link documents by **Stable IDs** in document metadata (`New Hexa Gate & Stage Code` + `Matrix/Doc ID`, e.g., `Gate 1 / G1 -> DEL-02 HSI`) plus this source crosswalk, pending verification against the configured lifecycle, from [New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx](../Reference/Exported_Documents/New%20Hexa%20Format%20-%20Master%20Lifecycle%20Stages%20%26%20RACI%20Matrix%20%28894%20Rows%29.xlsx) (`HW+FW+SW` sheet, `Stage Code`, `Gate Exit Deliverable`).
 
 | New Hexa Gate (`HW+FW+SW`) | Active Tracks | New Hexa `Gate Exit Deliverable` Scope | Linked Auto-Draft Deliverable / Workflow |
 | :--- | :--- | :--- | :--- |
@@ -159,7 +159,7 @@ Source IDs resolve to the maintained output below. Apply the listed owner specif
 | DEL-14 | Finance/Purchasing invoice match and payment voucher. Use approved quantity and price policies and retain the vendor original. |
 | DEL-15 | Sales/Finance quotation and costing input. Use approved commercial terms and restrict internal costing. |
 
-See the [ENGG Blueprint](SSM_Unified_ENGG_Deliverables_Blueprint.md#3-master-deliverable-templates-catalogue-all-domains), [Finance Expense plan](../08_Post_Plan_and_Gap_Analysis/Finance_Expense_Portal_Master_Plan.md), [Finance source gap record](../08_Post_Plan_and_Gap_Analysis/Financial_Project_Analysis_and_Audit_Gap_Plan.md) and [workbook field binding reference](../02_Backend_and_API_Contracts/Drafting_Workbook_Field_Bindings.md). The [master settings section](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) owns configurable limits.
+See the [ENGG Blueprint](SSM_Unified_ENGG_Deliverables_Blueprint.md#3-master-deliverable-templates-catalogue-all-domains), [Finance Expense plan](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md), [Finance source gap record](../Reference/Post_Plan_Gap_Analysis/Financial_Project_Analysis_and_Audit_Gap_Plan.md) and [workbook field binding reference](../02_Backend_and_API_Contracts/Drafting_Workbook_Field_Bindings.md). The [master settings section](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) owns configurable limits.
 
 ## 4. Document control, native upload, audit and Shared Vault
 
@@ -179,11 +179,11 @@ Use the approved document-specific editable template, controlled header/footer a
 
 | Supplied reference | Use in this plan |
 |---|---|
-| [Role and stage drafting specification](../07_Exported_Docs_and_References/SCMS%20Role-Based%20&%20Stage-Wise%20Auto-Drafting%20Docs%20Master%20Specification.docx) | Role/document coverage, generation pipeline, variables and audit dossier candidates |
+| [Role and stage drafting specification](../Reference/Exported_Documents/SCMS%20Role-Based%20%26%20Stage-Wise%20Auto-Drafting%20Docs%20Master%20Specification.docx) | Role/document coverage, generation pipeline, variables and audit dossier candidates |
 | [Header and footer template](../04_Customer_Intake_and_Drafting/Templates/Autodrafted%20Template%20%28Header%20Footer%20Reference%29.docx) | Visual source for issuer branding, document metadata, page numbering and approval slots; replace its environmental-procedure body |
 | [Customer drafting pack](../04_Customer_Intake_and_Drafting/SCMS_Customer_Data_Drafting_Pack.md) and [template bindings](../04_Customer_Intake_and_Drafting/SCMS_Customer_Data_Drafting_Templates.json) | Ten intake-based draft profiles, field provenance, unknown states and limits |
 | [Expanded customer intake](../04_Customer_Intake_and_Drafting/SCMS_Expanded_Customer_Intake_Question_Bank.xlsx) and [intake handoff](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) | Stable questions/parameters, units, conditional branches, role routing, clarification and baseline acceptance |
-| [Company audit checklist](../07_Exported_Docs_and_References/Smart%20Company%20document%20management%20system%20audit%20checklist%20.xlsx) | Coverage checklist for Design Development Support, HW, Production & Assembly, OEM audit and AIS140 sheets; individual applicability requires review |
+| [Company audit checklist](../Reference/Exported_Documents/Smart%20Company%20document%20management%20system%20audit%20checklist%20.xlsx) | Coverage checklist for Design Development Support, HW, Production & Assembly, OEM audit and AIS140 sheets; individual applicability requires review |
 
 Reconcile references against the latest user decisions and configured lifecycle. The specification's 25 role labels are candidate functions, not 25 departments or a fixed role count. Keep the initial configurable 12-department registry. CFT/PM maps to Operations; DOC_CTRL is a configured document-controller capability, not a required new department. SW_BE/SW_FE/SW_APP are SW role profiles; STR/DSP are Procurement/store/dispatch responsibilities unless explicitly configured otherwise; TST is a testing function shared by QA/execution owners. RND, FAC and LEG map to explicitly configured department scopes. MMF retains the confirmed enclosure/3D stages. One person can hold several authorized department/role assignments.
 

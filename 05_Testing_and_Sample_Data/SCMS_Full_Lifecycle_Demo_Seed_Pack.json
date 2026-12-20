@@ -1,8 +1,8 @@
-﻿{
+{
   "packKey": "SCMS-RUNNING-COMPANY-DEMO-PACK-2026-12-02-v1",
   "environmentPolicy": "DEMO_ONLY — Synthetic fixtures for UI/walkthrough/seed only. Never deploy to production.",
   "sourceAlignment": [
-    "07_Exported_Docs_and_References/New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx",
+    "Reference/Exported_Documents/New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx",
     "05_Testing_and_Sample_Data/Sample Data and Test Plan.md",
     "03_HR_and_People_Operations/HR_Automation_Flow_and_Job_Profiles.md"
   ],

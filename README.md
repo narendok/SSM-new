@@ -56,7 +56,7 @@ Strictly isolated demo/sample data and test plans (kept separate from production
 - `Sample Data and Test Plan.md` — Canonical `DEMO_ONLY` fixture rules & test plan.
 - `SCMS_Full_Lifecycle_Demo_Seed_Pack.json` — Non-redundant seed JSON covering Master Intake (Customers, Suppliers, Parts), Sales Enquiries/Opportunities, Multi-Track Lifecycle Projects (`TG-0`–`TG-9` aligned with `New Hexa Format`), and HR Automation samples.
 
-### [`07_Exported_Docs_and_References/`](./07_Exported_Docs_and_References/)
+### [Reference exports](Reference/Exported_Documents)
 Exported `.docx` and `.xlsx` reference documents and audit checklists:
 - `Automotive Product Lifecycle & IATF 16949 QMS Master Framework.docx`
 - `Smart Company Management System & Automated Lifecycle Documentation.docx`
@@ -64,10 +64,16 @@ Exported `.docx` and `.xlsx` reference documents and audit checklists:
 - `New Hexa Format - Master Lifecycle Stages & RACI Matrix (894 Rows).xlsx` — source export. Use the [stage review crosswalk](01_Master_Architecture_and_Governance/New_Hexa_Stage_Review_Crosswalk.xlsx) to reconcile its 82 stage entries against the configured lifecycle.
 - Exported `.docx` copies of the 4 core SCMS specifications.
 
-### [`08_Post_Plan_and_Gap_Analysis/`](./08_Post_Plan_and_Gap_Analysis/)
+### [Reference gap analyses and prototypes](Reference/Post_Plan_Gap_Analysis)
 Post-plan gap analysis comparing portal specs against `SSM Audit Docs new`:
 - `Financial_Project_Analysis_and_Audit_Gap_Plan.md` — Gaps & phased plan for **Financial Analysis / Budget Planning** (Advance Pay aging, 3-Way Match AP, Project P&L), **Project Analysis** (Schedule slippage, Risk RPN/5W, Quality FPY/PPM), and **Auto-Drafting** coverage.
-- `Finance_Expense_Portal_Master_Plan.md` & `Finance_Expense_Portal_Prototype.html` — Screen-by-screen Finance & Expense upgrade blueprint (Activity Log, Request Detail Drawer, `This FY` analytics, PDF Voucher, cross-department gates) + standalone interactive HTML prototype.
+### [Finance and Expense](06_Finance_and_Expense/)
+
+- [Finance and Expense implementation plan](06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md) and [screen prototype](06_Finance_and_Expense/Finance_Expense_Portal_Prototype.html).
+
+### [Source authority and audit coverage](Reference/README.md)
+
+Use this index to locate controlling plan sections, review remaining source differences and find the local Google shortcuts.
 
 ### [`99_Archive/`](./99_Archive/)
 Historical logs, superseded implementation plans, and workspace restore scripts preserved for auditability:

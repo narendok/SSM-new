@@ -1181,12 +1181,12 @@
         "status": "Current local text; may include uncommitted edits; not live implementation proof"
       },
       {
-        "path": "08_Post_Plan_and_Gap_Analysis/Finance_Expense_Portal_Master_Plan.md",
+        "path": "06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md",
         "sha256": "37fda3f13189603bfa8fa95312f607166078c9ba981abed20a4f73167c7cf0e4",
         "status": "Current local text; may include uncommitted edits; not live implementation proof"
       },
       {
-        "path": "08_Post_Plan_and_Gap_Analysis/Financial_Project_Analysis_and_Audit_Gap_Plan.md",
+        "path": "Reference/Post_Plan_Gap_Analysis/Financial_Project_Analysis_and_Audit_Gap_Plan.md",
         "sha256": "381545a7e451e0a023fee29b401f8df6a8fad3ad8370fbe2f688af68d6fa0059",
         "status": "Current local text; may include uncommitted edits; not live implementation proof"
       },
