@@ -6,7 +6,10 @@
     "supporting_records": {
       "INTAKE_SUMMARY": "Portal enquiry view, not a separate mandatory file",
       "CLARIFICATIONS": "Linked specification-row discussion/change history",
-      "SCOPE_AND_ASSUMPTIONS": "PRS sections, not a separate mandatory file"
+      "SCOPE_AND_ASSUMPTIONS": "PRS sections, not a separate mandatory file",
+      "SCOPE": "PRS scope and acceptance sections",
+      "FUNCTIONAL_REQ": "PRS functional sections; applicable discipline SRS uses its own configured profile",
+      "TARGET_SPEC": "PRS target sections; no released datasheet claims"
     },
     "generation_rule": "Resolve aliases before generation. CRS and PRS identify one canonical record/revision, not duplicate default outputs. Preserve existing IDs, bindings and issued history.",
     "review_rule": "PRS/DVP review drafts may use selected working values; client sign-off, required reviews and authorized baseline lock precede permitted downstream engineering. No automatic approval or release.",

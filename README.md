@@ -45,7 +45,7 @@ End-to-end HR automation, onboarding, job profiles, and interview question bank:
 ### [`04_Customer_Intake_and_Drafting/`](./04_Customer_Intake_and_Drafting/)
 Sales intake, guided requirement wizard, customer master sync, and document drafting templates:
 - `Auto_guided_requirement_SSM.html` — 7-step guided requirement wizard.
-- `SCMS_Portal_Intake_Handoff.md` & `SCMS_Customer_Data_Drafting_Pack.md` — Intake handoff & drafting specs.
+- [Customer intake and drafting handoff](04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) — wizard and controlled profile bindings.
 - [E6 Installation Manual bindings](01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md#e6-installation-manual-data-bindings).
 - `SCMS_Expanded_Customer_Intake_Question_Bank.xlsx` — Customer intake question bank.
 - `CUSTOMER_MASTER_DATA_EXTENDED_SYNC.json` & `SCMS_Customer_Data_Drafting_Templates.json`
@@ -66,7 +66,6 @@ Exported `.docx` and `.xlsx` reference documents and audit checklists:
 
 ### [Reference gap analyses and prototypes](Reference/Post_Plan_Gap_Analysis)
 Post-plan gap analysis comparing portal specs against `SSM Audit Docs new`:
-- `Financial_Project_Analysis_and_Audit_Gap_Plan.md` — Gaps & phased plan for **Financial Analysis / Budget Planning** (Advance Pay aging, 3-Way Match AP, Project P&L), **Project Analysis** (Schedule slippage, Risk RPN/5W, Quality FPY/PPM), and **Auto-Drafting** coverage.
 ### [Finance and Expense](06_Finance_and_Expense/)
 
 - [Finance and Expense implementation plan](06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md) and [screen prototype](06_Finance_and_Expense/Finance_Expense_Portal_Prototype.html).

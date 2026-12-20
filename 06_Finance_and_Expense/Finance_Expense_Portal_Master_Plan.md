@@ -239,3 +239,13 @@ Pin each evaluated transaction to the policy revision used for its decision. Do 
 - Compare cost and margin against the approved baseline and distinguish an alert from an approval or hold.
 - Verify that an eligible partial invoice follows the normal route. Hold overbilling, positive unit-price variance above policy, missing receipt evidence and unmatched items. A hold release requires authorized reason and approval.
 - Read back the published revision and confirm existing evaluated records still show their original policy revision. Verify authorized edit, approve and publish actions in the test environment.
+
+## Budget rollover, advance reconciliation and project P&L
+
+Configure the applicable FY/quarter boundaries, rollover rule and approvals. Close each period against its approved allocation and publish an authorized carry-forward or new allocation. Preserve prior snapshots. Use the Finance policy alerts with the existing spending decision route.
+
+Link each advance request, disbursement, receipts and settlement to the same advance reference. Check for an unresolved duplicate before new disbursement. Route permitted exceptions to authorized review. Show outstanding amount and aging from the approved settlement due date. Keep reimbursements, advances and actual settlement separate.
+
+Project P&L uses approved quoted revenue from Sales, the versioned feasibility estimate, and ledger-backed actuals. Track PO commitments separately from paid or posted costs so an invoice cannot count twice. The scoped view compares quote, estimated cost and actual cost, shows gross margin and cost variance, and links the approved BOM, tooling, expenses and lab inputs. Apply approved costing/aging settings. Keep internal costs out of client views.
+
+Source evidence: Finance SOP, Expenses Claim and advance pay request template, Company and Process KPI workbooks, Purchase Requisition form and Supplier Performance scorecard. These sources inform the workflow and do not replace approved policy or accounting records.

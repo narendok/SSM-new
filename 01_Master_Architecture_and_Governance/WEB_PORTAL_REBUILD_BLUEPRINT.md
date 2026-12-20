@@ -57,6 +57,16 @@ See the [lifecycle roadmap](Electronics%20Multi-Track%20Lifecycle%20and%20APQP%2
 
 See the [Client Portal and Service Handoff](../08_Client_and_Service/Client_Portal_and_Service_Handoff.md) for client screens, feedback triggers, Scan / Verify, visits and support.
 
+### Project Analysis metrics and evidence
+
+Project Analysis reads the existing project and stage register. Show planned versus actual stage duration using approved schedule windows and recorded stage events; use the dependency data to highlight blocking and critical-path delays where data is sufficient. Missing baselines or timestamps show as unavailable.
+
+Link the existing Decision Log to applicable risk/FMEA rows. Record reviewed severity, occurrence and detection where the configured method uses RPN, plus 5W, mitigation owner, due date and closure evidence. Surface overdue mitigation without pre-populating a score.
+
+For authorized QA views, show first-pass yield, rejection PPM and calibration expiry from applicable inspection, unit/lot and asset evidence. Define the denominator and reporting window and preserve retest history. Link Finance's scoped [project P&L](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md#budget-rollover-advance-reconciliation-and-project-pl) for quote, estimates and actuals.
+
+Source references include HW Project Tracker, Assembly Line Capacity, reviewed risk and FMEA registers, Process Rej PPM, MSA/SPC and Calibration List. Validate KPI inputs and permission scopes in TEST before claiming live acceptance.
+
 ## Operational workflows
 
 | Area | Required workflow and controls |

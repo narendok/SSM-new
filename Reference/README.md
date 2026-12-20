@@ -8,10 +8,12 @@ Start a fresh portal from the [Rebuild Blueprint](../01_Master_Architecture_and_
 | Role-Based Auto-Drafting, audit checklist, header/footer template | [Documents and Vault workflow](../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md); [field bindings](../02_Backend_and_API_Contracts/Drafting_Workbook_Field_Bindings.md); [ENGG content](../01_Master_Architecture_and_Governance/SSM_Unified_ENGG_Deliverables_Blueprint.md). |
 | Smart Upload export | [Master Plan](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#multi-role-smart-upload-and-intelligent-document-ingestion). Use published role profiles and reviewed field mapping. |
 | Departmental Special Features and Smart Company Management exports | Department feature plans and [Master Settings](../01_Master_Architecture_and_Governance/SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates). Keep example durations, thresholds and escalations under review until approved. |
-| Finance gap analysis and interaction prototypes | [Source material](Post_Plan_Gap_Analysis/) and the active [Finance and Expense plan](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md). |
+| Historical process references and interaction prototypes | [Source material](Post_Plan_Gap_Analysis/) and the active [Finance and Expense plan](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md). |
 | Google source shortcuts | [Local shortcut inventory](Google_Links/README.md). |
 
 The [historical catalogue reconciliation](Post_Plan_Gap_Analysis/CATALOGUE_LOCAL_PLAN_RECONCILIATION.md) preserves the inspected source rows and hashes. Use the active Vault plan for current implementation.
+
+The former Finance Gap Plan and Customer Drafting Pack were consolidated into the owning plans. Their historical ledger entries retain the original paths and checksums.
 
 ## Where to read the implementation rules
 

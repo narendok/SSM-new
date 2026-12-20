@@ -65,3 +65,22 @@ Question/parameter IDs are unique; no historical numbered-pin or DRG/customer-sp
 ## Shared requirement-to-engineering flow
 
 Follow the [canonical customer-baseline drafting flow](../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md#1-requirement-capture-client-sign-off-and-engineering-drafting): selected requirements and PRS/DVP review drafts -> row-by-row client sign-off and authorized baseline lock -> permitted engineering. Preserve explicit project start, applicability, Purchasing and release gates.
+
+## Intake drafting profiles and bindings
+
+The [template bindings JSON](SCMS_Customer_Data_Drafting_Templates.json) retains the ten profile IDs, exact parameter keys, section bindings and render variables. Resolve output classification before any generation. The [document workflow](../01_Master_Architecture_and_Governance/Customer_Baseline_Auto_Drafting_All_Departments_Native_Upload.md) owns revision, review and release. Use the approved template header/footer with issuer identity, department, number, revision, date, classification and page fields. Keep customer identity separate and populate signatures only from the actual authorized decision.
+
+| Profile | Where it appears | Binding and boundary |
+|---|---|---|
+| INTAKE_SUMMARY | Enquiry view | Identity, selected capabilities, requested schedule/quantity/currency and linked SOR revision or open items. Unanswered capabilities stay unknown. |
+| CRS | PRS specification-sheet view | Purpose, one row per applicable requirement, preferences versus mandatory constraints, clarifications and exact revision acceptance. Resolve to the same PRS record. |
+| CLARIFICATIONS | Linked PRS-row discussion | Preserve source text, assigned question, proposed interpretation, customer response and authorized closure on the relevant revision. |
+| SCOPE | Sections of PRS | Objective, requested hardware/firmware/software, samples, documentation, manufacturing and support; explicit inclusions/exclusions, targets, dependencies and acceptance. An empty answer does not exclude scope. |
+| PRS | Main requirements document | Purpose, functional and technical requirements, standards requested by market/edition, applicability, planned verification needs, assumptions and gaps. |
+| FUNCTIONAL_REQ | PRS functional sections | Actors and use cases, triggers, operating modes, behavior, data events, sampling/reporting, latency, permissions, offline behavior and acceptance. Applicable discipline SRS follows the configured engineering profile. |
+| TARGET_SPEC | PRS target sections | Keep target values and open targets by variant/region, with status visible. Released product claims use the later verified Datasheet output. |
+| DVP_PLAN | Separate verification plan | Applicable requirement, variant and configuration, method/standard/edition/clause, setup/stimulus/mode, duration, samples, acceptance, owner and planned evidence. Leave actual readings, samples used, result, witness and approval fields empty until recorded. |
+| FEASIBILITY_INPUT | Department review input | Scope, markets, quantities/dates and applicable constraints or gaps routed by configured ownership. Actual effort, cost, feasibility and sign-off come from reviewers. |
+| QUOTATION_INPUT | Commercial review input | Customer identity and requested supply, volume/schedule, price targets, estimate placeholders and open sales terms. BOM/labor/engineering/tooling/service costs, taxes and commitments require authorized source evidence. |
+
+PRS rows retain requirement ID, wording, value, unit, comparator, condition, variant, priority, state and source. Before lock, PRS and DVP are review drafts. Recalculate only affected editable sections, show the diff and preserve manual edits and approved history. Use the frozen revision for controlled snapshots and the existing explicit project-start gate for engineering. Keep later SAR, HSI, KPA, DFMEA, executed qualification, PPAP, release, change, audit and lessons-learned evidence with the owning engineering or operational workflow.

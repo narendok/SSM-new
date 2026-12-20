@@ -104,7 +104,7 @@ flowchart TD
 | Step | Stage | Trigger | Automated Portal Action | Human Gate / Role | Record & Content Rule | Audit Doc Reference |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1** | **Purchase Requisition (PR)** | `HW_07` BOM release, Tooling request, or Min-Stock alert | Auto-fills Part No., MPN, Qty, Target Cost (`DEL-09`), and Project Code into PR | Requester (`EHW`/`MECH`/`EMF`) submits; `PUR` validates | **Auto-Draft** (`PR-YYYY-XXXX`); no spend committed yet | `Purchase-Requisition-Form.docx.pdf` |
-| **2** | **Budget & Deviation Gate** | PR submitted | Checks PR total against `DEL-13` project budget & BOM target cost | `FIN Lead` + `PM` (only if overrun > tolerance) | **System Gate**; logs deviation if >10% | `Standard Operating Procedure - Fianance.docx` |
+| **2** | **Budget & Deviation Gate** | PR submitted | Checks PR total against `DEL-13` project budget & BOM target cost | `FIN Lead` + `PM` (when configured approval is required) | **System Gate**; logs variance using the published Finance policy | `Standard Operating Procedure - Fianance.docx` |
 | **3** | **Supplier Qualification (ASL)** | Vendor not in ASL | Opens qualification checklist; blocks PO creation until ASL status = `ACTIVE` | `PUR` + `QA` review Audit & Capacity scores | **Human Entry + Native Upload** (Audit report, ISO cert) | `Supplier Selection.docx`, `Supplier Evaluation Electronics Semiconductors.xlsx`, `Supplier Audit Plan Checklist.xlsx`, `Supplier Capacity Assessment Procedure.docx` |
 | **4** | **Supplier PPAP (Production)** | New production/custom part | Creates PPAP submission checklist linked to part revision | `QA` approves Supplier PSW | **Native Upload** (Supplier lab reports, certs) | `Supplier PPAP Procedure.docx` |
 | **5** | **RFQ & Quote Comparison** | ASL vendor(s) selected | Generates RFQ packet from PR specs; builds side-by-side price/lead-time table once quotes uploaded | `PUR` selects recommended vendor; `PUR Lead` + `FIN Lead` approve | **Native Upload** for vendor quotes (**never fabricated**); **Auto-Draft** comparison | `Supplier Management.docx` |
@@ -195,24 +195,24 @@ flowchart TD
     subgraph BUDGET ["A. Project & Department Budget Control (DEL-13)"]
         B1["TG-0 Kickoff / FY Start:<br/>Lock Approved Budget & Feasibility Cost"] --> B2["Live Spend Aggregation:<br/>POs + Approved Expenses + Lab/Tooling"]
         B2 --> B3{"Burn Rate Check"}
-        B3 -->|"< 80%"| B4["Status: GREEN (Normal Tracking)"]
-        B3 -->|"80% - 99%"| B5["Auto-Alert: PM + Dept Lead + FIN<br/>(80% Budget Threshold Warning)"]
-        B3 -->|">= 100% or BOM > +10%"| B6["HARD GATE: Block New Spend<br/>until FIN Lead + ADMIN Approve Revision"]
+        B3 -->|"Below configured warning"| B4["Status: GREEN (Normal Tracking)"]
+        B3 -->|"Configured warning band"| B5["Alert the configured recipients"]
+        B3 -->|"Configured critical or cost variance alert"| B6["Review variance via the existing spending approval route"]
     end
 
     subgraph ADVANCE ["B. Advance Pay & Expense Settlement"]
         A1["Employee Submits Advance Pay Request"] --> A2{"Unadjusted Advance<br/>Aging Check"}
-        A2 -->|"Open Advance > 15 Days"| A3["Block Duplicate Advance +<br/>Auto-Reminder to Employee & HR"]
+        A2 -->|"Unresolved duplicate or configured aging alert"| A3["Review duplicate before disbursement<br/>Send configured aging reminder"]
         A2 -->|"Clear"| A4["Manager + FIN Approve -> Disbursed"]
         A4 --> A5["Employee Uploads Receipts<br/>(Native Upload) -> Settlement Voucher"]
-        A5 -->|"Open > 30 Days"| A6["Escalate to FIN Lead + HR Payroll"]
+        A5 -->|"Open past configured escalation band"| A6["Escalate to FIN Lead + HR Payroll"]
     end
 
     subgraph AP ["C. 3-Way Match AP & Payment (DEL-14)"]
         P1["PUR Sends Locked PO + GRN<br/>(with IQC = PASS)"] --> P2["FIN / Vendor Uploads Tax Invoice<br/>(Native PDF + GST/Tax Fields)"]
-        P2 --> P3["Portal Auto-Compares:<br/>PO Qty/Price == GRN Qty == Invoice"]
+        P2 --> P3["Match PO and eligible receipt/acceptance<br/>against cumulative billed quantity and approved price"]
         P3 -->|"Mismatch > Tolerance"| P4["Auto-Status: HOLD (Variance Flag)<br/>-> Route to PUR + FIN Lead"]
-        P3 -->|"Exact Match"| P5["Auto-Draft Payment Voucher<br/>-> FIN Lead Releases Payment"]
+        P3 -->|"Within configured policy"| P5["Auto-Draft Payment Voucher<br/>-> Authorized payment approval"]
         P5 --> P6["Auto-Update Project P&L & Gross Margin %<br/>(DEL-13)"]
     end
 ```
@@ -223,8 +223,8 @@ flowchart TD
 
 | Workflow | Trigger | Automated Calculation / Draft | Strictly Human / Native Upload | Audit Control |
 | :--- | :--- | :--- | :--- | :--- |
-| **Project P&L (`DEL-13`)** | `TG-0` / `PO` / `Invoice` | Quoted Revenue (`DEL-15`) minus Actual Spend (`PO` + `Expense` + `Tooling`) = Live Gross Margin % | Budget revision approval (`ADMIN` + `FIN Lead`) | Never exposes cost/margin to `CLIENT` |
-| **Advance Aging** | Daily cron / New request | Computes `Today - Disbursed Date`; flags `15d` warning & `30d` escalation | Original bills/receipts (`Native Upload`) | Blocks duplicate advances |
+| **Project P&L (`DEL-13`)** | `TG-0` / `PO` / `Invoice` | Quoted Revenue (`DEL-15`) minus Actual Spend (`PO` + `Expense` + `Tooling`) = Live Gross Margin % | Budget revision approval (`ADMIN` + `FIN Lead`) | No client cost/margin visibility. Avoid counting commitment and invoice twice. |
+| **Advance Aging** | Daily cron / New request | Computes aging from the approved settlement due date and applies the published alert bands | Original bills/receipts (`Native Upload`) | Review unresolved duplicate before disbursement |
 | **3-Way Match (`DEL-14`)** | `IQC PASS` + Invoice upload | Line-by-line Qty, Unit Price, GST/Tax tolerance comparison (`PO â†” GRN â†” Invoice`) | Vendor Tax Invoice PDF, UTR/Payment Ref | Prevents paying for short/rejected lots |
 
 

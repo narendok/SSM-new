@@ -42,6 +42,9 @@ Use section 1 for the single drafting sequence; platform delivery and acceptance
 
 ## 2. Departmental drafting candidates and required evidence
 
+For audit-backed profiles, use the approved register and applicable record. Prepare software plan/architecture/requirements sections, APQP and hardware checklist metadata, Control Plan skeleton rows and FMEA component/function rows only from controlled inputs. Link supplier corrective action drafts to the NCR, PO and Supplier. Use the configured vacancy and custody records for HR request, asset, offer and certificate drafts. Measurements and inspection outcomes come from actual records or native evidence. Keep calibration certificates, signed invoices, legal register evidence and environmental impact assessment under their authorized original or human-reviewed record flow. Leave test results, risk ratings, prices and approvals pending until supplied by their owners.
+
+
 Rows are record/profile references, not a requirement to export one file each. SAL-01 is the enquiry view; SAL-02 is the single main PRS and its row-review view; SAL-03 is linked clarification/change history. Scope and assumptions stay inside PRS. Preserve legacy IDs and original customer wording; no duplicate CRS/PRS outputs. Commercial documents and DVP retain their separate applicable workflows.
 
 
@@ -159,7 +162,7 @@ Source IDs resolve to the maintained output below. Apply the listed owner specif
 | DEL-14 | Finance/Purchasing invoice match and payment voucher. Use approved quantity and price policies and retain the vendor original. |
 | DEL-15 | Sales/Finance quotation and costing input. Use approved commercial terms and restrict internal costing. |
 
-See the [ENGG Blueprint](SSM_Unified_ENGG_Deliverables_Blueprint.md#3-master-deliverable-templates-catalogue-all-domains), [Finance Expense plan](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md), [Finance source gap record](../Reference/Post_Plan_Gap_Analysis/Financial_Project_Analysis_and_Audit_Gap_Plan.md) and [workbook field binding reference](../02_Backend_and_API_Contracts/Drafting_Workbook_Field_Bindings.md). The [master settings section](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) owns configurable limits.
+See the [ENGG Blueprint](SSM_Unified_ENGG_Deliverables_Blueprint.md#3-master-deliverable-templates-catalogue-all-domains), [Finance Expense plan](../06_Finance_and_Expense/Finance_Expense_Portal_Master_Plan.md) and [workbook field binding reference](../02_Backend_and_API_Contracts/Drafting_Workbook_Field_Bindings.md). The [master settings section](SSM_ONE_MASTER_PLAN.md#configurable-settings-and-reference-updates) owns configurable limits.
 
 ## 4. Document control, native upload, audit and Shared Vault
 
@@ -181,7 +184,7 @@ Use the approved document-specific editable template, controlled header/footer a
 |---|---|
 | [Role and stage drafting specification](../Reference/Exported_Documents/SCMS%20Role-Based%20%26%20Stage-Wise%20Auto-Drafting%20Docs%20Master%20Specification.docx) | Role/document coverage, generation pipeline, variables and audit dossier candidates |
 | [Header and footer template](../04_Customer_Intake_and_Drafting/Templates/Autodrafted%20Template%20%28Header%20Footer%20Reference%29.docx) | Visual source for issuer branding, document metadata, page numbering and approval slots; replace its environmental-procedure body |
-| [Customer drafting pack](../04_Customer_Intake_and_Drafting/SCMS_Customer_Data_Drafting_Pack.md) and [template bindings](../04_Customer_Intake_and_Drafting/SCMS_Customer_Data_Drafting_Templates.json) | Ten intake-based draft profiles, field provenance, unknown states and limits |
+| [Intake drafting profiles](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md#intake-drafting-profiles-and-bindings) and [template bindings](../04_Customer_Intake_and_Drafting/SCMS_Customer_Data_Drafting_Templates.json) | Ten intake-based draft profiles, field provenance, unknown states and limits |
 | [Expanded customer intake](../04_Customer_Intake_and_Drafting/SCMS_Expanded_Customer_Intake_Question_Bank.xlsx) and [intake handoff](../04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md) | Stable questions/parameters, units, conditional branches, role routing, clarification and baseline acceptance |
 | [Company audit checklist](../Reference/Exported_Documents/Smart%20Company%20document%20management%20system%20audit%20checklist%20.xlsx) | Coverage checklist for Design Development Support, HW, Production & Assembly, OEM audit and AIS140 sheets; individual applicability requires review |
 

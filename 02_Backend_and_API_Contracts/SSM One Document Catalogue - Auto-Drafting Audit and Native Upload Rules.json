@@ -1163,7 +1163,7 @@
       {
         "path": "04_Customer_Intake_and_Drafting/SCMS_Customer_Data_Drafting_Pack.md",
         "sha256": "556e9032747d83d64e5853a3194b46d23a4a8e256606089260e79978eb513e9f",
-        "status": "Current local text; may include uncommitted edits; not live implementation proof"
+        "status": "Historical source snapshot; original path and checksum retained for provenance. Consolidated into owning plans."
       },
       {
         "path": "04_Customer_Intake_and_Drafting/SCMS_Portal_Intake_Handoff.md",
@@ -1188,7 +1188,7 @@
       {
         "path": "Reference/Post_Plan_Gap_Analysis/Financial_Project_Analysis_and_Audit_Gap_Plan.md",
         "sha256": "381545a7e451e0a023fee29b401f8df6a8fad3ad8370fbe2f688af68d6fa0059",
-        "status": "Current local text; may include uncommitted edits; not live implementation proof"
+        "status": "Historical source snapshot; original path and checksum retained for provenance. Consolidated into owning plans."
       },
       {
         "path": "08_Post_Plan_and_Gap_Analysis/Session_Handoff_Summary_2026-12-03.md",
